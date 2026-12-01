@@ -123,8 +123,6 @@ export const content = {
     subtitle: "We can't wait to celebrate with you.",
     mapLabel: 'View Location',
     calendarLabel: 'Add to Calendar',
-    // Shown between the first and second event
-    kidsNote: { text: 'Sanskriti & Aditya eagerly await your presence!', afterEvent: 0 },
     events: [
       {
         id: 'reception',

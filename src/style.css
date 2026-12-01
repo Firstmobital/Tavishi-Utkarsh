@@ -922,6 +922,36 @@ html.lenis body {
   text-align: center;
 }
 
+.cover .hero__name {
+  font-size: clamp(60px, min(19vw, 10vh), 92px);
+}
+
+.cover .hero__weds {
+  margin: 0.05em 0 0.15em;
+  font-size: 24px;
+}
+
+.cover .divider {
+  margin: var(--space-4) auto var(--space-3);
+}
+
+.cover__date {
+  font-size: clamp(20px, 6vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--maroon);
+}
+
+.cover__city {
+  margin-top: var(--space-2);
+  padding-left: 0.32em;
+  font-family: var(--f-caps);
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
 .cover .scroll-cue {
   position: absolute;
   left: 0;
@@ -956,6 +986,12 @@ html.lenis body {
   border-image-repeat: stretch;
   border-image-source: none;
   text-align: center;
+  /* one screen: the pillar band stretches only as far as the viewport needs */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .haveli.is-near .scene,
@@ -965,8 +1001,31 @@ html:not(.js) .scene {
 
 /* pull the text up into the arch crown and down to just above the couple */
 .scene__content {
-  margin: calc(-269 * var(--s)) 0 calc(-250 * var(--s));
-  padding: 0 4px;
+  margin: calc(-290 * var(--s)) 0 calc(-255 * var(--s));
+  padding: 0 5%;
+}
+
+/* sizes follow the screen height so the invitation fits without scrolling */
+.scene .invite__text {
+  font-size: clamp(16px, 2.3vh, 20px);
+  line-height: 1.4;
+}
+
+.scene .invite__hosts {
+  margin: clamp(6px, 1.4vh, 14px) 0;
+  font-size: clamp(18px, 2.6vh, 23px);
+  line-height: 1.3;
+}
+
+.scene .name-script {
+  margin-top: clamp(4px, 1.2vh, 12px);
+  font-size: clamp(44px, 6.6vh, 64px);
+  line-height: 1.05;
+}
+
+.scene .invite__parent {
+  font-size: clamp(15px, 2.1vh, 18px);
+  line-height: 1.35;
 }
 
 /* the opening is narrow, so long host names may wrap inside it */
@@ -1838,24 +1897,44 @@ html:not(.js) .scene {
    6. FAMILY (ivory)
    ========================================================== */
 .section--family {
-  padding-top: calc(var(--space-8) + 92px);
-  padding-bottom: 0;
+  --garden-h: min(calc(var(--colw) * 0.72 * 614 / 720), 26vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(56px, 7.5vh, 100px);
+  padding-bottom: calc(var(--garden-h) * 0.72);
   overflow: hidden;
+}
+
+.section--family .sec-head {
+  margin-bottom: clamp(10px, 2vh, 24px);
+}
+
+.section--family .script-title {
+  font-size: clamp(36px, min(10.5vw, 5.4vh), 50px);
+}
+
+.section--family .divider {
+  margin: var(--space-2) auto;
 }
 
 .family__flower {
   position: absolute;
   top: -8px;
-  right: -30px;
-  width: 132px;
+  right: -26px;
+  width: clamp(96px, 13vh, 132px);
   pointer-events: none;
 }
 
-.family__garden {
-  display: block;
-  width: calc(100% + var(--pad) * 2);
+.section--family .family__garden {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: auto;
+  height: var(--garden-h);
   max-width: none;
-  margin: calc(var(--space-6) * -1) calc(var(--pad) * -1) 0;
   pointer-events: none;
 }
 
@@ -1865,7 +1944,7 @@ html:not(.js) .scene {
 }
 
 .family__title {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-1);
   font-family: var(--f-caps);
   font-size: 13px;
   font-weight: 500;
@@ -1875,22 +1954,18 @@ html:not(.js) .scene {
 }
 
 .family__members {
-  font-size: 20px;
-  line-height: 1.6;
+  font-size: clamp(16px, 2.2vh, 20px);
+  line-height: 1.45;
+}
+
+.section--family .hairline {
+  margin: clamp(8px, 1.8vh, 20px) auto;
 }
 
 .family__line {
   display: block;
 }
 
-.family__group--card {
-  margin-top: var(--space-6);
-  padding: var(--space-5) var(--space-4);
-  border: 1px solid rgba(201, 164, 92, 0.6);
-  border-radius: 22px;
-  background: rgba(248, 230, 231, 0.88);
-  box-shadow: inset 0 0 0 4px var(--blush-2), inset 0 0 0 5px rgba(201, 164, 92, 0.3);
-}
 
 /* ==========================================================
    7. RSVP (ivory card on blush)
@@ -2428,21 +2503,4 @@ html:not(.js) .closing {
   }
 }
 
-/* keep the date row between the garlands on narrow phones */
-.cover .hero__date {
-  gap: calc(var(--colw) * 0.022);
-}
-
-.cover .hero__date span {
-  font-size: min(11.5px, calc(var(--colw) * 0.028));
-  letter-spacing: 0.2em;
-}
-
-.cover .hero__date b {
-  font-size: min(30px, calc(var(--colw) * 0.072));
-}
-
-.cover .hero__weekdays {
-  font-size: min(11px, calc(var(--colw) * 0.027));
-}
 

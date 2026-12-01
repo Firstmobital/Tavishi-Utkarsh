@@ -165,8 +165,8 @@ function doors(c) {
  */
 function hero(c) {
   const h = c.hero;
-  const dt = h.date;
   const v = c.invitation;
+  const opt = (cls, text, extra = '') => (text ? `<p class="${cls} reveal"${extra}>${esc(text)}</p>` : '');
   return {
     theme: 'photo',
     html: `
@@ -180,17 +180,14 @@ function hero(c) {
       <div class="cover__dim" aria-hidden="true"></div>
       <div class="petals" aria-hidden="true"></div>
       <div class="cover__content">
-        <p class="eyebrow hero__in" style="--i:0">${esc(h.preface)}</p>
         <h1 class="hero__names" id="cover-title">
           <span class="hero__name foil foil--deep hero__in" style="--i:1" data-text="${esc(c.couple.bride)}">${esc(c.couple.bride)}</span>
           <span class="hero__weds hero__in" style="--i:2">${esc(h.weds)}</span>
           <span class="hero__name foil foil--deep hero__in" style="--i:3" data-text="${esc(c.couple.groom)}">${esc(c.couple.groom)}</span>
         </h1>
-        <p class="hero__date hero__in" style="--i:4" aria-label="${esc(h.dateLine)}, ${esc(h.city)}">
-          <span>${esc(dt.month)}</span><i aria-hidden="true"></i><b>${esc(dt.days)}</b><i aria-hidden="true"></i><span>${esc(dt.year)}</span>
-        </p>
-        <p class="hero__weekdays hero__in" style="--i:5">${esc(dt.weekdays)} <span aria-hidden="true">·</span> ${esc(h.city)}</p>
-        <p class="hero__tag hero__in" style="--i:6">${esc(c.hashtag)}</p>
+        <div class="hero__in" style="--i:4">${divider('divider--small')}</div>
+        <p class="cover__date hero__in" style="--i:5">${esc(h.dateLine)}</p>
+        <p class="cover__city hero__in" style="--i:6">${esc(h.city)}</p>
       </div>
       <a class="scroll-cue hero__in" style="--i:7" href="#invitation" aria-label="Scroll to the invitation">
         <span>${esc(h.scrollLabel)}</span>${use('i-chevron', 'scroll-cue__icon')}
@@ -201,13 +198,13 @@ function hero(c) {
       <div class="scene">
         <div class="scene__content">
           <h2 class="visually-hidden" id="invite-title">Wedding invitation</h2>
-          <p class="invocation reveal" lang="hi">${esc(v.invocation)}</p>
+          ${opt('invocation', v.invocation, ' lang="hi"')}
           <p class="invite__text reveal">${lines(v.blessing)}</p>
           <p class="invite__hosts reveal">${names(v.hosts)}</p>
           <p class="invite__text reveal">${lines(v.request)}</p>
           <p class="name-script reveal reveal--script">${esc(v.bride.name)}</p>
           <p class="invite__parent reveal">${lines(v.bride.lines)}</p>
-          <p class="invite__with reveal">${esc(v.connector)}</p>
+          ${opt('invite__with', v.connector)}
           <p class="name-script reveal reveal--script">${esc(v.groom.name)}</p>
           <p class="invite__parent reveal">${lines(v.groom.lines)}</p>
         </div>
@@ -328,8 +325,6 @@ function eventCard(ev, i, c, venue) {
         : `<li class="is-solo"><span class="event__leader" aria-hidden="true"></span><span class="event__time">${esc(x.time)}</span><span class="event__leader" aria-hidden="true"></span></li>`,
     )
     .join('');
-  const ics = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(ev, c))}`;
-  const slug = `${c.couple.bride}-${c.couple.groom}-${ev.id}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
   const windowArt =
     venue && ev.photo
       ? `<div class="parallax" data-parallax="12">${img(ev.photo, { alt: '', sizes: '(min-width: 600px) 400px, 80vw' })}</div>`
@@ -357,7 +352,6 @@ function eventCard(ev, i, c, venue) {
                 ? ''
                 : `<a class="btn btn--gold" href="${esc(ev.map)}" target="_blank" rel="noopener noreferrer">${use('i-pin', 'icon')}${esc(t.mapLabel)}<span class="visually-hidden"> for ${esc(ev.name)} (opens Google Maps)</span></a>`
             }
-            <a class="btn btn--ghost" href="${ics}" download="${slug}.ics">${use('i-calendar', 'icon')}${esc(t.calendarLabel)}<span class="visually-hidden"> – ${esc(ev.name)}</span></a>
           </div>
         </div>
       </div>
@@ -424,8 +418,8 @@ function family(c) {
     .map((g, i) => {
       const members = g.members.map((m) => `<span class="family__line reveal">${names(m)}</span>`).join('');
       return `
-      ${i > 0 && !g.card ? `<div class="hairline reveal" aria-hidden="true"><span></span>${use('o-lotus', 'hairline__lotus')}<span></span></div>` : ''}
-      <div class="family__group${g.card ? ' family__group--card' : ''}">
+      ${i > 0 ? `<div class="hairline reveal" aria-hidden="true"><span></span>${use('o-lotus', 'hairline__lotus')}<span></span></div>` : ''}
+      <div class="family__group">
         ${g.title ? `<h3 class="family__title reveal">${esc(g.title)}</h3>` : ''}
         <p class="family__members">${members}</p>
       </div>`;

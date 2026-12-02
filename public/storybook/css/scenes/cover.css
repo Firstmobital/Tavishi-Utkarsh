@@ -63,11 +63,11 @@
 
 .scene[data-scene="cover"] .cv-cartouche {
   position: absolute;
-  left: 192px;
-  top: 306px; /* 336 in the source; up 30 with the names + dates (client 2026-10-15) */
+  left: 410px;
+  top: 348px; /* the flourish alone, centred on x 540 */
   z-index: 300; /* above the scene art (tops out ~270), below the copy (450) */
-  width: 697px;
-  height: 247px;
+  width: 260px;
+  height: 25px;
   pointer-events: none; /* decoration: the tap target below owns the gesture */
 }
 
@@ -163,7 +163,7 @@
 .scene[data-scene="cover"] .cv-hashtag {
   position: absolute;
   left: 140px;
-  top: 738px;
+  top: 598px;
   z-index: 300; /* above the scene art (tops out ~270), below the copy (450) */
   width: 800px;
   height: 46px;

@@ -14,7 +14,8 @@
     "wedding",
     "cocktail",
     "last",
-    "map"
+    "map",
+    "finale"
   ],
   "scenes": {
     "cover": {
@@ -1031,6 +1032,216 @@
         "h": 2400
       },
       "layers": []
+    },
+    "finale": {
+      "title": "With Love",
+      "base": {
+        "src": "assets/scenes/names/base.webp",
+        "x": 0,
+        "y": -240,
+        "w": 1080,
+        "h": 2400
+      },
+      "layers": [
+        {
+          "id": "cloud-1",
+          "src": "assets/scenes/names/layers/cloud-1.webp",
+          "x": -186,
+          "y": 141,
+          "w": 681,
+          "h": 143,
+          "z": 10
+        },
+        {
+          "id": "cloud-2",
+          "src": "assets/scenes/names/layers/cloud-2.webp",
+          "x": 583,
+          "y": 472,
+          "w": 577,
+          "h": 121,
+          "z": 20
+        },
+        {
+          "id": "cloud-3",
+          "src": "assets/scenes/names/layers/cloud-3.webp",
+          "x": 707,
+          "y": 172,
+          "w": 576,
+          "h": 122,
+          "z": 30
+        },
+        {
+          "id": "cloud-4",
+          "src": "assets/scenes/names/layers/cloud-4.webp",
+          "x": -203,
+          "y": 383,
+          "w": 576,
+          "h": 122,
+          "z": 40
+        },
+        {
+          "id": "cloud-5",
+          "src": "assets/scenes/names/layers/cloud-5.webp",
+          "x": 415,
+          "y": 324,
+          "w": 274,
+          "h": 86,
+          "z": 50
+        },
+        {
+          "id": "bush-left",
+          "src": "assets/scenes/names/layers/bush-left.webp",
+          "x": -21,
+          "y": 960,
+          "w": 143,
+          "h": 312,
+          "z": 60
+        },
+        {
+          "id": "bush-row-mid",
+          "src": "assets/scenes/names/layers/bush-row-mid.webp",
+          "x": 216,
+          "y": 1395,
+          "w": 1080,
+          "h": 348,
+          "z": 70
+        },
+        {
+          "id": "bush-row-right",
+          "src": "assets/scenes/names/layers/bush-row-right.webp",
+          "x": 696,
+          "y": 1555,
+          "w": 1052,
+          "h": 209,
+          "z": 80
+        },
+        {
+          "id": "bush-mid-right",
+          "src": "assets/scenes/names/layers/bush-mid-right.webp",
+          "x": 830,
+          "y": 971,
+          "w": 284,
+          "h": 324,
+          "z": 90
+        },
+        {
+          "id": "tree-left",
+          "src": "assets/scenes/names/layers/tree-left.webp",
+          "x": -181,
+          "y": 1201,
+          "w": 468,
+          "h": 542,
+          "z": 100
+        },
+        {
+          "id": "bush-front-right",
+          "src": "assets/scenes/names/layers/bush-front-right.webp",
+          "x": 896,
+          "y": 1635,
+          "w": 550,
+          "h": 368,
+          "z": 110
+        },
+        {
+          "id": "yellow-cluster-1",
+          "src": "assets/scenes/names/layers/yellow-cluster-1.webp",
+          "x": 766,
+          "y": 1038,
+          "w": 286,
+          "h": 85,
+          "z": 120
+        },
+        {
+          "id": "yellow-cluster-2",
+          "src": "assets/scenes/names/layers/yellow-cluster-2.webp",
+          "x": -211,
+          "y": 1353,
+          "w": 286,
+          "h": 85,
+          "z": 130
+        },
+        {
+          "id": "yellow-cluster-3",
+          "src": "assets/scenes/names/layers/yellow-cluster-3.webp",
+          "x": -51,
+          "y": 1430,
+          "w": 286,
+          "h": 85,
+          "z": 140
+        },
+        {
+          "id": "yellow-cluster-4",
+          "src": "assets/scenes/names/layers/yellow-cluster-4.webp",
+          "x": -125,
+          "y": 1353,
+          "w": 286,
+          "h": 85,
+          "z": 150
+        },
+        {
+          "id": "yellow-cluster-5",
+          "src": "assets/scenes/names/layers/yellow-cluster-5.webp",
+          "x": 696,
+          "y": 1074,
+          "w": 286,
+          "h": 85,
+          "z": 160
+        },
+        {
+          "id": "tuft-mid",
+          "src": "assets/scenes/names/layers/tuft-mid.webp",
+          "x": 472,
+          "y": 1264,
+          "w": 122,
+          "h": 101,
+          "z": 180
+        },
+        {
+          "id": "vine-left",
+          "src": "assets/scenes/names/layers/vine-left.webp",
+          "x": -460,
+          "y": 355,
+          "w": 578,
+          "h": 622,
+          "z": 190
+        },
+        {
+          "id": "vine-right",
+          "src": "assets/scenes/names/layers/vine-right.webp",
+          "x": 942,
+          "y": 166,
+          "w": 253,
+          "h": 391,
+          "z": 200
+        },
+        {
+          "id": "roses-left",
+          "src": "assets/scenes/names/layers/roses-left.webp",
+          "x": -77,
+          "y": 537,
+          "w": 191,
+          "h": 265,
+          "z": 210
+        },
+        {
+          "id": "sprig-right",
+          "src": "assets/scenes/names/layers/sprig-right.webp",
+          "x": 839,
+          "y": -148,
+          "w": 462,
+          "h": 323,
+          "z": 220
+        },
+        {
+          "id": "sprig-left",
+          "src": "assets/scenes/names/layers/sprig-left.webp",
+          "x": -167,
+          "y": -136,
+          "w": 462,
+          "h": 323,
+          "z": 230
+        }
+      ]
     }
   }
 }

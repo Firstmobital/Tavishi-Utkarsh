@@ -53,6 +53,17 @@ function loadConfig() {
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
+/** A right-pointing chevron: the map is no longer the last page. */
+function nextIcon() {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS(SVG_NS, "path");
+  p.setAttribute("d", "M9 5l7 7-7 7");
+  svg.appendChild(p);
+  return svg;
+}
+
 /** A circular arrow, drawn as geometry: a 300-degree arc and a chevron head. */
 function replayIcon() {
   const svg = document.createElementNS(SVG_NS, "svg");
@@ -134,11 +145,11 @@ function armMap(ctx) {
   const replay = document.createElement("button");
   replay.type = "button";
   replay.className = "mp-fx mp-replay";
-  replay.setAttribute("aria-label", "Replay");
-  replay.appendChild(replayIcon());
+  replay.setAttribute("aria-label", "Continue");
+  replay.appendChild(nextIcon());
   ctx.el.appendChild(replay);
   ctx.on(replay, "click", function () {
-    ctx.stage.jump(0);
+    ctx.complete(); /* on to the finale page (js/scenes/finale.js) */
   });
 
   /* The venue tabs + the selected venue's name and events. Chrome in design px, like

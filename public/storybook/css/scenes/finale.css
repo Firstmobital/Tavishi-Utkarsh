@@ -1,0 +1,112 @@
+/* finale.css — the last page: countdown + replay (js/scenes/finale.js).
+   The countdown sits on the frame's centre line under "awaits your presence", in the
+   cover's old countdown style: rose rule, rounded corners, no fill. Design px. */
+
+.scene[data-scene="finale"] .fn-countdown {
+  position: absolute;
+  left: 193px;
+  top: 560px;
+  z-index: 450;
+  box-sizing: border-box;
+  display: flex;
+  width: 695px;
+  height: 120px;
+  border: 3px solid #b52645;
+  border-radius: 32px;
+  background: rgba(255, 252, 246, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-lg, 700ms) var(--ease-out, ease-out);
+}
+
+.scene[data-scene="finale"] .fn-countdown.is-on {
+  opacity: 1;
+}
+
+.scene[data-scene="finale"] .fn-countdown[hidden] {
+  display: none;
+}
+
+.scene[data-scene="finale"] .fn-countdown__cell {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.scene[data-scene="finale"] .fn-countdown__cell + .fn-countdown__cell::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: rgba(181, 38, 69, 0.6);
+}
+
+.scene[data-scene="finale"] .fn-countdown__num {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 60px;
+  line-height: 0.9;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum", "tnum";
+  color: #b52645;
+}
+
+.scene[data-scene="finale"] .fn-countdown__label {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  text-transform: uppercase;
+  font-feature-settings: "case";
+  color: #b52645;
+}
+
+.scene[data-scene="finale"] .fn-replay {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-b, 0px) + 74px);
+  z-index: 460;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(46, 36, 26, 0.52);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 210, 162, 0.55),
+    0 4px 14px rgba(46, 36, 26, 0.3);
+  color: var(--ivory, #fbf7ef);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-lg, 700ms) var(--ease-out, ease-out);
+}
+
+.scene[data-scene="finale"] .fn-replay.is-on {
+  opacity: 1;
+}
+
+.scene[data-scene="finale"] .fn-replay svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene[data-scene="finale"] .fn-replay:focus-visible {
+  outline: 3px solid var(--gold-hi, #e8d2a2);
+  outline-offset: 3px;
+}

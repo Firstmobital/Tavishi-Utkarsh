@@ -54,7 +54,9 @@
     "mayra-mehendi": "Tap the lanterns",
     "cocktail": "Touch the mirror",
     "wedding": "Tap to shower blessings",
-    "last": "Tap to see the venues"
+    "last": "Tap to see the venues",
+    "finale": "",
+    "map": ""
   },
   "map": {
     "label": "Get Directions",

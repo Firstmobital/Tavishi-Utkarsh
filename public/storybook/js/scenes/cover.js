@@ -252,7 +252,7 @@ function mountCartouche(ctx) {
   const img = document.createElement("img");
   img.className = "cv-cartouche";
   /* -single: the same ink with the two divider rules cleared, for the one-date cover */
-  img.src = ONE_DATE ? "assets/fx/date-cartouche-single.webp?v=1" : "assets/fx/date-cartouche.webp?v=1";
+  img.src = "assets/fx/flourish.webp?v=1"; /* the date box is gone; only its flourish stays */
   img.alt = "";
   img.setAttribute("aria-hidden", "true");
   img.decoding = "async";
@@ -634,7 +634,7 @@ kit.defineScene("cover", {
     /* the client's #TAANYAकाLAKSHAY lettering under the venue */
     mountHashtag(ctx);
     /* ... and the live countdown under it */
-    mountCountdown(ctx);
+    /* the countdown moved to the finale page (js/scenes/finale.js) */
     state = { bob: null, walking: false };
     /* revisit: no sheet of transition light may survive a previous visit */
     ctx.el.querySelectorAll(".cv-sheet").forEach(function (n) {

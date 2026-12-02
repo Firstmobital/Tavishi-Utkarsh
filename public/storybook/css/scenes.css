@@ -44,6 +44,7 @@
 @import url("scenes/wedding.css?v=4");
 @import url("scenes/last.css?v=5");
 @import url("scenes/map.css?v=2");
+@import url("scenes/finale.css?v=1");
 
 /* --------------------------------------------------- per-scene ground tint */
 /* Painted behind the artwork so a decoding base image never flashes white, and so
@@ -57,6 +58,7 @@
 .scene[data-scene="haldi"]         { --scene-bg: #c9e5ec; --scene-ink: #3a3128; }
 .scene[data-scene="wedding"]       { --scene-bg: #f4f3ed; --scene-ink: #3a3128; }
 .scene[data-scene="last"]          { --scene-bg: #d1eaf5; --scene-ink: #3a3128; }
+.scene[data-scene="finale"]        { --scene-bg: #dfeef3; --scene-ink: #3a3128; }
 .scene[data-scene="map"]           { --scene-bg: #ddebf2; --scene-ink: #3a3128; }
 
 /* --------------------------------------------------------- dev placeholder */

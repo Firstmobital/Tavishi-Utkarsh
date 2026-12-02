@@ -166,14 +166,14 @@
   top: 598px;
   z-index: 300; /* above the scene art (tops out ~270), below the copy (450) */
   width: 800px;
-  height: 46px;
+  height: 56px;
   margin: 0;
   text-align: center;
-  font: 600 34px/46px "Cormorant Garamond", serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-feature-settings: "case";
-  color: #b8862f;
-  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.55);
+  /* mixed case, larger, deeper gold and a soft light halo: reads clearly on the sky */
+  font: 600 44px/56px "Cormorant Garamond", serif;
+  letter-spacing: 0.03em;
+  color: #8f5f12;
+  text-shadow: 0 0 6px rgba(255, 252, 240, 0.95), 0 0 14px rgba(255, 252, 240, 0.8),
+    0 1px 0 rgba(255, 248, 230, 0.9);
   pointer-events: none;
 }

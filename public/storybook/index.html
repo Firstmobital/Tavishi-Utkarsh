@@ -69,12 +69,12 @@
   <link rel="stylesheet" href="css/scenes.css?v=17" />
   <link rel="stylesheet" href="css/nav.css?v=3" />
   <!-- last: its gate rules override the entry cascade in css/stage.css -->
-  <link rel="stylesheet" href="css/intro.css?v=11" />
+  <link rel="stylesheet" href="css/intro.css?v=12" />
 
   <!-- classic + defer, ordered BEFORE the module below: deferred classic scripts and
        module scripts share one execution list in document order, so intro.js is always
        running (and has set MS.introAlive) before main.js's failsafe looks for it. -->
-  <script defer src="js/intro.js?v=7"></script>
+  <script defer src="js/intro.js?v=8"></script>
   <script type="module" src="js/main.js?v=23"></script>
 
   <noscript>
@@ -115,24 +115,13 @@
                muted playsinline webkit-playsinline preload="auto"
                disablepictureinpicture disableremoteplayback
                poster="assets/intro/curtain-poster-lt-v1.webp" aria-hidden="true">
-          <source src="assets/intro/curtain-tu-v2.mp4" type="video/mp4" />
+          <source src="assets/intro/curtain-tu-v3.mp4" type="video/mp4" />
         </video>
         <!-- stands in for the video's first frame across the ~430ms Chrome spends
              between play() dropping the <video> poster and presenting frame 1 -->
         <img class="ms-intro__poster" data-intro-poster
              src="assets/intro/curtain-poster-lt-v1.webp" alt=""
              decoding="async" fetchpriority="high" draggable="false" />
-        <!-- the opened page: the peacock artwork with the couple's lines, faded in over
-             the clip's last frame while it waits for "Tap to open" -->
-        <div class="ms-intro__end" aria-hidden="true">
-          <div class="ms-intro__art">
-            <span class="ms-intro__line ms-intro__q1">Of all the matches in the world,</span>
-            <span class="ms-intro__line ms-intro__q2">his favourite match was made in heaven.</span>
-            <span class="ms-intro__line ms-intro__n1">Tavishi</span>
-            <span class="ms-intro__line ms-intro__amp">&amp;</span>
-            <span class="ms-intro__line ms-intro__n2">Utkarsh</span>
-          </div>
-        </div>
         <!-- the U·T wax seal pressed where the two curtains meet; lifts away on the tap -->
         <img class="ms-intro__seal" src="assets/intro/seal-ut.webp" alt=""
              width="480" height="480" decoding="async" fetchpriority="high" draggable="false" />

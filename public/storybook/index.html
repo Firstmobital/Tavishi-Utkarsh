@@ -69,7 +69,7 @@
   <link rel="stylesheet" href="css/scenes.css?v=17" />
   <link rel="stylesheet" href="css/nav.css?v=3" />
   <!-- last: its gate rules override the entry cascade in css/stage.css -->
-  <link rel="stylesheet" href="css/intro.css?v=9" />
+  <link rel="stylesheet" href="css/intro.css?v=10" />
 
   <!-- classic + defer, ordered BEFORE the module below: deferred classic scripts and
        module scripts share one execution list in document order, so intro.js is always
@@ -125,8 +125,13 @@
         <!-- the opened page: the peacock artwork with the couple's lines, faded in over
              the clip's last frame while it waits for "Tap to open" -->
         <div class="ms-intro__end" aria-hidden="true">
-          <p class="ms-intro__quote">Of all the matches in the world,<br />his favourite match was made in heaven.</p>
-          <p class="ms-intro__names"><span>Tavishi</span><span class="ms-intro__amp">&amp;</span><span>Utkarsh</span></p>
+          <div class="ms-intro__art">
+            <span class="ms-intro__line ms-intro__q1">Of all the matches in the world,</span>
+            <span class="ms-intro__line ms-intro__q2">his favourite match was made in heaven.</span>
+            <span class="ms-intro__line ms-intro__n1">Tavishi</span>
+            <span class="ms-intro__line ms-intro__amp">&amp;</span>
+            <span class="ms-intro__line ms-intro__n2">Utkarsh</span>
+          </div>
         </div>
         <!-- the U·T wax seal pressed where the two curtains meet; lifts away on the tap -->
         <img class="ms-intro__seal" src="assets/intro/seal-ut.webp" alt=""

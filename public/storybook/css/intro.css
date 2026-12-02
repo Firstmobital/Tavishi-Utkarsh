@@ -89,51 +89,67 @@
 }
 
 /* -------------------------------------------------------------- end page */
-/* When the curtains have parted, the peacock artwork fades in over the clip's last
-   frame (covering the drapes' edges) with the couple's lines set in HTML on top.
-   Sizes are in cqw so they track the overlay's width on every phone. */
+/* When the curtains have parted, this page takes over from the clip's last frame: the
+   same frame (its baked-in text painted out) with the quote and names re-set in HTML.
+   .ms-intro__art mirrors the video's own box maths (720x1280, object-fit: cover,
+   centred), and every line sits on the clip's own baseline in that frame's units
+   (--u = one clip pixel), so the swap is a straight cut that only changes the words
+   that differ — no crossfade, no doubled text. */
 .ms-intro__end {
   position: absolute;
   inset: 0;
   z-index: 2;
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 30%;
-  background: #f7f1e1 url("../assets/intro/end-bg-plain.webp") center / cover no-repeat; /* the clip's own last frame, its baked-in text painted out */
-  text-align: center;
+  container-type: size;
+  overflow: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 900ms var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1));
 }
 
 .ms-intro.is-ended .ms-intro__end {
   opacity: 1;
 }
 
-.ms-intro__quote {
-  margin: 0;
-  font: italic 500 5.3cqw/1.5 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.01em;
-  color: #9a6514;
-  text-shadow: 0 0 8px rgba(255, 250, 235, 0.9);
+.ms-intro__art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 100cqh * 0.5625);
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%);
+  container-type: size;
+  background: #f7f1e1 url("../assets/intro/end-bg-plain.webp") center / 100% 100% no-repeat;
+  --u: calc(100cqh / 1280);
 }
 
-.ms-intro__names {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 7cqw 0 0;
-  font: 400 12cqw/1.1 "Rungkut", "Cormorant Garamond", Georgia, serif;
-  color: #535514;
-  text-shadow: 0 0 10px rgba(255, 250, 235, 0.85);
+.ms-intro__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * var(--t));
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1;
 }
 
+.ms-intro__q1,
+.ms-intro__q2 {
+  font: italic 500 calc(var(--u) * var(--s)) / 1 "Cormorant Garamond", Georgia, serif;
+  color: #906a2f;
+}
+
+.ms-intro__n1,
+.ms-intro__n2,
 .ms-intro__amp {
-  margin: 2cqw 0;
-  font: 400 8cqw/1 "Cormorant Garamond", Georgia, serif;
+  font: 400 calc(var(--u) * var(--s)) / 1 "Rungkut", "Cormorant Garamond", Georgia, serif;
+  color: #747b4d;
 }
+
+/* --t = top of the line box, --s = font size, both in clip pixels */
+.ms-intro__q1 { --t: 406; --s: 42; }
+.ms-intro__q2 { --t: 464; --s: 42; }
+.ms-intro__n1 { --t: 580; --s: 73; }
+.ms-intro__amp { --t: 717; --s: 51; }
+.ms-intro__n2 { --t: 801; --s: 71; }
 
 /* ------------------------------------------------------------------ seal */
 /* The U·T wax seal, centred on the seam where the two drapes meet. It sits above the

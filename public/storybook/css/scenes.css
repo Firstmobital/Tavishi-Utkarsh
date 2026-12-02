@@ -52,7 +52,7 @@
 
 .scene[data-scene="cover"]         { --scene-bg: #c4dfef; --scene-ink: #3a3128; }
 .scene[data-scene="names"]         { --scene-bg: #e0eaef; --scene-ink: #3a3128; }
-.scene[data-scene="mayra-mehendi"] { --scene-bg: #ede1d6; --scene-ink: #3a3128; }
+.scene[data-scene="mayra-mehendi"] { --scene-bg: #0b1638; --scene-ink: #fbf7ef; }
 .scene[data-scene="cocktail"]      { --scene-bg: #051333; --scene-ink: #fbf7ef; }
 .scene[data-scene="haldi"]         { --scene-bg: #c9e5ec; --scene-ink: #3a3128; }
 .scene[data-scene="wedding"]       { --scene-bg: #f4f3ed; --scene-ink: #3a3128; }
@@ -73,7 +73,7 @@
 
 .scene--placeholder[data-scene="cover"]         { --ph-a: #c4dfef; --ph-b: #eae3d6; --ph-c: #8fa06a; }
 .scene--placeholder[data-scene="names"]         { --ph-a: #e0eaef; --ph-b: #eef1e6; --ph-c: #7b8b5e; }
-.scene--placeholder[data-scene="mayra-mehendi"] { --ph-a: #ede1d6; --ph-b: #e9cfd6; --ph-c: #4c5f3c; }
+.scene--placeholder[data-scene="mayra-mehendi"] { --ph-a: #13224f; --ph-b: #0b1638; --ph-c: #c9a35c; }
 .scene--placeholder[data-scene="cocktail"]      { --ph-a: #0d2a52; --ph-b: #051333; --ph-c: #c9a35c; }
 .scene--placeholder[data-scene="haldi"]         { --ph-a: #c9e5ec; --ph-b: #f2e7c4; --ph-c: #8fa06a; }
 .scene--placeholder[data-scene="wedding"]       { --ph-a: #f4f3ed; --ph-b: #f0dfe0; --ph-c: #4c5f3c; }

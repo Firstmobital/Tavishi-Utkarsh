@@ -284,7 +284,7 @@
       ]
     },
     "mayra-mehendi": {
-      "title": "Mayra & Mehendi",
+      "title": "Wedding Reception",
       "base": {
         "src": "assets/scenes/mayra-mehendi/base.webp",
         "x": 0,
@@ -294,8 +294,26 @@
       },
       "layers": [
         {
+          "id": "sky-lanterns",
+          "src": "assets/scenes/mayra-mehendi/layers/sky-lanterns.webp",
+          "x": 0,
+          "y": 640,
+          "w": 1080,
+          "h": 560,
+          "z": 4
+        },
+        {
+          "id": "chandelier-arch",
+          "src": "assets/scenes/cocktail/layers/chandelier-tree-1.webp",
+          "x": 390,
+          "y": 985,
+          "w": 300,
+          "h": 299,
+          "z": 6
+        },
+        {
           "id": "balloon",
-          "src": "assets/scenes/mayra-mehendi/layers/balloon.webp",
+          "src": "assets/scenes/mayra-mehendi/layers/lanterns.webp",
           "x": 56,
           "y": 1186,
           "w": 235,
@@ -358,6 +376,42 @@
           "z": 70
         },
         {
+          "id": "chandelier-a",
+          "src": "assets/scenes/cocktail/layers/chandelier-top-3.webp",
+          "x": 30,
+          "y": -150,
+          "w": 238,
+          "h": 493,
+          "z": 72
+        },
+        {
+          "id": "chandelier-c",
+          "src": "assets/scenes/cocktail/layers/chandelier-top-1.webp",
+          "x": 250,
+          "y": -205,
+          "w": 166,
+          "h": 331,
+          "z": 73
+        },
+        {
+          "id": "chandelier-d",
+          "src": "assets/scenes/cocktail/layers/chandelier-top-1.webp",
+          "x": 680,
+          "y": -195,
+          "w": 166,
+          "h": 331,
+          "z": 74
+        },
+        {
+          "id": "chandelier-b",
+          "src": "assets/scenes/cocktail/layers/chandelier-top-2.webp",
+          "x": 860,
+          "y": -80,
+          "w": 188,
+          "h": 377,
+          "z": 75
+        },
+        {
           "id": "drapes",
           "src": "assets/scenes/mayra-mehendi/layers/drapes.webp",
           "x": -24,
@@ -365,60 +419,6 @@
           "w": 1133,
           "h": 343,
           "z": 80
-        },
-        {
-          "id": "tassel-right",
-          "src": "assets/scenes/mayra-mehendi/layers/tassel-right.webp",
-          "x": 908,
-          "y": 106,
-          "w": 150,
-          "h": 295,
-          "z": 90
-        },
-        {
-          "id": "tassel-left",
-          "src": "assets/scenes/mayra-mehendi/layers/tassel-left.webp",
-          "x": 19,
-          "y": 5,
-          "w": 150,
-          "h": 295,
-          "z": 100
-        },
-        {
-          "id": "chhatri-left",
-          "src": "assets/scenes/mayra-mehendi/layers/chhatri-left.webp",
-          "x": 78,
-          "y": -48,
-          "w": 305,
-          "h": 250,
-          "z": 110
-        },
-        {
-          "id": "chhatri-right",
-          "src": "assets/scenes/mayra-mehendi/layers/chhatri-right.webp",
-          "x": 676,
-          "y": -103,
-          "w": 387,
-          "h": 318,
-          "z": 120
-        },
-        {
-          "id": "chhatri-mid",
-          "src": "assets/scenes/mayra-mehendi/layers/chhatri-mid.webp",
-          "x": 361,
-          "y": -174,
-          "w": 334,
-          "h": 271,
-          "z": 130
-        },
-        {
-          "id": "tassel-mid",
-          "src": "assets/scenes/mayra-mehendi/layers/tassel-mid.webp",
-          "x": 611,
-          "y": -80,
-          "w": 126,
-          "h": 248,
-          "z": 140
         }
       ]
     },

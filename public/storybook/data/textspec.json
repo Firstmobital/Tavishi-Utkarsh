@@ -1483,7 +1483,7 @@
      "sizePx": 93.46,
      "lineHeightPx": 112.15,
      "trackingEm": 0.0,
-     "color": "#566133",
+     "color": "#ffffff",
      "textAlign": "center",
      "textTransform": "mixed",
      "outline": null,
@@ -1520,7 +1520,7 @@
        "text": "15th",
        "sizePx": 93.46,
        "lineHeightPx": 112.15,
-       "color": "#566133",
+       "color": "#ffffff",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
@@ -1552,7 +1552,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 0,
@@ -1574,7 +1574,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       }
      ]
     },
@@ -1599,7 +1599,7 @@
      "sizePx": 45.83,
      "lineHeightPx": 55.0,
      "trackingEm": 0.06,
-     "color": "#566133",
+     "color": "#ffffff",
      "textAlign": "center",
      "textTransform": "uppercase",
      "outline": null,
@@ -1636,7 +1636,7 @@
        "text": "January, 2027",
        "sizePx": 45.83,
        "lineHeightPx": 55.0,
-       "color": "#566133",
+       "color": "#ffffff",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.06,
@@ -1668,7 +1668,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       }
      ]
     },
@@ -1693,7 +1693,7 @@
      "sizePx": 95.83,
      "lineHeightPx": 115.0,
      "trackingEm": 0.0,
-     "color": "#a63350",
+     "color": "#ffeebf",
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
@@ -1730,7 +1730,7 @@
        "text": "Wedding Reception",
        "sizePx": 95.83,
        "lineHeightPx": 115.0,
-       "color": "#a63350",
+       "color": "#ffeebf",
        "fontFamily": "Hello Bride",
        "fontWeight": 400,
        "trackingEm": 0.0,
@@ -1760,7 +1760,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#a63350"
+       "color": "#ffeebf"
       }
      ]
     },
@@ -1786,7 +1786,7 @@
      "sizePx": 50.0,
      "lineHeightPx": 60.0,
      "trackingEm": 0.0,
-     "color": "#566133",
+     "color": "#ffffff",
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
@@ -1823,7 +1823,7 @@
        "text": "Dinner – 7:30 PM Onwards",
        "sizePx": 50.0,
        "lineHeightPx": 60.0,
-       "color": "#566133",
+       "color": "#ffffff",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
@@ -1837,7 +1837,7 @@
        "text": "Baraat Swagat – 8:00 PM",
        "sizePx": 50.0,
        "lineHeightPx": 60.0,
-       "color": "#566133",
+       "color": "#ffffff",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
@@ -1868,7 +1868,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 0,
@@ -1890,7 +1890,7 @@
        "ligatures": false,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 0,
@@ -1912,7 +1912,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 0,
@@ -1934,7 +1934,7 @@
        "ligatures": false,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 0,
@@ -1956,7 +1956,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 1,
@@ -1978,7 +1978,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 1,
@@ -2000,7 +2000,7 @@
        "ligatures": false,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 1,
@@ -2022,7 +2022,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 1,
@@ -2044,7 +2044,7 @@
        "ligatures": false,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 1,
@@ -2066,7 +2066,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       }
      ]
     },
@@ -2093,7 +2093,7 @@
      "sizePx": 37.5,
      "lineHeightPx": 45.0,
      "trackingEm": 0.0,
-     "color": "#566133",
+     "color": "#ffffff",
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
@@ -2130,7 +2130,7 @@
        "text": "Venue",
        "sizePx": 37.5,
        "lineHeightPx": 45.0,
-       "color": "#566133",
+       "color": "#ffffff",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
@@ -2144,7 +2144,7 @@
        "text": "Raj Mahal Palace,",
        "sizePx": 50.0,
        "lineHeightPx": 60.0,
-       "color": "#566133",
+       "color": "#ffffff",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
@@ -2158,7 +2158,7 @@
        "text": "Jaipur",
        "sizePx": 50.0,
        "lineHeightPx": 56.0,
-       "color": "#566133",
+       "color": "#ffffff",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
@@ -2189,7 +2189,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 1,
@@ -2211,7 +2211,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       },
       {
        "line": 2,
@@ -2233,7 +2233,7 @@
        "ligatures": true,
        "fauxBold": false,
        "fauxItalic": false,
-       "color": "#566133"
+       "color": "#ffffff"
       }
      ]
     }

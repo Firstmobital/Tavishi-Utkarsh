@@ -1,7 +1,9 @@
 /* mayra-mehendi.js — scene 3 of 7. "Mayra & Mehendi"
  *
- * ART        base (blush paper, bougainvillea arch, stairs, trees, carpet) + a hanging
- *            canopy (drapes, three floral groom's umbrellas, three fringe lamps),
+ * ART        night version for the Wedding Reception: base repainted to a starry sky
+ *            (tools in the repo history), crystal chandeliers from the cocktail scene
+ *            hanging under the drapes and in the arch, sky lanterns in place of the
+ *            balloon (the layer keeps the id "balloon" so the lift code is unchanged),
  *            the sehra bandi on the stairs (sehra-group, man-left, dancer), the pink
  *            hot-air balloon parked at the left, and static pots / flower rows.
  * AMBIENT    the canopy sways — every umbrella and tassel on its own period and phase —
@@ -39,16 +41,13 @@ const HINT_AT = [173, 1300]; /* centre of the envelope, well clear of the basket
    alternating signs make neighbours lean opposite ways (kit rule: antiphase is a
    NEGATIVE amplitude, never phase 0.5). */
 const UMBRELLAS = [
-  { id: "chhatri-left", deg: 2.6, dur: 5200, phase: 0 },
-  { id: "chhatri-mid", deg: -2.2, dur: 6300, phase: 0.42 },
-  { id: "chhatri-right", deg: 3, dur: 4700, phase: 0.71 }
+  { id: "chandelier-a", deg: 1.2, dur: 6400, phase: 0 },
+  { id: "chandelier-c", deg: -1.0, dur: 7100, phase: 0.42 },
+  { id: "chandelier-d", deg: 1.1, dur: 5900, phase: 0.71 },
+  { id: "chandelier-b", deg: -1.3, dur: 6800, phase: 0.2 }
 ];
 
-const TASSELS = [
-  { id: "tassel-left", deg: -3, dur: 4400, phase: 0.18 },
-  { id: "tassel-mid", deg: 3, dur: 5100, phase: 0.63 },
-  { id: "tassel-right", deg: -2.6, dur: 4800, phase: 0.9 }
-];
+const TASSELS = [];
 
 /* ------------------------------------------------------------------- lift-off */
 
@@ -168,6 +167,8 @@ function startAmbient(ctx) {
 
   /* the swags only breathe — a drape that visibly moved would drag the whole ceiling */
   fx.breathe(ctx.layer("drapes"), { scale: 1.012, dur: 26000, origin: "50% 0%" });
+  fx.breathe(ctx.layer("chandelier-arch"), { scale: 1.01, dur: 9000, origin: "50% 0%" });
+  fx.sway(ctx.layer("sky-lanterns"), { deg: 0.6, dur: 14000, origin: "50% 50%", phase: 0.3 });
 
   /* the party: the sehra group breathes rather than wobbles, the standing man shifts
      his weight, and the dancer is the only one actually on the beat */
@@ -217,7 +218,7 @@ function armTap(ctx) {
   const hit = document.createElement("button");
   hit.type = "button";
   hit.className = "mm-hit";
-  hit.setAttribute("aria-label", "Send the balloon up");
+  hit.setAttribute("aria-label", "Release the lanterns");
   const left = Math.max(0, BALLOON.x - HIT_PAD);
   hit.style.setProperty("--x", left + "px");
   hit.style.setProperty("--y", BALLOON.y - HIT_PAD + "px");

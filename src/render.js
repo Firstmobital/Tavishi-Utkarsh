@@ -6,7 +6,7 @@
  */
 import { archPath, ARCH_TOP } from './lib/arch.js';
 import { sprite, use, divider } from './lib/ornaments.js';
-import { doorSymbol, seal } from './lib/doors.js';
+import { doorSymbol, doorFrame, doorLeaf } from './lib/doors.js';
 import { images } from './generated/images.js';
 
 /* ---------- helpers ---------- */
@@ -86,18 +86,12 @@ const photoOuter = archPath({ W: PHOTO.W, topH: PHOTO.top, bottom: PHOTO.H + 8, 
 const windowLine = archPath({ W: WINDOW.W, topH: WINDOW.top, bottom: WINDOW.H, closed: true });
 
 /* ---------- section dividers ---------- */
-// colour at the top of each themed section (what a divider is filled with)
-const TOP = {
-  ivory: '#EBEAE5',
-  emerald: '#0F3D2E',
-  blush: '#EBEAE5',
-  paper: '#EBEAE5',
-  maroon: '#6F1025',
-  velvet: '#54111A',
-};
+// colour at the bottom (from) / top (to) of each themed section
+const BOTTOM = { ivory: '#FBF5EE', emerald: '#0B2E23', blush: '#F3D9DC', photo: '#0B2E23' };
+const TOP = { ivory: '#FBF5EE', emerald: '#0F3D2E', blush: '#F3D9DC', photo: '#0B2E23' };
 
 /** A row of scalloped jharokha arches rising into the previous section. */
-function arcadeEdge(to) {
+function arcadeEdge(from, to) {
   const n = 9;
   const w = 400 / n;
   let fillD = 'M0 30';
@@ -108,7 +102,7 @@ function arcadeEdge(to) {
     lineD += i === 0 ? d : d.replace(/^M/, 'L');
   }
   fillD += 'L400 30Z';
-  return `<div class="edge edge--arcade" aria-hidden="true" style="--to:${TOP[to]}">
+  return `<div class="edge edge--arcade" aria-hidden="true" style="--from:${BOTTOM[from]};--to:${TOP[to]}">
     <svg viewBox="0 0 400 30" preserveAspectRatio="none" focusable="false">
       <path d="${fillD}" fill="var(--to)"/>
       <path d="${lineD}" fill="none" stroke="#C9A45C" stroke-width="1" vector-effect="non-scaling-stroke"/>
@@ -117,8 +111,8 @@ function arcadeEdge(to) {
 }
 
 /** A soft rising curve with a gold filigree line and a lotus medallion. */
-function filigreeEdge(to) {
-  return `<div class="edge edge--filigree" aria-hidden="true" style="--to:${TOP[to]}">
+function filigreeEdge(from, to) {
+  return `<div class="edge edge--filigree" aria-hidden="true" style="--from:${BOTTOM[from]};--to:${TOP[to]}">
     <svg viewBox="0 0 400 44" preserveAspectRatio="none" focusable="false">
       <path d="M0 44V30C110 30 150 12 200 12S290 30 400 30V44Z" fill="var(--to)"/>
       <path d="M0 30C110 30 150 12 200 12S290 30 400 30" fill="none" stroke="#C9A45C" stroke-width="1" vector-effect="non-scaling-stroke"/>
@@ -128,7 +122,7 @@ function filigreeEdge(to) {
   </div>`;
 }
 
-const edgeBetween = (from, to) => (to === 'emerald' || to === 'maroon' ? arcadeEdge(to) : filigreeEdge(to));
+const edgeBetween = (from, to) => (to === 'emerald' ? arcadeEdge(from, to) : filigreeEdge(from, to));
 
 /* ---------- section pieces ---------- */
 const sectionHead = (eyebrow, title, sub = '', id = '') => `
@@ -145,72 +139,75 @@ function doors(c) {
   <div class="doors" role="dialog" aria-modal="true" aria-label="Wedding invitation">
     <div class="doors__stage">
       <div class="doors__bloom" aria-hidden="true"></div>
-      <div class="doors__leaf doors__leaf--l"><span class="doors__clip"><span class="doors__tex"></span></span><span class="doors__seal-wrap">${seal(d.monogram)}</span></div>
-      <div class="doors__leaf doors__leaf--r"><span class="doors__clip"><span class="doors__tex"></span></span></div>
+      <div class="doors__leaf doors__leaf--l">${doorLeaf('l')}</div>
+      <div class="doors__leaf doors__leaf--r">${doorLeaf('r')}</div>
+      ${doorFrame()}
       <button type="button" class="doors__open">
+        <span class="doors__seal" aria-hidden="true">
+          <span>${esc(d.monogram[0])}</span><i></i><span>${esc(d.monogram[1])}</span>
+        </span>
         <span class="doors__prompt">${esc(d.prompt)}</span>
         <span class="visually-hidden"> — open the wedding invitation of ${esc(c.couple.bride)} and ${esc(c.couple.groom)}</span>
       </button>
-      <button type="button" class="doors__skip">${esc(d.skip || 'Skip')}<span class="visually-hidden"> the opening animation</span></button>
     </div>
   </div>`;
 }
 
-/**
- * The opening pair, stacked:
- *  1. the cover — the garland arch fills the first screen with the names, and
- *     stays pinned while you scroll;
- *  2. the haveli — the family's illustrated palace arch slides up over it,
- *     carrying the invitation down to the illustrated bride and groom.
- */
-function hero(c) {
+function hero(c, venue) {
   const h = c.hero;
-  const v = c.invitation;
-  const opt = (cls, text, extra = '') => (text ? `<p class="${cls} reveal"${extra}>${esc(text)}</p>` : '');
+  const media = venue
+    ? `<div class="hero__media">${img(h.image, { alt: h.imageAlt, sizes: '(min-width: 600px) 480px, 100vw', cls: 'hero__img', eager: true })}</div>`
+    : `<div class="hero__plain" aria-hidden="true"></div>`;
   return {
     theme: 'photo',
     html: `
-  <div class="stack">
-    <section class="cover" id="cover" aria-labelledby="cover-title">
-      <div class="cover__media" role="img" aria-label="${esc(h.coverAlt)}">
-        <img class="cover__flower" data-defer data-src="/images/art/banana-flower.webp" width="475" height="500" alt="" decoding="async">
-        <img class="cover__garden" data-defer data-src="/images/art/garden-strip-720.webp" data-srcset="/images/art/garden-strip-480.webp 480w, /images/art/garden-strip-720.webp 720w" sizes="(min-width: 600px) 480px, 100vw" width="720" height="614" alt="" decoding="async">
-        <noscript><img class="cover__flower" src="/images/art/banana-flower.webp" width="475" height="500" alt=""><img class="cover__garden" src="/images/art/garden-strip-720.webp" width="720" height="614" alt=""></noscript>
+  <section class="hero" id="cover" aria-label="Cover">
+    ${media}
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="petals" aria-hidden="true"></div>
+    <div class="hero__frame arch-card">${archLayers({ fill: false, inset: 5, dots: false })}</div>
+    <div class="hero__content">
+      <h1 class="hero__names">
+        <span class="hero__name foil hero__in" style="--i:1" data-text="${esc(c.couple.bride)}">${esc(c.couple.bride)}</span>
+        <span class="hero__weds hero__in" style="--i:2">${esc(h.weds)}</span>
+        <span class="hero__name foil hero__in" style="--i:3" data-text="${esc(c.couple.groom)}">${esc(c.couple.groom)}</span>
+      </h1>
+      <div class="hero__in" style="--i:4">${divider('divider--light')}</div>
+      <p class="hero__date hero__in" style="--i:5">${esc(h.dateLine)}</p>
+      <p class="hero__city hero__in" style="--i:6">${esc(h.city)}</p>
+    </div>
+    <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation">
+      ${use('i-chevron', 'scroll-cue__icon')}
+    </a>
+  </section>`,
+  };
+}
+
+function invitation(c) {
+  const v = c.invitation;
+  return {
+    theme: 'ivory',
+    html: `
+  <section class="section theme-ivory section--invite" id="invitation" aria-labelledby="invite-title">
+    <h2 class="visually-hidden" id="invite-title">Wedding invitation</h2>
+    <div class="arch-card invite">
+      ${archLayers({ inset: 6 })}
+      ${use('o-filigree', 'corner corner--bl')}
+      ${use('o-filigree', 'corner corner--br')}
+      <div class="arch-card__content invite__content">
+        ${v.invocation ? `<p class="invocation reveal" lang="hi">${esc(v.invocation)}</p>` : ''}
+        <p class="invite__text reveal">${lines(v.blessing)}</p>
+        <p class="invite__hosts reveal">${names(v.hosts)}</p>
+        <p class="invite__text reveal">${lines(v.request)}</p>
+        <p class="name-script reveal reveal--script">${esc(v.bride.name)}</p>
+        <p class="invite__parent reveal">${lines(v.bride.lines)}</p>
+        ${v.connector ? `<p class="invite__with reveal">${esc(v.connector)}</p>` : ''}
+        <p class="name-script reveal reveal--script">${esc(v.groom.name)}</p>
+        <p class="invite__parent reveal">${lines(v.groom.lines)}</p>
+        <div class="reveal">${divider('divider--small')}</div>
       </div>
-      <div class="cover__dim" aria-hidden="true"></div>
-      <div class="petals" aria-hidden="true"></div>
-      <div class="cover__content">
-        <h1 class="hero__names" id="cover-title">
-          <span class="hero__name foil foil--deep hero__in" style="--i:1" data-text="${esc(c.couple.bride)}">${esc(c.couple.bride)}</span>
-          <span class="hero__weds hero__in" style="--i:2">${esc(h.weds)}</span>
-          <span class="hero__name foil foil--deep hero__in" style="--i:3" data-text="${esc(c.couple.groom)}">${esc(c.couple.groom)}</span>
-        </h1>
-        <div class="hero__in" style="--i:4">${divider('divider--small')}</div>
-        <p class="cover__date hero__in" style="--i:5">${esc(h.dateLine)}</p>
-        <p class="cover__city hero__in" style="--i:6">${esc(h.city)}</p>
-      </div>
-      <a class="scroll-cue hero__in" style="--i:7" href="#invitation" aria-label="Scroll to the invitation">
-        ${use('i-chevron', 'scroll-cue__icon')}
-      </a>
-    </section>
-    <section class="haveli" id="invitation" data-art aria-labelledby="invite-title">
-      <span class="visually-hidden" role="img" aria-label="${esc(h.imageAlt)}"></span>
-      <div class="scene">
-        <div class="scene__content">
-          <h2 class="visually-hidden" id="invite-title">Wedding invitation</h2>
-          ${opt('invocation', v.invocation, ' lang="hi"')}
-          <p class="invite__text reveal">${lines(v.blessing)}</p>
-          <p class="invite__hosts reveal">${names(v.hosts)}</p>
-          <p class="invite__text reveal">${lines(v.request)}</p>
-          <p class="name-script reveal reveal--script">${esc(v.bride.name)}</p>
-          <p class="invite__parent reveal">${lines(v.bride.lines)}</p>
-          ${opt('invite__with', v.connector)}
-          <p class="name-script reveal reveal--script">${esc(v.groom.name)}</p>
-          <p class="invite__parent reveal">${lines(v.groom.lines)}</p>
-        </div>
-      </div>
-    </section>
-  </div>`,
+    </div>
+  </section>`,
   };
 }
 
@@ -232,9 +229,9 @@ function meetCouple(c) {
     .map((_, i) => `<button type="button" class="carousel__dot" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`)
     .join('');
   return {
-    theme: 'ivory',
+    theme: 'emerald',
     html: `
-  <section class="section theme-ivory section--couple" id="couple" aria-labelledby="couple-title">
+  <section class="section theme-emerald section--couple" id="couple" aria-labelledby="couple-title">
     ${sectionHead(m.eyebrow, m.title, '', 'couple-title')}
     <figure class="photo-arch">
       <div class="photo-arch__box">
@@ -248,7 +245,7 @@ function meetCouple(c) {
           <use href="#o-finial" x="${PHOTO.W / 2 - 11}" y="-30" width="22" height="28" class="photo-arch__finial"/>
         </svg>
       </div>
-      <figcaption class="photo-arch__names reveal reveal--script">${esc(m.names)}</figcaption>
+      <figcaption class="photo-arch__names foil reveal reveal--script" data-text="${esc(m.names)}">${esc(m.names)}</figcaption>
     </figure>
     <div class="carousel reveal" data-carousel>
       <ul class="carousel__track" role="list" aria-label="More photos of the couple">${slides}</ul>
@@ -426,13 +423,11 @@ function family(c) {
     })
     .join('');
   return {
-    theme: 'paper',
+    theme: 'ivory',
     html: `
-  <section class="section theme-paper section--family" data-art id="family" aria-labelledby="family-title">
-    <img class="family__flower" src="/images/art/banana-flower.webp" alt="" width="475" height="500" loading="lazy" decoding="async">
+  <section class="section theme-ivory section--family" id="family" aria-labelledby="family-title">
     ${sectionHead(f.eyebrow, f.title, '', 'family-title')}
     <div class="family">${groups}</div>
-    <img class="family__garden" src="/images/art/garden-strip.webp" alt="" width="1125" height="960" loading="lazy" decoding="async">
   </section>`,
   };
 }
@@ -481,9 +476,9 @@ function countdown(c) {
     )
     .join('');
   return {
-    theme: 'maroon',
+    theme: 'emerald',
     html: `
-  <section class="section theme-maroon section--countdown" data-art id="countdown" aria-labelledby="countdown-title">
+  <section class="section theme-emerald section--countdown" id="countdown" aria-labelledby="countdown-title">
     <div class="countdown" data-target="${esc(k.target)}">
       <h2 class="script-title reveal reveal--script" id="countdown-title">${esc(k.title)}</h2>
       <div class="reveal">${divider('divider--light')}</div>
@@ -495,14 +490,14 @@ function countdown(c) {
   };
 }
 
-function closing(c) {
+function closing(c, venue) {
   const x = c.closing;
-  const petals = Array.from({ length: 9 }, (_, i) => `<i style="--r:${(i * 47) % 90 - 45}deg;--o:${0.55 + ((i * 13) % 40) / 100}"></i>`).join('');
+  const petals = Array.from({ length: 11 }, (_, i) => `<i style="--r:${(i * 47) % 90 - 45}deg;--o:${0.55 + ((i * 13) % 40) / 100}"></i>`).join('');
   return {
-    theme: 'velvet',
+    theme: 'emerald',
     html: `
-  <section class="closing theme-velvet" data-art aria-label="Closing note">
-    <div class="petals petals--closing" aria-hidden="true"></div>
+  <section class="closing theme-emerald${venue ? '' : ' closing--plain'}" aria-label="Closing note">
+    ${venue ? `<div class="closing__media">${img(x.image, { alt: x.imageAlt, sizes: '(min-width: 600px) 480px, 100vw', cls: 'closing__img' })}</div>` : '<div class="petals petals--closing" aria-hidden="true"></div>'}
     <div class="closing__text">
       <p class="closing__signoff foil reveal reveal--script" data-text="${esc(x.signoff)}">${esc(x.signoff)}</p>
       <div class="reveal">${divider('divider--light divider--small')}</div>
@@ -538,21 +533,19 @@ export function renderBody(c) {
   </defs></svg>`;
 
   const sections = [
-    hero(c),
+    hero(c, venue),
+    invitation(c),
     timeline(c, venue),
     ...(venue ? [setting(c)] : []),
     family(c),
     countdown(c),
-    closing(c),
+    closing(c, venue),
   ];
   let html = '';
   sections.forEach((s, i) => {
     const prev = sections[i - 1];
-    // canvas sections flow into each other with no divider; the hero fades into
-    // the Mughal arch, whose balustrade ends it naturally
-    const light = (t) => ['ivory', 'blush', 'paper'].includes(t);
-    const skip = !prev || !TOP[s.theme] || prev.theme === s.theme || (light(prev.theme) && light(s.theme));
-    if (!skip) html += edgeBetween(prev.theme, s.theme);
+    // the hero photo fades into the invitation itself, so no edge there
+    if (prev && prev.theme !== 'photo' && prev.theme !== s.theme) html += edgeBetween(prev.theme, s.theme);
     html += s.html;
   });
 
@@ -576,7 +569,7 @@ export function renderHead(c, { siteUrl = '' } = {}) {
   const base = siteUrl.replace(/\/$/, '');
   const abs = (p) => (base ? `${base}${p}` : p);
   const fontsHindi = `https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500&display=swap&text=${encodeURIComponent(c.invitation.invocation)}`;
-
+  const heroV = venue ? variants(c.hero.image) : [];
   return `
     <title>${esc(m.title)}</title>
     <meta name="description" content="${esc(m.description)}">
@@ -602,14 +595,10 @@ export function renderHead(c, { siteUrl = '' } = {}) {
 
     <link rel="preload" href="/fonts/PinyonScript-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/CormorantGaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+    ${venue ? `<link rel="preload" as="image" href="${heroV[heroV.length - 1].src}" imagesrcset="${heroV.map((x) => `${x.src} ${x.w}w`).join(', ')}" imagesizes="(min-width: 600px) 480px, 100vw" fetchpriority="high">` : ''}
     <style>${FONT_FACES}
 :root{--arch-mask:${archMaskCss()}}</style>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="${esc(fontsHindi)}" media="print" onload="this.media='all'">
-    <script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('tu-doors'))d.classList.add('doors-up')}catch(e){d.classList.add('doors-up')}
-/* preload whatever the guest sees first: the gate texture, or the cover garden when the gate is skipped */
-var l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';
-if(d.classList.contains('doors-up')){l.href='/images/art/lotus-emboss.webp'}else{l.href='/images/art/garden-strip-720.webp';l.imageSrcset='/images/art/garden-strip-480.webp 480w, /images/art/garden-strip-720.webp 720w';l.imageSizes='(min-width: 600px) 480px, 100vw'}
-document.head.appendChild(l)})(document.documentElement)</script>
-`;
+    ${c.invitation.invocation ? `<link rel="stylesheet" href="${esc(fontsHindi)}" media="print" onload="this.media='all'">` : ''}
+    <script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('tu-doors'))d.classList.add('doors-up')}catch(e){d.classList.add('doors-up')}})(document.documentElement)</script>`;
 }

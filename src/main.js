@@ -76,29 +76,6 @@ function initReveal() {
 }
 
 /* ==========================================================
-   Artwork backgrounds: start loading once the gate is open (or after
-   page load when it's skipped), and only as each section nears view.
-   ========================================================== */
-let artStarted = false;
-function startArt() {
-  if (artStarted) return;
-  artStarted = true;
-  const els = $$('[data-art]');
-  if (!hasIO) return els.forEach((el) => el.classList.add('is-near'));
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-near');
-          io.unobserve(e.target);
-        }
-      }),
-    { rootMargin: '900px 0px' },
-  );
-  els.forEach((el) => io.observe(el));
-}
-
-/* ==========================================================
    Opening doors (first visit in this tab)
    ========================================================== */
 const audio = { el: null };
@@ -174,47 +151,38 @@ function initDoors() {
   const main = $('#top');
   if (!doors || !root.classList.contains('doors-up')) {
     doors?.remove();
-    if (document.readyState === 'complete') startArt();
-    else window.addEventListener('load', startArt, { once: true });
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
     idle(() => startMusic(false));
     return;
   }
   main.inert = true;
   const btn = $('.doors__open', doors);
-  const skip = $('.doors__skip', doors);
-  // focus for keyboard users without painting a focus ring on load
-  btn.focus({ preventScroll: true, focusVisible: false });
-
-  let opened = false;
-  const open = (quick) => {
-    if (opened) return;
-    opened = true;
-    startMusic(true); // the tap / Skip click is the user gesture audio needs
-    startArt();
-    // a burst of petals as the gate opens
-    spawnPetals($('.cover .petals'), window.innerWidth <= 480 ? 28 : 36, { burst: true });
-    try {
-      sessionStorage.setItem('tu-doors', '1');
-    } catch {
-      /* private mode */
-    }
-    const fast = quick || reduced;
-    doors.classList.add(fast ? 'is-skipping' : 'is-opening');
-    if (fast) doors.classList.add('is-gone');
-    const reveal = fast ? 150 : 1400; // hero animates in as the doors finish
-    const fade = fast ? 0 : 1600;
-    setTimeout(() => {
-      root.classList.remove('doors-up');
-      main.inert = false;
-      lenis?.start();
-      onScroll();
-    }, reveal);
-    if (!fast) setTimeout(() => doors.classList.add('is-gone'), fade);
-    setTimeout(() => doors.remove(), fade + 900);
-  };
-  btn.addEventListener('click', () => open(false));
-  skip?.addEventListener('click', () => open(true));
+  btn.focus({ preventScroll: true });
+  btn.addEventListener(
+    'click',
+    () => {
+      startMusic(true);
+      // a burst of petals as the gate opens
+      spawnPetals($('.hero .petals'), window.innerWidth <= 480 ? 28 : 36, { burst: true });
+      try {
+        sessionStorage.setItem('tu-doors', '1');
+      } catch {
+        /* private mode */
+      }
+      doors.classList.add('is-opening');
+      const reveal = reduced ? 250 : 1150; // hero animates in as the doors finish
+      const fade = reduced ? 0 : 1350;
+      setTimeout(() => {
+        root.classList.remove('doors-up');
+        main.inert = false;
+        lenis?.start();
+        onScroll();
+      }, reveal);
+      setTimeout(() => doors.classList.add('is-gone'), fade);
+      setTimeout(() => doors.remove(), fade + 900);
+    },
+    { once: true },
+  );
 }
 
 /* ==========================================================
@@ -244,28 +212,10 @@ function spawnPetals(host, count, { burst = false } = {}) {
   host.appendChild(frag);
 }
 
-function spawnStars(host, count) {
-  if (!host) return;
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < count; i++) {
-    const st = document.createElement('i');
-    st.className = 'star';
-    st.style.cssText = [
-      `--x:${(2 + Math.random() * 96).toFixed(1)}%`,
-      `--y:${(2 + Math.random() * 94).toFixed(1)}%`,
-      `--s:${(1 + Math.random() * 1.8).toFixed(1)}px`,
-      `--t:${(1.8 + Math.random() * 2.6).toFixed(1)}s`,
-      `--dl:${(-Math.random() * 4).toFixed(1)}s`,
-    ].join(';');
-    frag.appendChild(st);
-  }
-  host.appendChild(frag);
-}
-
 function initHero() {
-  const hero = $('.cover');
+  const hero = $('.hero');
   const phone = window.innerWidth <= 480;
-  spawnPetals($('.cover .petals'), phone ? 34 : 44);
+  spawnPetals($('.hero .petals'), phone ? 34 : 44);
   spawnPetals($('.petals--closing'), phone ? 16 : 22);
   const closing = $('.closing');
   if (closing && hasIO) {
@@ -475,33 +425,6 @@ function initCountdown() {
   timer = setInterval(tick, 1000);
 }
 
-/* ---------- cover images wait for the gate texture when the gate is showing ---------- */
-function initDeferred() {
-  const imgs = $$('img[data-defer]');
-  const load = () =>
-    imgs.forEach((img) => {
-      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-      img.src = img.dataset.src;
-    });
-  // gate showing: it covers the cover, so let the gate texture load first
-  if (!root.classList.contains('doors-up')) return load();
-  if (document.readyState === 'complete') load();
-  else window.addEventListener('load', load, { once: true });
-}
-
-/* ---------- cover depth: shrinks and dims as the haveli slides over ---------- */
-function initCoverDepth() {
-  const cover = $('.cover');
-  if (!cover || reduced) return;
-  let last = -1;
-  scrollSubs.add((vh) => {
-    const p = Math.max(0, Math.min(1, window.scrollY / vh));
-    if (Math.abs(p - last) < 0.004) return null;
-    last = p;
-    return () => cover.style.setProperty('--p', p.toFixed(3));
-  });
-}
-
 /* ---------- smooth wheel scrolling on desktop only ---------- */
 function initLenis() {
   if (reduced || !window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
@@ -523,7 +446,6 @@ function warnPlaceholders() {
 }
 
 /* ---------- boot ---------- */
-initDeferred();
 initDoors();
 initReveal();
 initHero();
@@ -532,7 +454,6 @@ initTimeline();
 initCarousel();
 initLightbox();
 initCountdown();
-initCoverDepth();
 initLenis();
 warnPlaceholders();
 onScroll();

@@ -1,0 +1,5431 @@
+{
+ "_generated": "tools/extract_text.py -- do not hand-edit; re-run the tool",
+ "design": {
+  "w": 1080,
+  "h": 1920
+ },
+ "units": "All *Px values are in the 1080x1920 design space (PSD FontSize * transform scaleY). anchor.x/baselineY are the PSD type origin: x is the alignment anchor, baselineY the first line's baseline.",
+ "notes": [
+  "Every readable string on this invite is live HTML text. Nothing here may be shipped as flattened image type.",
+  "ALWAYS typeset a run at renderSizePx and raise it renderRaisePx above the line's baseline. sizePx/baselineShiftPx are the raw PSD numbers kept for traceability; for superscripts they are NOT what Photoshop drew. renderSizePx = sizePx * superscriptFactors.size (0.583) and renderRaisePx = baselineShiftPx + superscriptFactors.position (0.333) * sizePx. Never add a CSS vertical-align:super on top -- that would scale the glyph twice.",
+  "The four event-scene date-day superscripts verify against the client JPGs to under half a pixel under that model. The two cover \"th\" runs do not: their geometrySource is \"measured:qa/textref\" and the numbers came off qa/textref/cover.jpg. Do not recompute them from sizePx.",
+  "run.fontFeatures must be applied via font-feature-settings. All-caps runs carry \"case\", which is what gives Cormorant its tall lining figures -- without it \"NOVEMBER, 2026\" renders with short old-style figures. text-transform alone is not enough.",
+  "textTransform mirrors Photoshop's All Caps button. `text`/`lines` keep the designer's source casing (\"Hari Family\", \"November, 2026\") so the copy stays editable; `displayText` is what must appear on screen. Apply it with CSS text-transform, never by uppercasing the HTML source.",
+  "Rungkut's lowercase slots hold SMALL-CAP letterforms -- \"Muskan\" renders as a swashed M followed by small caps. Never text-transform:uppercase a Rungkut string; type the source casing exactly as it is in `text`.",
+  "run.ligatures is Photoshop's Ligatures checkbox -- it is OFF on every cover block, so those need font-variant-ligatures:none.",
+  "run.fauxBold is Photoshop's synthetic bold. The supplied families ship a single weight each, so it has to be emulated. It thickens the outline AND widens every advance by about 0.027em -- measured against the client JPGs: cover/venue line 1 renders 429px unstyled vs 458px in the reference (23 gaps -> 0.0275em), last/rsvp 176 vs 181 (0.025em), names/bride-name 327 vs 338 (0.029em). -webkit-text-stroke alone will NOT close the gap because it does not touch advances; pair it with a matching letter-spacing bump and re-measure against qa/textref.",
+  "block.outline is the layer's Photoshop Stroke effect -- the other thing that adds weight without touching advances, and the reason the cover's \"Muskan & Shourya\" is heavier than the same face elsewhere. Apply outline.webkitTextStrokePx as -webkit-text-stroke (already doubled for Photoshop's OUTSIDE position, and already in design px: Photoshop does not scale the effect with the layer's transform). It is null on every layer that carries no Stroke.",
+  "anchor.x is the PSD type origin (the centre for textAlign:center); bboxCenterX differs on the script faces because their swashes overhang asymmetrically -- trust anchor.x, use bbox only for QA."
+ ],
+ "fonts": {
+  "families": {
+   "Rungkut": {
+    "weights": {
+     "400": "assets/fonts/rungkut-400.woff2"
+    },
+    "psdNames": [
+     "Rungkut"
+    ]
+   },
+   "Cormorant Garamond": {
+    "weights": {
+     "400": "assets/fonts/cormorant-garamond-400.woff2",
+     "600": "assets/fonts/cormorant-garamond-600.woff2"
+    },
+    "psdNames": [
+     "CormorantGaramond-Regular",
+     "CormorantGaramond-SemiBold",
+     "CormorantGaramond-Medium -> 400 (substituted)"
+    ]
+   },
+   "Hello Bride": {
+    "weights": {
+     "400": "assets/fonts/hello-bride-400.woff2"
+    },
+    "psdNames": [
+     "HelloBrideScript-Regular"
+    ]
+   },
+   "Tiro Devanagari Sanskrit": {
+    "weights": {
+     "400": "assets/fonts/tiro-devanagari-sanskrit-400.woff2"
+    },
+    "psdNames": [],
+    "licence": "SIL OFL 1.1 (assets/fonts/OFL-tiro-devanagari-sanskrit.txt); shekhar-nupur's subset of the Vakratunda shloka's characters"
+   }
+  },
+  "map": {
+   "CormorantGaramond-Medium": {
+    "family": "Cormorant Garamond",
+    "weight": 400
+   },
+   "CormorantGaramond-Regular": {
+    "family": "Cormorant Garamond",
+    "weight": 400
+   },
+   "CormorantGaramond-SemiBold": {
+    "family": "Cormorant Garamond",
+    "weight": 600
+   },
+   "HelloBrideScript-Regular": {
+    "family": "Hello Bride",
+    "weight": 400
+   },
+   "Rungkut": {
+    "family": "Rungkut",
+    "weight": 400
+   }
+  },
+  "substitutions": {
+   "CormorantGaramond-Medium": {
+    "usedFamily": "Cormorant Garamond",
+    "usedWeight": 400,
+    "usedFile": "CormorantGaramond-Regular.ttf",
+    "usedBy": [
+     "last/family"
+    ],
+    "evidence": "qa/textref/last.jpg 'HARI FAMILY': median stem width ref 6.0px, Regular 6.0px (+0%), SemiBold 9.0px (+50%); ink coverage ref .193, Regular .221, SemiBold .281; ink width vs 517px PSD bbox: Regular 514 (-0.6%), SemiBold 521 (+0.8%).",
+    "note": "TODO(production): CormorantGaramond-Medium not supplied; using CormorantGaramond-Regular (400)."
+   }
+  },
+  "fauxBoldEmEstimate": 0.027,
+  "stylesheet": "css/fonts.css",
+  "charset": " &(),./0124569:ABCDEFGHIJKLMNOPRSTVWYabcdefghijklmnoprstuvwy|‒–",
+  "subsetCharset": " &'(),-./0123456789:ABCDEFGHIJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwyz|‒–",
+  "licensing": "TODO(production): fonts supplied by the client (~/Downloads/Muskan/Muskan Fonts). Web-embedding licence confirmation is the client's responsibility -- see FONTS.md."
+ },
+ "scenes": {
+  "cover": {
+   "source": "Cover Slide.psd",
+   "blocks": [
+    {
+     "id": "couple-names",
+     "layerName": "Tavishi & Utkarsh",
+     "layerPath": "/logo/Muskan & Shourya",
+     "visible": true,
+     "text": "Tavishi & Utkarsh",
+     "lines": [
+      "Tavishi & Utkarsh"
+     ],
+     "fontFamily": "Rungkut",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Rungkut"
+     ],
+     "psdFonts": [
+      "Rungkut"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 74.42,
+     "lineHeightPx": 100.34,
+     "trackingEm": 0.04,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": {
+      "sizePx": 1.0,
+      "position": "outside",
+      "color": "#535514",
+      "webkitTextStrokePx": 2.0
+     },
+     "displayText": "Tavishi & Utkarsh",
+     "mixed": true,
+     "bbox": [
+      137,
+      133,
+      944,
+      237
+     ],
+     "bboxSize": [
+      807,
+      104
+     ],
+     "anchor": {
+      "x": 557.58,
+      "baselineY": 223.78,
+      "firstLineTopY": 133,
+      "bboxCenterX": 540.5,
+      "centerDeltaX": -17.08
+     },
+     "transformScale": {
+      "x": 1.516508,
+      "y": 1.51509
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Tavishi & Utkarsh",
+       "sizePx": 74.42,
+       "lineHeightPx": 100.34,
+       "color": "#535514",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "trackingEm": 0.04,
+       "textTransform": "none",
+       "displayText": "Tavishi & Utkarsh",
+       "mixed": true
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Tavishi ",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 74.42,
+       "renderSizePx": 74.42,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 49.12242,
+       "trackingEm": 0.04,
+       "letterSpacingPx": 2.977,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      },
+      {
+       "line": 0,
+       "text": "&",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 79.17,
+       "renderSizePx": 79.17,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 52.25212,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      },
+      {
+       "line": 0,
+       "text": " ",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 96.62,
+       "renderSizePx": 96.62,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 63.77212,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      },
+      {
+       "line": 0,
+       "text": "Utkarsh",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 74.42,
+       "renderSizePx": 74.42,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 49.12242,
+       "trackingEm": 0.04,
+       "letterSpacingPx": 2.977,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "date-10",
+     "layerName": "15th",
+     "layerPath": "/logo/Group 7/Group 8/10th November",
+     "visible": true,
+     "text": "15th\rJanuary",
+     "lines": [
+      "15th",
+      "January"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 59.88,
+     "lineHeightPx": 71.86,
+     "trackingEm": 0.0,
+     "color": "#b52645",
+     "textAlign": "center",
+     "textTransform": "mixed",
+     "outline": null,
+     "displayText": "15th\rJANUARY",
+     "mixed": true,
+     "bbox": [
+      242,
+      420,
+      467,
+      507
+     ],
+     "bboxSize": [
+      225,
+      87
+     ],
+     "anchor": {
+      "x": 353.93,
+      "baselineY": 465.9,
+      "firstLineTopY": 420,
+      "bboxCenterX": 354.5,
+      "centerDeltaX": 0.57
+     },
+     "transformScale": {
+      "x": 0.779613,
+      "y": 0.778884
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "15th",
+       "sizePx": 59.88,
+       "lineHeightPx": 71.86,
+       "color": "#b52645",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "mixed",
+       "displayText": "15th",
+       "mixed": true,
+       "role": "date-day"
+      },
+      {
+       "index": 1,
+       "text": "January",
+       "sizePx": 32.94,
+       "lineHeightPx": 39.52,
+       "color": "#b52645",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.18,
+       "textTransform": "uppercase",
+       "displayText": "JANUARY",
+       "mixed": false,
+       "role": "date-month"
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "15",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 59.88,
+       "renderSizePx": 59.88,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.88443,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#b52645"
+      },
+      {
+       "line": 0,
+       "text": "th",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 59.88,
+       "renderSizePx": 34.91,
+       "renderRaisePx": 19.94,
+       "psdFontSize": 76.88443,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": true,
+       "fontFeatures": [],
+       "geometrySource": "measured:qa/textref",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": true,
+       "fauxItalic": false,
+       "color": "#b52645"
+      },
+      {
+       "line": 1,
+       "text": "January",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 32.94,
+       "renderSizePx": 32.94,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 42.28643,
+       "trackingEm": 0.18,
+       "letterSpacingPx": 5.929,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": false,
+       "fauxBold": true,
+       "fauxItalic": false,
+       "color": "#b52645"
+      }
+     ]
+    },
+    {
+     "id": "date-11",
+     "layerName": "16th",
+     "layerPath": "/logo/Group 7/Group 8/11th November",
+     "visible": true,
+     "text": "16th\rJanuary",
+     "lines": [
+      "16th",
+      "January"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 59.88,
+     "lineHeightPx": 71.86,
+     "trackingEm": 0.0,
+     "color": "#b52645",
+     "textAlign": "center",
+     "textTransform": "mixed",
+     "outline": null,
+     "displayText": "16th\rJANUARY",
+     "mixed": true,
+     "bbox": [
+      614,
+      420,
+      839,
+      507
+     ],
+     "bboxSize": [
+      225,
+      87
+     ],
+     "anchor": {
+      "x": 725.87,
+      "baselineY": 465.9,
+      "firstLineTopY": 420,
+      "bboxCenterX": 726.5,
+      "centerDeltaX": 0.63
+     },
+     "transformScale": {
+      "x": 0.779613,
+      "y": 0.778884
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "16th",
+       "sizePx": 59.88,
+       "lineHeightPx": 71.86,
+       "color": "#b52645",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "mixed",
+       "displayText": "16th",
+       "mixed": true,
+       "role": "date-day"
+      },
+      {
+       "index": 1,
+       "text": "January",
+       "sizePx": 32.94,
+       "lineHeightPx": 39.52,
+       "color": "#b52645",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.18,
+       "textTransform": "uppercase",
+       "displayText": "JANUARY",
+       "mixed": false,
+       "role": "date-month"
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "16",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 59.88,
+       "renderSizePx": 59.88,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.88443,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#b52645"
+      },
+      {
+       "line": 0,
+       "text": "th",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 59.88,
+       "renderSizePx": 34.91,
+       "renderRaisePx": 19.94,
+       "psdFontSize": 76.88443,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": true,
+       "fontFeatures": [],
+       "geometrySource": "measured:qa/textref",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": true,
+       "fauxItalic": false,
+       "color": "#b52645"
+      },
+      {
+       "line": 1,
+       "text": "January",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 32.94,
+       "renderSizePx": 32.94,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 42.28643,
+       "trackingEm": 0.18,
+       "letterSpacingPx": 5.929,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": false,
+       "fauxBold": true,
+       "fauxItalic": false,
+       "color": "#b52645"
+      }
+     ]
+    },
+    {
+     "id": "ampersand",
+     "layerName": "&",
+     "layerPath": "/logo/Group 7/Group 8/&",
+     "visible": true,
+     "text": "&",
+     "lines": [
+      "&"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 76.97,
+     "lineHeightPx": 92.37,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "uppercase",
+     "outline": null,
+     "displayText": "&",
+     "mixed": false,
+     "bbox": [
+      515,
+      439,
+      566,
+      491
+     ],
+     "bboxSize": [
+      51,
+      52
+     ],
+     "anchor": {
+      "x": 537.46,
+      "baselineY": 489.26,
+      "firstLineTopY": 439,
+      "bboxCenterX": 540.5,
+      "centerDeltaX": 3.04
+     },
+     "transformScale": {
+      "x": 1.002076,
+      "y": 1.001139
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "&",
+       "sizePx": 76.97,
+       "lineHeightPx": 92.37,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "uppercase",
+       "displayText": "&",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "&",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 76.97,
+       "renderSizePx": 76.97,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.88443,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    }
+   ]
+  },
+  "names": {
+   "source": "Names.psd",
+   "sourceDir": "groom",
+   "blocks": [
+    {
+     "id": "shloka",
+     "layerName": null,
+     "layerPath": null,
+     "visible": true,
+     "text": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥\n॥ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+     "lines": [
+      "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥",
+      "॥ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥"
+     ],
+     "fontFamily": "Tiro Devanagari Sanskrit",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Tiro Devanagari Sanskrit"
+     ],
+     "psdFonts": [],
+     "substitutedFonts": [],
+     "sizePx": 34.0,
+     "lineHeightPx": 46.0,
+     "trackingEm": 0.0,
+     "color": "#43450e",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥\n॥ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+     "mixed": false,
+     "bbox": [
+      220,
+      240,
+      860,
+      334
+     ],
+     "bboxSize": [
+      640,
+      94
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 274.0,
+      "firstLineTopY": 240,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥",
+       "sizePx": 34.0,
+       "lineHeightPx": 46.0,
+       "color": "#43450e",
+       "fontFamily": "Tiro Devanagari Sanskrit",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥",
+       "mixed": false
+      },
+      {
+       "index": 1,
+       "text": "॥ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+       "sizePx": 34.0,
+       "lineHeightPx": 46.0,
+       "color": "#43450e",
+       "fontFamily": "Tiro Devanagari Sanskrit",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "॥ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥",
+       "fontFamily": "Tiro Devanagari Sanskrit",
+       "fontWeight": 400,
+       "psdFont": null,
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": null,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 1,
+       "text": "॥ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+       "fontFamily": "Tiro Devanagari Sanskrit",
+       "fontWeight": 400,
+       "psdFont": null,
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": null,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      }
+     ],
+     "lang": "sa"
+    },
+    {
+     "id": "invite-line",
+     "layerName": "With the blessings of The Almighty, we invite you to grace the ",
+     "layerPath": "/Names/With the blessings of The Almighty, we invite you to grace the ",
+     "visible": true,
+     "text": "With the blessings of The Almighty, we invite you to\ngrace the wedding celebrations of",
+     "lines": [
+      "With the blessings of The Almighty, we invite you to",
+      "grace the wedding celebrations of"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 41.67,
+     "lineHeightPx": 50.0,
+     "trackingEm": 0.0,
+     "color": "#43450e",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "With the blessings of The Almighty, we invite you to\ngrace the wedding celebrations of",
+     "mixed": false,
+     "bbox": [
+      111,
+      402,
+      969,
+      495
+     ],
+     "bboxSize": [
+      858,
+      93
+     ],
+     "anchor": {
+      "x": 540.59,
+      "baselineY": 432.55,
+      "firstLineTopY": 402,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": -0.59
+     },
+     "transformScale": {
+      "x": 0.489402,
+      "y": 0.489656
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "With the blessings of The Almighty, we invite you to",
+       "sizePx": 41.67,
+       "lineHeightPx": 50.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "With the blessings of The Almighty, we invite you to",
+       "mixed": false
+      },
+      {
+       "index": 1,
+       "text": "grace the wedding celebrations of",
+       "sizePx": 41.67,
+       "lineHeightPx": 50.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "grace the wedding celebrations of",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "With the blessings of The Almighty, we invite you to",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 41.67,
+       "renderSizePx": 41.67,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 85.09376,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 1,
+       "text": "grace the wedding celebrations of",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 41.67,
+       "renderSizePx": 41.67,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 85.09376,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      }
+     ]
+    },
+    {
+     "id": "bride-name-1",
+     "layerName": "Tavishi",
+     "layerPath": "/Names/Shourya",
+     "visible": true,
+     "text": "Tavishi",
+     "lines": [
+      "Tavishi"
+     ],
+     "fontFamily": "Rungkut",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Rungkut"
+     ],
+     "psdFonts": [
+      "Rungkut"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 75.0,
+     "lineHeightPx": 76.19,
+     "trackingEm": 0.0,
+     "color": "#b13151",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Tavishi",
+     "mixed": false,
+     "bbox": [
+      361,
+      525,
+      718,
+      614
+     ],
+     "bboxSize": [
+      357,
+      89
+     ],
+     "anchor": {
+      "x": 549.75,
+      "baselineY": 599.96,
+      "firstLineTopY": 525,
+      "bboxCenterX": 539.5,
+      "centerDeltaX": -10.25
+     },
+     "transformScale": {
+      "x": 1.015377,
+      "y": 1.015903
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Tavishi",
+       "sizePx": 75.0,
+       "lineHeightPx": 76.19,
+       "color": "#b13151",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Tavishi",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Tavishi",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 75.0,
+       "renderSizePx": 75.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 73.82594,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": true,
+       "fauxItalic": false,
+       "color": "#b13151"
+      }
+     ]
+    },
+    {
+     "id": "bride-parents-1",
+     "layerName": "D/o Smt. Aditi & Shri Yogendra Batwara",
+     "layerPath": "/Names/S/o Late Shri Sanjay Singhi & Smt. Vineeta Singhi Grand S/o Shr",
+     "visible": true,
+     "text": "D/o Smt. Aditi & Shri Yogendra Batwara\rGrand D/o Smt. Asha Batwara &\rShri Krishan Manohar Batwara",
+     "lines": [
+      "D/o Smt. Aditi & Shri Yogendra Batwara",
+      "Grand D/o Smt. Asha Batwara &",
+      "Shri Krishan Manohar Batwara"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 37.5,
+     "lineHeightPx": 45.0,
+     "trackingEm": 0.0,
+     "color": "#43450e",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "D/o Smt. Aditi & Shri Yogendra Batwara\rGrand D/o Smt. Asha Batwara &\rShri Krishan Manohar Batwara",
+     "mixed": false,
+     "bbox": [
+      173,
+      638,
+      907,
+      767
+     ],
+     "bboxSize": [
+      734,
+      129
+     ],
+     "anchor": {
+      "x": 538.88,
+      "baselineY": 665.71,
+      "firstLineTopY": 638,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 1.12
+     },
+     "transformScale": {
+      "x": 0.489402,
+      "y": 0.489656
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "D/o Smt. Aditi & Shri Yogendra Batwara",
+       "sizePx": 37.5,
+       "lineHeightPx": 45.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "D/o Smt. Aditi & Shri Yogendra Batwara",
+       "mixed": false
+      },
+      {
+       "index": 1,
+       "text": "Grand D/o Smt. Asha Batwara &",
+       "sizePx": 37.5,
+       "lineHeightPx": 45.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Grand D/o Smt. Asha Batwara &",
+       "mixed": false
+      },
+      {
+       "index": 2,
+       "text": "Shri Krishan Manohar Batwara",
+       "sizePx": 37.5,
+       "lineHeightPx": 45.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Shri Krishan Manohar Batwara",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "D/o Smt. Aditi & Shri Yogendra Batwara",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.58438,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 1,
+       "text": "Grand D/o Smt. Asha Batwara &",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.58438,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 2,
+       "text": "Shri Krishan Manohar Batwara",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.58438,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      }
+     ]
+    },
+    {
+     "id": "ampersand",
+     "layerName": "&",
+     "layerPath": "/Names/&",
+     "visible": true,
+     "text": "with",
+     "lines": [
+      "with"
+     ],
+     "fontFamily": "Rungkut",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Rungkut"
+     ],
+     "psdFonts": [
+      "Rungkut"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 52.0,
+     "lineHeightPx": 76.19,
+     "trackingEm": 0.0,
+     "color": "#b13151",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "with",
+     "mixed": false,
+     "bbox": [
+      440,
+      823,
+      640,
+      867
+     ],
+     "bboxSize": [
+      200,
+      44
+     ],
+     "anchor": {
+      "x": 539.95,
+      "baselineY": 860.77,
+      "firstLineTopY": 823,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.05
+     },
+     "transformScale": {
+      "x": 1.015377,
+      "y": 1.015903
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "with",
+       "sizePx": 52.0,
+       "lineHeightPx": 76.19,
+       "color": "#b13151",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "with",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "with",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 52.0,
+       "renderSizePx": 52.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 73.82594,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#b13151"
+      }
+     ]
+    },
+    {
+     "id": "groom-name-2",
+     "layerName": "Utkarsh",
+     "layerPath": "/Names/Muskan",
+     "visible": true,
+     "text": "Utkarsh",
+     "lines": [
+      "Utkarsh"
+     ],
+     "fontFamily": "Rungkut",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Rungkut"
+     ],
+     "psdFonts": [
+      "Rungkut"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 75.0,
+     "lineHeightPx": 76.19,
+     "trackingEm": 0.0,
+     "color": "#b13151",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Utkarsh",
+     "mixed": false,
+     "bbox": [
+      371,
+      871,
+      709,
+      967
+     ],
+     "bboxSize": [
+      338,
+      96
+     ],
+     "anchor": {
+      "x": 558.26,
+      "baselineY": 963.56,
+      "firstLineTopY": 871,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": -18.26
+     },
+     "transformScale": {
+      "x": 1.015377,
+      "y": 1.015903
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Utkarsh",
+       "sizePx": 75.0,
+       "lineHeightPx": 76.19,
+       "color": "#b13151",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Utkarsh",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Utkarsh",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 75.0,
+       "renderSizePx": 75.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 73.82594,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": true,
+       "fauxItalic": false,
+       "color": "#b13151"
+      }
+     ]
+    },
+    {
+     "id": "groom-parents-2",
+     "layerName": "S/o Smt. Priti & Shri Ravi Kotawala",
+     "layerPath": "/Names/D/o Shri Sanjeev Hari & Smt. Anita Hari Grand D/o Late Shri Raj",
+     "visible": true,
+     "text": "S/o Smt. Priti & Shri Ravi Kotawala",
+     "lines": [
+      "S/o Smt. Priti & Shri Ravi Kotawala"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 37.5,
+     "lineHeightPx": 45.0,
+     "trackingEm": 0.0,
+     "color": "#43450e",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "S/o Smt. Priti & Shri Ravi Kotawala",
+     "mixed": false,
+     "bbox": [
+      237,
+      991,
+      842,
+      1110
+     ],
+     "bboxSize": [
+      605,
+      119
+     ],
+     "anchor": {
+      "x": 539.52,
+      "baselineY": 1019.3,
+      "firstLineTopY": 991,
+      "bboxCenterX": 539.5,
+      "centerDeltaX": -0.02
+     },
+     "transformScale": {
+      "x": 0.489402,
+      "y": 0.489656
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "S/o Smt. Priti & Shri Ravi Kotawala",
+       "sizePx": 37.5,
+       "lineHeightPx": 45.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "S/o Smt. Priti & Shri Ravi Kotawala",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "S/o Smt. Priti & Shri Ravi Kotawala",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.58438,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      }
+     ]
+    }
+   ]
+  },
+  "mayra-mehendi": {
+   "source": "Mayra & Mehendi.psd",
+   "blocks": [
+    {
+     "id": "date-day",
+     "layerName": "15th",
+     "layerPath": "/text/10th",
+     "visible": true,
+     "text": "15th",
+     "lines": [
+      "15th"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 93.46,
+     "lineHeightPx": 112.15,
+     "trackingEm": 0.0,
+     "color": "#566133",
+     "textAlign": "center",
+     "textTransform": "mixed",
+     "outline": null,
+     "displayText": "15th",
+     "mixed": true,
+     "bbox": [
+      486,
+      132,
+      594,
+      205
+     ],
+     "bboxSize": [
+      108,
+      73
+     ],
+     "anchor": {
+      "x": 538.41,
+      "baselineY": 203.27,
+      "firstLineTopY": 132,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 1.59
+     },
+     "transformScale": {
+      "x": 0.803705,
+      "y": 0.802906
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "15th",
+       "sizePx": 93.46,
+       "lineHeightPx": 112.15,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "mixed",
+       "displayText": "15th",
+       "mixed": true
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "15",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 93.46,
+       "renderSizePx": 93.46,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 116.40147,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": "th",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 58.56,
+       "renderSizePx": 34.14,
+       "renderRaisePx": 46.12,
+       "psdFontSize": 72.93835,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 26.619,
+       "superscript": true,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      }
+     ]
+    },
+    {
+     "id": "date-month",
+     "layerName": "January, 2027",
+     "layerPath": "/text/November, 2026",
+     "visible": true,
+     "text": "January, 2027",
+     "lines": [
+      "January, 2027"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 45.83,
+     "lineHeightPx": 55.0,
+     "trackingEm": 0.06,
+     "color": "#566133",
+     "textAlign": "center",
+     "textTransform": "uppercase",
+     "outline": null,
+     "displayText": "JANUARY, 2027",
+     "mixed": false,
+     "bbox": [
+      345,
+      247,
+      735,
+      286
+     ],
+     "bboxSize": [
+      390,
+      39
+     ],
+     "anchor": {
+      "x": 538.8,
+      "baselineY": 276.56,
+      "firstLineTopY": 247,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 1.2
+     },
+     "transformScale": {
+      "x": 0.62901,
+      "y": 0.628385
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "January, 2027",
+       "sizePx": 45.83,
+       "lineHeightPx": 55.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.06,
+       "textTransform": "uppercase",
+       "displayText": "JANUARY, 2027",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "January, 2027",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 45.83,
+       "renderSizePx": 45.83,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 72.93835,
+       "trackingEm": 0.06,
+       "letterSpacingPx": 2.75,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      }
+     ]
+    },
+    {
+     "id": "event-title",
+     "layerName": "Wedding Reception",
+     "layerPath": "/text/Mayra & Mehendi",
+     "visible": true,
+     "text": "Wedding Reception",
+     "lines": [
+      "Wedding Reception"
+     ],
+     "fontFamily": "Hello Bride",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Hello Bride"
+     ],
+     "psdFonts": [
+      "HelloBrideScript-Regular"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 95.83,
+     "lineHeightPx": 115.0,
+     "trackingEm": 0.0,
+     "color": "#a63350",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Wedding Reception",
+     "mixed": false,
+     "bbox": [
+      238,
+      319,
+      842,
+      426
+     ],
+     "bboxSize": [
+      604,
+      107
+     ],
+     "anchor": {
+      "x": 542.1,
+      "baselineY": 393.26,
+      "firstLineTopY": 319,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": -2.1
+     },
+     "transformScale": {
+      "x": 0.979343,
+      "y": 0.979434
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Wedding Reception",
+       "sizePx": 95.83,
+       "lineHeightPx": 115.0,
+       "color": "#a63350",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Wedding Reception",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Wedding Reception",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "psdFont": "HelloBrideScript-Regular",
+       "sizePx": 95.83,
+       "renderSizePx": 95.83,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 97.84561,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#a63350"
+      }
+     ]
+    },
+    {
+     "id": "times",
+     "layerName": "Dinner – 7:30 PM Onwards",
+     "layerPath": "/text/11:00 AM Onwards Followed by Lunch",
+     "visible": true,
+     "text": "Dinner – 7:30 PM Onwards\rBaraat Swagat – 8:00 PM",
+     "lines": [
+      "Dinner – 7:30 PM Onwards",
+      "Baraat Swagat – 8:00 PM"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 50.0,
+     "lineHeightPx": 60.0,
+     "trackingEm": 0.0,
+     "color": "#566133",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Dinner – 7:30 PM Onwards\rBaraat Swagat – 8:00 PM",
+     "mixed": true,
+     "bbox": [
+      60,
+      455,
+      1020,
+      561.0
+     ],
+     "bboxSize": [
+      376,
+      46
+     ],
+     "anchor": {
+      "x": 540.14,
+      "baselineY": 491.9,
+      "firstLineTopY": 455,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": -0.14
+     },
+     "transformScale": {
+      "x": 1.053461,
+      "y": 1.052975
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Dinner – 7:30 PM Onwards",
+       "sizePx": 50.0,
+       "lineHeightPx": 60.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Dinner – 7:30 PM Onwards",
+       "mixed": true,
+       "role": "time"
+      },
+      {
+       "index": 1,
+       "text": "Baraat Swagat – 8:00 PM",
+       "sizePx": 50.0,
+       "lineHeightPx": 60.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Baraat Swagat – 8:00 PM",
+       "mixed": true,
+       "role": "time"
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Dinner – ",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": "7",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": ":",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": "30",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": " PM Onwards",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 1,
+       "text": "Baraat Swagat – ",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 1,
+       "text": "8",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 1,
+       "text": ":",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 1,
+       "text": "00",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 1,
+       "text": " PM",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      }
+     ]
+    },
+    {
+     "id": "venue",
+     "layerName": "Venue",
+     "layerPath": "/text/Venue The Woods Lawn",
+     "visible": true,
+     "text": "Venue\rRaj Mahal Palace,\rJaipur",
+     "lines": [
+      "Venue",
+      "Raj Mahal Palace,",
+      "Jaipur"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 37.5,
+     "lineHeightPx": 45.0,
+     "trackingEm": 0.0,
+     "color": "#566133",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Venue\rRaj Mahal Palace,\rJaipur",
+     "mixed": true,
+     "bbox": [
+      373,
+      597,
+      708,
+      752
+     ],
+     "bboxSize": [
+      335,
+      155
+     ],
+     "anchor": {
+      "x": 539.65,
+      "baselineY": 621.06,
+      "firstLineTopY": 597,
+      "bboxCenterX": 540.5,
+      "centerDeltaX": 0.85
+     },
+     "transformScale": {
+      "x": 1.053461,
+      "y": 1.052975
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Venue",
+       "sizePx": 37.5,
+       "lineHeightPx": 45.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Venue",
+       "mixed": false,
+       "role": "venue-label"
+      },
+      {
+       "index": 1,
+       "text": "Raj Mahal Palace,",
+       "sizePx": 50.0,
+       "lineHeightPx": 60.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Raj Mahal Palace,",
+       "mixed": false,
+       "role": "venue-name"
+      },
+      {
+       "index": 2,
+       "text": "Jaipur",
+       "sizePx": 50.0,
+       "lineHeightPx": 56.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Jaipur",
+       "mixed": false,
+       "role": "venue-name"
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Venue",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 1,
+       "text": "Raj Mahal Palace,",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 2,
+       "text": "Jaipur",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      }
+     ]
+    }
+   ]
+  },
+  "cocktail": {
+   "source": "Cocktail.psd",
+   "blocks": [
+    {
+     "id": "date-day",
+     "layerName": "16th",
+     "layerPath": "/text/10th",
+     "visible": true,
+     "text": "16th",
+     "lines": [
+      "16th"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 93.46,
+     "lineHeightPx": 112.15,
+     "trackingEm": 0.0,
+     "color": "#ffffff",
+     "textAlign": "center",
+     "textTransform": "mixed",
+     "outline": null,
+     "displayText": "16th",
+     "mixed": true,
+     "bbox": [
+      318,
+      517,
+      426,
+      590
+     ],
+     "bboxSize": [
+      108,
+      73
+     ],
+     "anchor": {
+      "x": 370.41,
+      "baselineY": 588.27,
+      "firstLineTopY": 517,
+      "bboxCenterX": 372.0,
+      "centerDeltaX": 1.59
+     },
+     "transformScale": {
+      "x": 0.803705,
+      "y": 0.802906
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "16th",
+       "sizePx": 93.46,
+       "lineHeightPx": 112.15,
+       "color": "#ffffff",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "mixed",
+       "displayText": "16th",
+       "mixed": true
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "16",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 93.46,
+       "renderSizePx": 93.46,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 116.40147,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      },
+      {
+       "line": 0,
+       "text": "th",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 58.56,
+       "renderSizePx": 34.14,
+       "renderRaisePx": 46.12,
+       "psdFontSize": 72.93835,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 26.619,
+       "superscript": true,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      }
+     ]
+    },
+    {
+     "id": "date-month",
+     "layerName": "January, 2027",
+     "layerPath": "/text/November, 2026",
+     "visible": true,
+     "text": "January, 2027",
+     "lines": [
+      "January, 2027"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 45.83,
+     "lineHeightPx": 55.0,
+     "trackingEm": 0.06,
+     "color": "#ffffff",
+     "textAlign": "center",
+     "textTransform": "uppercase",
+     "outline": null,
+     "displayText": "JANUARY, 2027",
+     "mixed": false,
+     "bbox": [
+      178,
+      632,
+      568,
+      671
+     ],
+     "bboxSize": [
+      390,
+      39
+     ],
+     "anchor": {
+      "x": 371.8,
+      "baselineY": 661.56,
+      "firstLineTopY": 632,
+      "bboxCenterX": 373.0,
+      "centerDeltaX": 1.2
+     },
+     "transformScale": {
+      "x": 0.62901,
+      "y": 0.628385
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "January, 2027",
+       "sizePx": 45.83,
+       "lineHeightPx": 55.0,
+       "color": "#ffffff",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.06,
+       "textTransform": "uppercase",
+       "displayText": "JANUARY, 2027",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "January, 2027",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 45.83,
+       "renderSizePx": 45.83,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 72.93835,
+       "trackingEm": 0.06,
+       "letterSpacingPx": 2.75,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      }
+     ]
+    },
+    {
+     "id": "event-title",
+     "layerName": "Cocktail Night",
+     "layerPath": "/text/Sagan & Cocktail",
+     "visible": true,
+     "text": "Cocktail Night",
+     "lines": [
+      "Cocktail Night"
+     ],
+     "fontFamily": "Hello Bride",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Hello Bride"
+     ],
+     "psdFonts": [
+      "HelloBrideScript-Regular"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 95.83,
+     "lineHeightPx": 115.0,
+     "trackingEm": 0.0,
+     "color": "#ffeebf",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Cocktail Night",
+     "mixed": false,
+     "bbox": [
+      75,
+      700,
+      670,
+      811
+     ],
+     "bboxSize": [
+      595,
+      111
+     ],
+     "anchor": {
+      "x": 373.1,
+      "baselineY": 777.26,
+      "firstLineTopY": 700,
+      "bboxCenterX": 372.5,
+      "centerDeltaX": -0.6
+     },
+     "transformScale": {
+      "x": 0.979343,
+      "y": 0.979434
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Cocktail Night",
+       "sizePx": 95.83,
+       "lineHeightPx": 115.0,
+       "color": "#ffeebf",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Cocktail Night",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Cocktail Night",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "psdFont": "HelloBrideScript-Regular",
+       "sizePx": 95.83,
+       "renderSizePx": 95.83,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 97.84561,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffeebf"
+      }
+     ]
+    },
+    {
+     "id": "times",
+     "layerName": "8:00 PM Onwards",
+     "layerPath": "/text/6:00 PM Onwards Followed by Dinner",
+     "visible": true,
+     "text": "8:00 PM Onwards",
+     "lines": [
+      "8:00 PM Onwards"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 42.0,
+     "lineHeightPx": 60.0,
+     "trackingEm": 0.0,
+     "color": "#ffffff",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "8:00 PM Onwards",
+     "mixed": true,
+     "bbox": [
+      195,
+      840,
+      549,
+      946
+     ],
+     "bboxSize": [
+      354,
+      106
+     ],
+     "anchor": {
+      "x": 372.14,
+      "baselineY": 876.9,
+      "firstLineTopY": 840,
+      "bboxCenterX": 372.0,
+      "centerDeltaX": -0.14
+     },
+     "transformScale": {
+      "x": 1.053461,
+      "y": 1.052975
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "8:00 PM Onwards",
+       "sizePx": 42.0,
+       "lineHeightPx": 60.0,
+       "color": "#ffffff",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "8:00 PM Onwards",
+       "mixed": true,
+       "role": "time"
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "8",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 42.0,
+       "renderSizePx": 42.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      },
+      {
+       "line": 0,
+       "text": ":",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 42.0,
+       "renderSizePx": 42.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      },
+      {
+       "line": 0,
+       "text": "00",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 42.0,
+       "renderSizePx": 42.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      },
+      {
+       "line": 0,
+       "text": " PM Onwards",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 42.0,
+       "renderSizePx": 42.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      }
+     ]
+    },
+    {
+     "id": "venue",
+     "layerName": "Venue",
+     "layerPath": "/text/Venue Monal Ballroom",
+     "visible": true,
+     "text": "Venue\rKotawala Farm,\rJaipur",
+     "lines": [
+      "Venue",
+      "Kotawala Farm,",
+      "Jaipur"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 37.5,
+     "lineHeightPx": 45.0,
+     "trackingEm": 0.0,
+     "color": "#ffffff",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Venue\rKotawala Farm,\rJaipur",
+     "mixed": true,
+     "bbox": [
+      213,
+      922,
+      533,
+      1077
+     ],
+     "bboxSize": [
+      320,
+      155
+     ],
+     "anchor": {
+      "x": 372.65,
+      "baselineY": 946.06,
+      "firstLineTopY": 922,
+      "bboxCenterX": 373.0,
+      "centerDeltaX": 0.35
+     },
+     "transformScale": {
+      "x": 1.053461,
+      "y": 1.052975
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Venue",
+       "sizePx": 37.5,
+       "lineHeightPx": 45.0,
+       "color": "#ffffff",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Venue",
+       "mixed": false,
+       "role": "venue-label"
+      },
+      {
+       "index": 1,
+       "text": "Kotawala Farm,",
+       "sizePx": 50.0,
+       "lineHeightPx": 60.0,
+       "color": "#ffffff",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Kotawala Farm,",
+       "mixed": false,
+       "role": "venue-name"
+      },
+      {
+       "index": 2,
+       "text": "Jaipur",
+       "sizePx": 50.0,
+       "lineHeightPx": 56.0,
+       "color": "#ffffff",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Jaipur",
+       "mixed": false,
+       "role": "venue-name"
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Venue",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      },
+      {
+       "line": 1,
+       "text": "Kotawala Farm,",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      },
+      {
+       "line": 2,
+       "text": "Jaipur",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#ffffff"
+      }
+     ]
+    }
+   ]
+  },
+  "haldi": {
+   "source": "Haldi.psd",
+   "blocks": [
+    {
+     "id": "date-day",
+     "layerName": "11th",
+     "layerPath": "/text/11th",
+     "visible": true,
+     "text": "13th",
+     "lines": [
+      "13th"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 93.46,
+     "lineHeightPx": 112.15,
+     "trackingEm": 0.0,
+     "color": "#475224",
+     "textAlign": "center",
+     "textTransform": "mixed",
+     "outline": null,
+     "displayText": "13th",
+     "mixed": true,
+     "bbox": [
+      491,
+      350,
+      589,
+      421
+     ],
+     "bboxSize": [
+      98,
+      71
+     ],
+     "anchor": {
+      "x": 538.41,
+      "baselineY": 421.27,
+      "firstLineTopY": 350,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 1.59
+     },
+     "transformScale": {
+      "x": 0.803705,
+      "y": 0.802906
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "13th",
+       "sizePx": 93.46,
+       "lineHeightPx": 112.15,
+       "color": "#475224",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "mixed",
+       "displayText": "13th",
+       "mixed": true
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "13",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 93.46,
+       "renderSizePx": 93.46,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 116.40147,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      },
+      {
+       "line": 0,
+       "text": "th",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 58.56,
+       "renderSizePx": 34.14,
+       "renderRaisePx": 46.12,
+       "psdFontSize": 72.93835,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 26.619,
+       "superscript": true,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      }
+     ]
+    },
+    {
+     "id": "date-month",
+     "layerName": "November, 2026",
+     "layerPath": "/text/November, 2026",
+     "visible": true,
+     "text": "November, 2026",
+     "lines": [
+      "November, 2026"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 45.83,
+     "lineHeightPx": 55.0,
+     "trackingEm": 0.06,
+     "color": "#475224",
+     "textAlign": "center",
+     "textTransform": "uppercase",
+     "outline": null,
+     "displayText": "NOVEMBER, 2026",
+     "mixed": false,
+     "bbox": [
+      345,
+      466,
+      735,
+      505
+     ],
+     "bboxSize": [
+      390,
+      39
+     ],
+     "anchor": {
+      "x": 538.8,
+      "baselineY": 495.56,
+      "firstLineTopY": 466,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 1.2
+     },
+     "transformScale": {
+      "x": 0.62901,
+      "y": 0.628385
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "November, 2026",
+       "sizePx": 45.83,
+       "lineHeightPx": 55.0,
+       "color": "#475224",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.06,
+       "textTransform": "uppercase",
+       "displayText": "NOVEMBER, 2026",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "November, 2026",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 45.83,
+       "renderSizePx": 45.83,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 72.93835,
+       "trackingEm": 0.06,
+       "letterSpacingPx": 2.75,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      }
+     ]
+    },
+    {
+     "id": "event-title",
+     "layerName": "Haldi & Chooda Ceremony",
+     "layerPath": "/text/Haldi & Chooda Ceremony",
+     "visible": true,
+     "text": "Phoolon ki Haldi",
+     "lines": [
+      "Phoolon ki Haldi"
+     ],
+     "fontFamily": "Hello Bride",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Hello Bride"
+     ],
+     "psdFonts": [
+      "HelloBrideScript-Regular"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 95.83,
+     "lineHeightPx": 115.0,
+     "trackingEm": 0.0,
+     "color": "#b53050",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Phoolon ki Haldi",
+     "mixed": false,
+     "bbox": [
+      140,
+      540,
+      941,
+      648
+     ],
+     "bboxSize": [
+      801,
+      108
+     ],
+     "anchor": {
+      "x": 550.1,
+      "baselineY": 615.26,
+      "firstLineTopY": 540,
+      "bboxCenterX": 540.5,
+      "centerDeltaX": -9.6
+     },
+     "transformScale": {
+      "x": 0.979343,
+      "y": 0.979434
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Phoolon ki Haldi",
+       "sizePx": 95.83,
+       "lineHeightPx": 115.0,
+       "color": "#b53050",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Phoolon ki Haldi",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Phoolon ki Haldi",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "psdFont": "HelloBrideScript-Regular",
+       "sizePx": 95.83,
+       "renderSizePx": 95.83,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 97.84561,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#b53050"
+      }
+     ]
+    },
+    {
+     "id": "times",
+     "layerName": "Choodha – 9:00 AM The Deck ‒ Pool Side Haldi – 9:45 AM The Deck",
+     "layerPath": "/text/Choodha – 9:00 AM The Deck ‒ Pool Side Haldi – 9:45 AM The Deck",
+     "visible": true,
+     "text": "10:30 AM Onwards\nVenue\nCourtyard,\nPullman Aerocity",
+     "lines": [
+      "10:30 AM Onwards",
+      "Venue",
+      "Courtyard,",
+      "Pullman Aerocity"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 50.0,
+     "lineHeightPx": 60.0,
+     "trackingEm": 0.0,
+     "color": "#475224",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "10:30 AM Onwards\nVenue\nCourtyard,\nPullman Aerocity",
+     "mixed": true,
+     "bbox": [
+      326,
+      674,
+      754,
+      914
+     ],
+     "bboxSize": [
+      428,
+      240
+     ],
+     "anchor": {
+      "x": 539.14,
+      "baselineY": 710.9,
+      "firstLineTopY": 674,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.86
+     },
+     "transformScale": {
+      "x": 1.053461,
+      "y": 1.052975
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "10:30 AM Onwards",
+       "sizePx": 50.0,
+       "lineHeightPx": 60.0,
+       "color": "#475224",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "10:30 AM Onwards",
+       "mixed": true,
+       "role": "time"
+      },
+      {
+       "index": 1,
+       "text": "Venue",
+       "sizePx": 37.5,
+       "lineHeightPx": 80.0,
+       "color": "#475224",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Venue",
+       "mixed": false,
+       "role": "venue-name"
+      },
+      {
+       "index": 2,
+       "text": "Courtyard,",
+       "sizePx": 50.0,
+       "lineHeightPx": 52.0,
+       "color": "#475224",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Courtyard,",
+       "mixed": false,
+       "role": "venue-name"
+      },
+      {
+       "index": 3,
+       "text": "Pullman Aerocity",
+       "sizePx": 50.0,
+       "lineHeightPx": 56.0,
+       "color": "#475224",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Pullman Aerocity",
+       "mixed": false,
+       "role": "venue-name"
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "10",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      },
+      {
+       "line": 0,
+       "text": ":",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      },
+      {
+       "line": 0,
+       "text": "30",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      },
+      {
+       "line": 0,
+       "text": " AM Onwards",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      },
+      {
+       "line": 1,
+       "text": "Venue",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      },
+      {
+       "line": 2,
+       "text": "Courtyard,",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      },
+      {
+       "line": 3,
+       "text": "Pullman Aerocity",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#475224"
+      }
+     ]
+    }
+   ]
+  },
+  "wedding": {
+   "source": "Wedding.psd",
+   "blocks": [
+    {
+     "id": "date-day",
+     "layerName": "16th",
+     "layerPath": "/text/11th",
+     "visible": true,
+     "text": "16th",
+     "lines": [
+      "16th"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 93.46,
+     "lineHeightPx": 112.15,
+     "trackingEm": 0.0,
+     "color": "#566133",
+     "textAlign": "center",
+     "textTransform": "mixed",
+     "outline": null,
+     "displayText": "16th",
+     "mixed": true,
+     "bbox": [
+      491,
+      233,
+      589,
+      304
+     ],
+     "bboxSize": [
+      98,
+      71
+     ],
+     "anchor": {
+      "x": 538.41,
+      "baselineY": 304.27,
+      "firstLineTopY": 233,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 1.59
+     },
+     "transformScale": {
+      "x": 0.803705,
+      "y": 0.802906
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "16th",
+       "sizePx": 93.46,
+       "lineHeightPx": 112.15,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "mixed",
+       "displayText": "16th",
+       "mixed": true
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "16",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 93.46,
+       "renderSizePx": 93.46,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 116.40147,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": "th",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 58.56,
+       "renderSizePx": 34.14,
+       "renderRaisePx": 46.12,
+       "psdFontSize": 72.93835,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 26.619,
+       "superscript": true,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      }
+     ]
+    },
+    {
+     "id": "date-month",
+     "layerName": "January, 2027",
+     "layerPath": "/text/November, 2026",
+     "visible": true,
+     "text": "January, 2027",
+     "lines": [
+      "January, 2027"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 45.83,
+     "lineHeightPx": 55.0,
+     "trackingEm": 0.06,
+     "color": "#566133",
+     "textAlign": "center",
+     "textTransform": "uppercase",
+     "outline": null,
+     "displayText": "JANUARY, 2027",
+     "mixed": false,
+     "bbox": [
+      345,
+      349,
+      735,
+      388
+     ],
+     "bboxSize": [
+      390,
+      39
+     ],
+     "anchor": {
+      "x": 538.8,
+      "baselineY": 378.56,
+      "firstLineTopY": 349,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 1.2
+     },
+     "transformScale": {
+      "x": 0.62901,
+      "y": 0.628385
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "January, 2027",
+       "sizePx": 45.83,
+       "lineHeightPx": 55.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.06,
+       "textTransform": "uppercase",
+       "displayText": "JANUARY, 2027",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "January, 2027",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 45.83,
+       "renderSizePx": 45.83,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 72.93835,
+       "trackingEm": 0.06,
+       "letterSpacingPx": 2.75,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "psd",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      }
+     ]
+    },
+    {
+     "id": "event-title",
+     "layerName": "Phere",
+     "layerPath": "/text/Wedding Ceremony",
+     "visible": true,
+     "text": "Phere",
+     "lines": [
+      "Phere"
+     ],
+     "fontFamily": "Hello Bride",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Hello Bride"
+     ],
+     "psdFonts": [
+      "HelloBrideScript-Regular"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 95.24,
+     "lineHeightPx": 114.29,
+     "trackingEm": 0.0,
+     "color": "#b54863",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Phere",
+     "mixed": false,
+     "bbox": [
+      265,
+      408,
+      814,
+      528
+     ],
+     "bboxSize": [
+      549,
+      120
+     ],
+     "anchor": {
+      "x": 546.1,
+      "baselineY": 494.26,
+      "firstLineTopY": 408,
+      "bboxCenterX": 539.5,
+      "centerDeltaX": -6.6
+     },
+     "transformScale": {
+      "x": 0.979343,
+      "y": 0.979434
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Phere",
+       "sizePx": 95.24,
+       "lineHeightPx": 114.29,
+       "color": "#b54863",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Phere",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Phere",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "psdFont": "HelloBrideScript-Regular",
+       "sizePx": 95.24,
+       "renderSizePx": 95.24,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 97.24441,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#b54863"
+      }
+     ]
+    },
+    {
+     "id": "times",
+     "layerName": "10:00 AM Onwards",
+     "layerPath": "/text/Jaimala – 5:00 PM The Pines Pheras – 6:00 PM Followed by Dinner",
+     "visible": true,
+     "text": "10:00 AM Onwards\rVenue\rRośe Amer,\rCivil Lines, Jaipur",
+     "lines": [
+      "10:00 AM Onwards",
+      "Venue",
+      "Rośe Amer,",
+      "Civil Lines, Jaipur"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 50.0,
+     "lineHeightPx": 60.0,
+     "trackingEm": 0.0,
+     "color": "#566133",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "10:00 AM Onwards\rVenue\rRośe Amer,\rCivil Lines, Jaipur",
+     "mixed": true,
+     "bbox": [
+      291,
+      557,
+      795,
+      793
+     ],
+     "bboxSize": [
+      504,
+      236
+     ],
+     "anchor": {
+      "x": 542.14,
+      "baselineY": 593.9,
+      "firstLineTopY": 557,
+      "bboxCenterX": 543.0,
+      "centerDeltaX": 0.86
+     },
+     "transformScale": {
+      "x": 1.053461,
+      "y": 1.052975
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "10:00 AM Onwards",
+       "sizePx": 50.0,
+       "lineHeightPx": 60.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "10:00 AM Onwards",
+       "mixed": true,
+       "role": "time"
+      },
+      {
+       "index": 1,
+       "text": "Venue",
+       "sizePx": 37.5,
+       "lineHeightPx": 80.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Venue",
+       "mixed": false,
+       "role": "venue-name"
+      },
+      {
+       "index": 2,
+       "text": "Rośe Amer,",
+       "sizePx": 50.0,
+       "lineHeightPx": 52.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Rośe Amer,",
+       "mixed": false,
+       "role": "venue-name"
+      },
+      {
+       "index": 3,
+       "text": "Civil Lines, Jaipur",
+       "sizePx": 37.5,
+       "lineHeightPx": 56.0,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Civil Lines, Jaipur",
+       "mixed": false,
+       "role": "venue-name"
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "10",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": ":",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": "00",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 0,
+       "text": " AM Onwards",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 47.48453,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 1,
+       "text": "Venue",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 2,
+       "text": "Rośe Amer,",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 50.0,
+       "renderSizePx": 50.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 3,
+       "text": "Civil Lines, Jaipur",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      }
+     ]
+    }
+   ]
+  },
+  "last": {
+   "source": "Last Slide.psd",
+   "blocks": [
+    {
+     "id": "family-title",
+     "layerName": "With Love",
+     "layerPath": null,
+     "visible": true,
+     "text": "With Love",
+     "lines": [
+      "With Love"
+     ],
+     "fontFamily": "Rungkut",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Rungkut"
+     ],
+     "psdFonts": [
+      "Rungkut"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 56.67,
+     "lineHeightPx": 56.67,
+     "trackingEm": 0.0,
+     "color": "#a92a46",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "With Love",
+     "mixed": false,
+     "bbox": [
+      140,
+      139,
+      940,
+      201
+     ],
+     "bboxSize": [
+      800,
+      62
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 184.0,
+      "firstLineTopY": 139,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "With Love",
+       "sizePx": 56.67,
+       "lineHeightPx": 56.67,
+       "color": "#a92a46",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "With Love",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "With Love",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 56.67,
+       "renderSizePx": 56.67,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 50.12165,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": true,
+       "fauxItalic": false,
+       "color": "#a92a46"
+      }
+     ],
+     "sizeScale": 0.85
+    },
+    {
+     "id": "family-head-1",
+     "layerName": "Warm Regards",
+     "layerPath": null,
+     "visible": true,
+     "text": "Warm Regards",
+     "lines": [
+      "Warm Regards"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 30.0,
+     "lineHeightPx": 30.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "uppercase",
+     "outline": null,
+     "displayText": "WARM REGARDS",
+     "mixed": false,
+     "bbox": [
+      60,
+      234.0,
+      1020,
+      267.0
+     ],
+     "bboxSize": [
+      800,
+      33
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 258.0,
+      "firstLineTopY": 234.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Warm Regards",
+       "sizePx": 30.0,
+       "lineHeightPx": 30.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "uppercase",
+       "displayText": "WARM REGARDS",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Warm Regards",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 400,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 30.0,
+       "renderSizePx": 30.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.18,
+       "letterSpacingPx": 5.4,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-2",
+     "layerName": "Shyam Manohar, Murli Manohar,",
+     "layerPath": null,
+     "visible": true,
+     "text": "Shyam Manohar, Murli Manohar,",
+     "lines": [
+      "Shyam Manohar, Murli Manohar,"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Shyam Manohar, Murli Manohar,",
+     "mixed": false,
+     "bbox": [
+      60,
+      275.0,
+      1020,
+      312.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 302.0,
+      "firstLineTopY": 275.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Shyam Manohar, Murli Manohar,",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Shyam Manohar, Murli Manohar,",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Shyam Manohar, Murli Manohar,",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-3",
+     "layerName": "Hari Manohar, Mahesh Manohar,",
+     "layerPath": null,
+     "visible": true,
+     "text": "Hari Manohar, Mahesh Manohar,",
+     "lines": [
+      "Hari Manohar, Mahesh Manohar,"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Hari Manohar, Mahesh Manohar,",
+     "mixed": false,
+     "bbox": [
+      60,
+      319.0,
+      1020,
+      356.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 346.0,
+      "firstLineTopY": 319.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Hari Manohar, Mahesh Manohar,",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Hari Manohar, Mahesh Manohar,",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Hari Manohar, Mahesh Manohar,",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-4",
+     "layerName": "Chandra Manohar, Ravi Manohar",
+     "layerPath": null,
+     "visible": true,
+     "text": "Chandra Manohar, Ravi Manohar",
+     "lines": [
+      "Chandra Manohar, Ravi Manohar"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Chandra Manohar, Ravi Manohar",
+     "mixed": false,
+     "bbox": [
+      60,
+      363.0,
+      1020,
+      400.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 390.0,
+      "firstLineTopY": 363.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Chandra Manohar, Ravi Manohar",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Chandra Manohar, Ravi Manohar",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Chandra Manohar, Ravi Manohar",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-5",
+     "layerName": "& Batwara Family",
+     "layerPath": null,
+     "visible": true,
+     "text": "& Batwara Family",
+     "lines": [
+      "& Batwara Family"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "& Batwara Family",
+     "mixed": false,
+     "bbox": [
+      60,
+      407.0,
+      1020,
+      444.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 434.0,
+      "firstLineTopY": 407.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "& Batwara Family",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "& Batwara Family",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "& Batwara Family",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-head-6",
+     "layerName": "Best Wishes",
+     "layerPath": null,
+     "visible": true,
+     "text": "Best Wishes",
+     "lines": [
+      "Best Wishes"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 30.0,
+     "lineHeightPx": 30.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "uppercase",
+     "outline": null,
+     "displayText": "BEST WISHES",
+     "mixed": false,
+     "bbox": [
+      60,
+      480.0,
+      1020,
+      513.0
+     ],
+     "bboxSize": [
+      800,
+      33
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 504.0,
+      "firstLineTopY": 480.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Best Wishes",
+       "sizePx": 30.0,
+       "lineHeightPx": 30.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "uppercase",
+       "displayText": "BEST WISHES",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Best Wishes",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 400,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 30.0,
+       "renderSizePx": 30.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.18,
+       "letterSpacingPx": 5.4,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-7",
+     "layerName": "Seema & Yogesh Dangayach",
+     "layerPath": null,
+     "visible": true,
+     "text": "Seema & Yogesh Dangayach",
+     "lines": [
+      "Seema & Yogesh Dangayach"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Seema & Yogesh Dangayach",
+     "mixed": false,
+     "bbox": [
+      60,
+      521.0,
+      1020,
+      558.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 548.0,
+      "firstLineTopY": 521.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Seema & Yogesh Dangayach",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Seema & Yogesh Dangayach",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Seema & Yogesh Dangayach",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-8",
+     "layerName": "Rinku & Ritesh Mamodiya",
+     "layerPath": null,
+     "visible": true,
+     "text": "Rinku & Ritesh Mamodiya",
+     "lines": [
+      "Rinku & Ritesh Mamodiya"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Rinku & Ritesh Mamodiya",
+     "mixed": false,
+     "bbox": [
+      60,
+      565.0,
+      1020,
+      602.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 592.0,
+      "firstLineTopY": 565.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Rinku & Ritesh Mamodiya",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Rinku & Ritesh Mamodiya",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Rinku & Ritesh Mamodiya",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-9",
+     "layerName": "Sanskriti & Aditya Batwara",
+     "layerPath": null,
+     "visible": true,
+     "text": "Sanskriti & Aditya Batwara",
+     "lines": [
+      "Sanskriti & Aditya Batwara"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Sanskriti & Aditya Batwara",
+     "mixed": false,
+     "bbox": [
+      60,
+      609.0,
+      1020,
+      646.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 636.0,
+      "firstLineTopY": 609.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Sanskriti & Aditya Batwara",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Sanskriti & Aditya Batwara",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Sanskriti & Aditya Batwara",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-head-10",
+     "layerName": "Maternal Side",
+     "layerPath": null,
+     "visible": true,
+     "text": "Maternal Side",
+     "lines": [
+      "Maternal Side"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 30.0,
+     "lineHeightPx": 30.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "uppercase",
+     "outline": null,
+     "displayText": "MATERNAL SIDE",
+     "mixed": false,
+     "bbox": [
+      60,
+      682.0,
+      1020,
+      715.0
+     ],
+     "bboxSize": [
+      800,
+      33
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 706.0,
+      "firstLineTopY": 682.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Maternal Side",
+       "sizePx": 30.0,
+       "lineHeightPx": 30.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "uppercase",
+       "displayText": "MATERNAL SIDE",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Maternal Side",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 400,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 30.0,
+       "renderSizePx": 30.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.18,
+       "letterSpacingPx": 5.4,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "uppercase",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-11",
+     "layerName": "Geeta Devi & B.L. Dangayach",
+     "layerPath": null,
+     "visible": true,
+     "text": "Geeta Devi & B.L. Dangayach",
+     "lines": [
+      "Geeta Devi & B.L. Dangayach"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Geeta Devi & B.L. Dangayach",
+     "mixed": false,
+     "bbox": [
+      60,
+      723.0,
+      1020,
+      760.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 750.0,
+      "firstLineTopY": 723.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Geeta Devi & B.L. Dangayach",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Geeta Devi & B.L. Dangayach",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Geeta Devi & B.L. Dangayach",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-12",
+     "layerName": "Arti & Rajkumar Dangayach",
+     "layerPath": null,
+     "visible": true,
+     "text": "Arti & Rajkumar Dangayach",
+     "lines": [
+      "Arti & Rajkumar Dangayach"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Arti & Rajkumar Dangayach",
+     "mixed": false,
+     "bbox": [
+      60,
+      767.0,
+      1020,
+      804.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 794.0,
+      "firstLineTopY": 767.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Arti & Rajkumar Dangayach",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Arti & Rajkumar Dangayach",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Arti & Rajkumar Dangayach",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    },
+    {
+     "id": "family-13",
+     "layerName": "Ritu & Sanjeev Dangayach",
+     "layerPath": null,
+     "visible": true,
+     "text": "Ritu & Sanjeev Dangayach",
+     "lines": [
+      "Ritu & Sanjeev Dangayach"
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "substitutedFonts": [
+      "CormorantGaramond-Medium"
+     ],
+     "sizePx": 34.0,
+     "lineHeightPx": 34.0,
+     "trackingEm": 0.0,
+     "color": "#535514",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Ritu & Sanjeev Dangayach",
+     "mixed": false,
+     "bbox": [
+      60,
+      811.0,
+      1020,
+      848.0
+     ],
+     "bboxSize": [
+      800,
+      37
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 838.0,
+      "firstLineTopY": 811.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Ritu & Sanjeev Dangayach",
+       "sizePx": 34.0,
+       "lineHeightPx": 34.0,
+       "color": "#535514",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Ritu & Sanjeev Dangayach",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Ritu & Sanjeev Dangayach",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-Medium",
+       "sizePx": 34.0,
+       "renderSizePx": 34.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 160.25122,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [
+        "case"
+       ],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#535514"
+      }
+     ]
+    }
+   ]
+  },
+  "map": {
+   "source": null,
+   "sourceDir": "authored (tools/apply_overrides.py)",
+   "blocks": [
+    {
+     "id": "title",
+     "layerName": null,
+     "layerPath": null,
+     "visible": true,
+     "text": "Where We Celebrate",
+     "lines": [
+      "Where We Celebrate"
+     ],
+     "fontFamily": "Hello Bride",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Hello Bride"
+     ],
+     "psdFonts": [
+      "HelloBrideScript-Regular"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 95.24,
+     "lineHeightPx": 114.29,
+     "trackingEm": 0.0,
+     "color": "#b54863",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "Where We Celebrate",
+     "mixed": false,
+     "bbox": [
+      140,
+      172,
+      940,
+      277
+     ],
+     "bboxSize": [
+      800,
+      105
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 248.0,
+      "firstLineTopY": 172,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "Where We Celebrate",
+       "sizePx": 95.24,
+       "lineHeightPx": 114.29,
+       "color": "#b54863",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Where We Celebrate",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "Where We Celebrate",
+       "fontFamily": "Hello Bride",
+       "fontWeight": 400,
+       "psdFont": "HelloBrideScript-Regular",
+       "sizePx": 95.24,
+       "renderSizePx": 95.24,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 97.24441,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#b54863"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "hiddenLayers": [],
+ "_overrides": "Tavishi & Utkarsh copy (bride side) over the Lakshay & Taanya layout."
+}

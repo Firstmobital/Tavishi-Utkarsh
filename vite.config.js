@@ -32,6 +32,17 @@ function invitationHtml() {
         .replace('<!--app-head-->', renderHead(content, { siteUrl }))
         .replace('<!--app-body-->', renderBody(content));
     },
+    // public/ files are copied as-is, so the storybook invite's share-preview URL is
+    // filled in after the build.
+    async closeBundle() {
+      const fs = await import('node:fs/promises');
+      const file = path.resolve(__dirname, 'dist/storybook/index.html');
+      const siteUrl = (await import('./src/content.js')).content.meta.siteUrl || (vercelUrl ? `https://${vercelUrl}` : '');
+      try {
+        const html = await fs.readFile(file, 'utf8');
+        await fs.writeFile(file, html.replaceAll('__SITE_URL__', siteUrl));
+      } catch {}
+    },
     configureServer(server) {
       server.watcher.on('change', (file) => {
         if (file.startsWith(srcDir) && file.endsWith('.js')) {

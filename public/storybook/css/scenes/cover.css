@@ -1,0 +1,179 @@
+/* cover.css — scene 1 of 7. Owned by js/scenes/cover.js.
+ *
+ * Everything is scoped to .scene[data-scene="cover"]. All lengths are DESIGN px
+ * (1080x1920): the frame is uniformly scaled, so design px are the only unit that
+ * keeps chrome locked to the artwork on every screen.
+ *
+ * Motion lives in JS (js/fx/kit.js). This file only places the tap target.
+ */
+
+/* ---------------------------------------------------------------- tap target */
+/* The couple cutout is a 601x715 rect that is mostly transparent, so the gesture gets
+   its own generous hit box: PSD rect + 72 design px on every side (~52 css px of slop
+   on a 390px phone, on top of the couple's own ~217 css px). Invisible by design —
+   js/fx/kit.js draws the only affordance the guest ever sees. */
+
+.scene[data-scene="cover"] .cv-hit {
+  position: absolute;
+  left: var(--x, 0px);
+  top: var(--y, 0px);
+  z-index: 470; /* above every layer, below .scene-text (500) */
+  width: var(--w, 0px);
+  height: var(--h, 0px);
+  padding: 0;
+  border: 0;
+  border-radius: 40px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation; /* no 300ms double-tap-zoom wait on the signature gesture */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scene[data-scene="cover"] .cv-hit:disabled {
+  cursor: default;
+}
+
+/* keyboard users get the same gesture; the outline is the only time this box paints */
+.scene[data-scene="cover"] .cv-hit:focus-visible {
+  outline: 4px solid var(--gold-hi, #e8d2a2);
+  outline-offset: -10px;
+}
+
+/* --------------------------------------------------------------------- hint */
+/* The tap hint sits over the couple, where the sky is bright and the ivory ring would
+   otherwise wash out — warm the gold a little so it stays readable on the pale path. */
+
+.scene[data-scene="cover"] .fx-hint {
+  --fx-glow: rgba(180, 66, 95, 0.42);
+  --fx-ink: rgba(255, 252, 245, 0.98);
+}
+
+/* ------------------------------------------------------------- date cartouche */
+/* The rounded-rect frame around the two dates, its two divider rules and the floral
+   flourish above it — assets/fx/date-cartouche.webp, mounted by js/scenes/cover.js.
+   See that file for WHY it is a scene-owned asset and not a data/scenes.json layer.
+
+   Placed at the union bounds of the three shapes in the client's Cover Slide.psd
+   (design 192,336 -> 889,583), so the box rails land on design x 194.96 / 886.04 and
+   y 405.40 / 579.60 exactly as the PSD's vector paths specify.
+
+   iOS: 697x247 design px is a small fraction of the 1080x1920 frame, and the node
+   carries no filter, no will-change, no blend mode — it is a plain bitmap layer. */
+
+.scene[data-scene="cover"] .cv-cartouche {
+  position: absolute;
+  left: 192px;
+  top: 306px; /* 336 in the source; up 30 with the names + dates (client 2026-10-15) */
+  z-index: 300; /* above the scene art (tops out ~270), below the copy (450) */
+  width: 697px;
+  height: 247px;
+  pointer-events: none; /* decoration: the tap target below owns the gesture */
+}
+
+/* ?reception (js/scenes/cover.js ONE_DATE): only the 13th. The 12th and the "&" go, and
+   the 13th moves from its right-hand cell (x 614..839) onto the box's centre line
+   (x 540.5): left 428. The cartouche swaps to its rules-free twin at the same time. */
+.scene[data-scene="cover"].cv--one-date [data-block="date-10"],
+.scene[data-scene="cover"].cv--one-date [data-block="ampersand"] {
+  display: none;
+}
+
+.scene[data-scene="cover"].cv--one-date [data-block="date-11"] {
+  left: 428px !important; /* over text.js's inline left, which is the PSD's */
+}
+
+/* ------------------------------------------------- countdown + hashtag column */
+/* Client 2026-10-15: no venue on the cover. Under the date cartouche (box rails
+   y 375..550 after the 30 px lift, x 193..888) the column continues:
+
+     date box  550 --42--> countdown 592..704 --40--> hashtag 744..780 --~42--> roofline
+
+   Everything sits on the frame's centre line, x 540. The countdown is the date box's
+   twin -- same width, same 3 px rose rule (#b52645), same ~32 px corners, no fill, inset
+   dividers -- and its numbers are the dates' face and size, so the two read as one set.
+   Sizes are design px (x ~0.36 on a 390 px phone: 56 / 30 px -> ~20 / ~11 css px).
+   Plain nodes: no filter, no blend mode, no will-change. */
+
+.scene[data-scene="cover"] .cv-countdown {
+  position: absolute;
+  left: 193px;
+  top: 592px;
+  z-index: 450;
+  box-sizing: border-box;
+  display: flex;
+  width: 695px;
+  height: 112px;
+  padding: 0;
+  border: 3px solid #b52645;
+  border-radius: 32px;
+  pointer-events: none;
+}
+
+.scene[data-scene="cover"] .cv-countdown[hidden] {
+  display: none;
+}
+
+.scene[data-scene="cover"] .cv-countdown__cell {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* inset dividers, like the cartouche's: they stop short of the rails */
+.scene[data-scene="cover"] .cv-countdown__cell + .cv-countdown__cell::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: rgba(181, 38, 69, 0.6);
+}
+
+.scene[data-scene="cover"] .cv-countdown__num {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 0.9;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum", "tnum";
+  color: #b52645;
+}
+
+.scene[data-scene="cover"] .cv-countdown__label {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em; /* the trailing letter-space, mirrored, so the word stays centred */
+  text-transform: uppercase;
+  font-feature-settings: "case";
+  color: #b52645;
+}
+
+/* The client's #TAANYAकाLAKSHAY lettering (js/scenes/cover.js mountHashtag), 380x36
+   design px (the 915x87 bitmap's aspect), centred on x 540 under the countdown. */
+
+.scene[data-scene="cover"] .cv-hashtag {
+  position: absolute;
+  left: 140px;
+  top: 738px;
+  z-index: 300; /* above the scene art (tops out ~270), below the copy (450) */
+  width: 800px;
+  height: 46px;
+  margin: 0;
+  text-align: center;
+  font: 600 34px/46px "Cormorant Garamond", serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-feature-settings: "case";
+  color: #b8862f;
+  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.55);
+  pointer-events: none;
+}

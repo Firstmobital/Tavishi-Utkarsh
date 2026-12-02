@@ -88,6 +88,53 @@
   display: none;
 }
 
+/* -------------------------------------------------------------- end page */
+/* When the curtains have parted, the peacock artwork fades in over the clip's last
+   frame (covering the drapes' edges) with the couple's lines set in HTML on top.
+   Sizes are in cqw so they track the overlay's width on every phone. */
+.ms-intro__end {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 30%;
+  background: #f7f1e1 url("../assets/intro/end-bg-v1.webp") center bottom / cover no-repeat;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+
+.ms-intro.is-ended .ms-intro__end {
+  opacity: 1;
+}
+
+.ms-intro__quote {
+  margin: 0;
+  font: italic 500 5.3cqw/1.5 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.01em;
+  color: #9a6514;
+  text-shadow: 0 0 8px rgba(255, 250, 235, 0.9);
+}
+
+.ms-intro__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 7cqw 0 0;
+  font: 400 12cqw/1.1 "Rungkut", "Cormorant Garamond", Georgia, serif;
+  color: #535514;
+  text-shadow: 0 0 10px rgba(255, 250, 235, 0.85);
+}
+
+.ms-intro__amp {
+  margin: 2cqw 0;
+  font: 400 8cqw/1 "Cormorant Garamond", Georgia, serif;
+}
+
 /* ------------------------------------------------------------------ seal */
 /* The U·T wax seal, centred on the seam where the two drapes meet. It sits above the
    poster and the video, and lifts and fades the moment the tap starts the clip. */

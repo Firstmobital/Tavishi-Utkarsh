@@ -64,17 +64,17 @@
   <link rel="preload" as="image" href="assets/intro/curtain-poster-lt-v1.webp" fetchpriority="high" />
 
   <link rel="stylesheet" href="css/base.css?v=1" />
-  <link rel="stylesheet" href="css/fonts.css?v=2" />
+  <link rel="stylesheet" href="css/fonts.css?v=3" />
   <link rel="stylesheet" href="css/stage.css?v=5" />
   <link rel="stylesheet" href="css/scenes.css?v=17" />
   <link rel="stylesheet" href="css/nav.css?v=3" />
   <!-- last: its gate rules override the entry cascade in css/stage.css -->
-  <link rel="stylesheet" href="css/intro.css?v=6" />
+  <link rel="stylesheet" href="css/intro.css?v=7" />
 
   <!-- classic + defer, ordered BEFORE the module below: deferred classic scripts and
        module scripts share one execution list in document order, so intro.js is always
        running (and has set MS.introAlive) before main.js's failsafe looks for it. -->
-  <script defer src="js/intro.js?v=6"></script>
+  <script defer src="js/intro.js?v=7"></script>
   <script type="module" src="js/main.js?v=23"></script>
 
   <noscript>
@@ -122,6 +122,12 @@
         <img class="ms-intro__poster" data-intro-poster
              src="assets/intro/curtain-poster-lt-v1.webp" alt=""
              decoding="async" fetchpriority="high" draggable="false" />
+        <!-- the opened page: the peacock artwork with the couple's lines, faded in over
+             the clip's last frame while it waits for "Tap to open" -->
+        <div class="ms-intro__end" aria-hidden="true">
+          <p class="ms-intro__quote">Of all the matches in the world,<br />his favourite was made in heaven.</p>
+          <p class="ms-intro__names"><span>Tavishi</span><span class="ms-intro__amp">&amp;</span><span>Utkarsh</span></p>
+        </div>
         <!-- the U·T wax seal pressed where the two curtains meet; lifts away on the tap -->
         <img class="ms-intro__seal" src="assets/intro/seal-ut.webp" alt=""
              width="480" height="480" decoding="async" fetchpriority="high" draggable="false" />

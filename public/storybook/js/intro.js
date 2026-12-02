@@ -243,6 +243,7 @@
     window.clearTimeout(safetyTimer);
     safetyTimer = 0;
     intro.classList.add("is-waiting");
+    intro.classList.add("is-ended"); /* the artwork page; stays on through the dissolve */
     intro.setAttribute("aria-label", OPEN_COPY);
     if (chipEl) chipEl.textContent = OPEN_COPY;
     if (hintEl) {

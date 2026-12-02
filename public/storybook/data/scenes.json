@@ -306,7 +306,7 @@
           "id": "chandelier-arch",
           "src": "assets/scenes/cocktail/layers/chandelier-tree-1.webp",
           "x": 390,
-          "y": 985,
+          "y": 950,
           "w": 300,
           "h": 299,
           "z": 6
@@ -322,30 +322,12 @@
           "role": "interactive"
         },
         {
-          "id": "dancer",
-          "src": "assets/scenes/mayra-mehendi/layers/dancer.webp",
-          "x": 766,
+          "id": "couple",
+          "src": "assets/scenes/mayra-mehendi/layers/couple.webp",
+          "x": 330,
           "y": 1180,
-          "w": 204,
-          "h": 474,
-          "z": 20
-        },
-        {
-          "id": "man-left",
-          "src": "assets/scenes/mayra-mehendi/layers/man-left.webp",
-          "x": 251,
-          "y": 1263,
-          "w": 126,
-          "h": 371,
-          "z": 30
-        },
-        {
-          "id": "sehra-group",
-          "src": "assets/scenes/mayra-mehendi/layers/sehra-group.webp",
-          "x": 252,
-          "y": 1335,
-          "w": 611,
-          "h": 470,
+          "w": 441,
+          "h": 670,
           "z": 40
         },
         {

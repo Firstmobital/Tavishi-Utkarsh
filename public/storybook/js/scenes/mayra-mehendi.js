@@ -167,6 +167,7 @@ function startAmbient(ctx) {
 
   /* the party: the sehra group breathes rather than wobbles, the standing man shifts
      his weight, and the dancer is the only one actually on the beat */
+  fx.sway(ctx.layer("couple"), { deg: 0.35, dur: 7000, origin: "50% 100%", phase: 0.4 });
   fx.sway(ctx.layer("sehra-group"), { deg: -0.5, dur: 6000, origin: "50% 100%", phase: 0.55 });
   fx.sway(ctx.layer("man-left"), { deg: 0.7, dur: 8200, origin: "50% 100%", phase: 0.25 });
 

@@ -145,8 +145,8 @@
 }
 
 /* --t = top of the line box, --s = font size, both in clip pixels */
-.ms-intro__q1 { --t: 406; --s: 42; }
-.ms-intro__q2 { --t: 464; --s: 42; }
+.ms-intro__q1 { --t: 414; --s: 36; }
+.ms-intro__q2 { --t: 464; --s: 36; }
 .ms-intro__n1 { --t: 580; --s: 73; }
 .ms-intro__amp { --t: 717; --s: 51; }
 .ms-intro__n2 { --t: 801; --s: 71; }

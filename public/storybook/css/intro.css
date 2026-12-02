@@ -96,7 +96,7 @@
   left: 50%;
   top: 50%;
   z-index: 3;
-  width: min(34%, 150px);
+  width: min(26%, 115px);
   height: auto;
   transform: translate(-50%, -50%);
   border-radius: 50%;

@@ -3,7 +3,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 /**
- * Renders the invitation from src/content.js straight into index.html,
+ * Renders the classic invitation from src/content.js straight into
+ * classic/index.html,
  * so the deployed page is plain static HTML (fast first paint, works
  * without JS). In dev, editing content.js / render.js / lib/* triggers a
  * full reload with freshly rendered markup.
@@ -25,6 +26,8 @@ function invitationHtml() {
       const { content } = bust ? await load('content.js') : await import('./src/content.js');
       const { renderHead, renderBody } = bust ? await load('render.js') : await import('./src/render.js');
       const siteUrl = content.meta.siteUrl || (vercelUrl ? `https://${vercelUrl}` : '');
+      // The main (temple) invite is hand-written HTML; it only needs the site URL.
+      if (!html.includes('<!--app-body-->')) return html.replaceAll('__SITE_URL__', siteUrl);
       return html
         .replace('<!--app-head-->', renderHead(content, { siteUrl }))
         .replace('<!--app-body-->', renderBody(content));
@@ -43,6 +46,12 @@ export default defineConfig({
   plugins: [invitationHtml()],
   build: {
     outDir: 'dist',
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        classic: path.resolve(__dirname, 'classic/index.html'),
+      },
+    },
     assetsInlineLimit: 0,
   },
 });

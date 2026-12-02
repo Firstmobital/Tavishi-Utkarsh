@@ -1,7 +1,13 @@
 # Tavishi & Utkarsh — Wedding Invitation
 
 A mobile-first, single-page digital wedding invitation built with **Vite + vanilla HTML/CSS/JS**.
-The page is rendered at build time from one content file, so it ships as plain static HTML (fast on low-end phones, works without JavaScript).
+
+There are two designs:
+
+- **`/` — the temple invite (main).** A sunrise sky with drifting clouds, swinging temple bells that chime when tapped, the temple scene with a waving flag, the event cards on a gold timeline, the couple in a gold frame, family, countdown and the elephant closing. It is one hand-written file, **`index.html`**: edit the text there directly. Its artwork is in `public/images/temple/`, and its WhatsApp preview is `public/og-temple.jpg`. Music plays from `public/audio/music.mp3` once you add that file; the "Tap to play the music" hint stays hidden until then.
+- **`/classic/` — the felt-green gatefold design.** Rendered at build time from `src/content.js`; everything below describes it.
+
+## The classic design (`/classic/`)
 
 On first visit, guests see a felt-green gatefold sealed with a diamond lace "T U" monogram. Tapping it swings both panels open toward the guest (the seal rides away on the left panel), starts the music and reveals the invite (a **Skip** button opens it instantly). A reload in the same tab skips the opening.
 
@@ -84,8 +90,9 @@ The `og:image` tag must be an absolute URL. At build time it is taken from Verce
 ## Project structure
 
 ```
-index.html                 shell; content is injected at build time
-vite.config.js             plugin that renders src/content.js into index.html
+index.html                 the main (temple) invite, hand-written
+classic/index.html         classic shell; content is injected at build time
+vite.config.js             builds both pages; renders src/content.js into classic/index.html
 src/content.js             ← all text, details and photo choices
 src/render.js              markup templates (pure functions)
 src/generated/images.js    image manifest (generated)

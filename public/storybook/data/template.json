@@ -45,7 +45,7 @@
     "scenes = slides kept (others dropped), countdown = replaces countdown.target, mapVenues = map.venues indexes kept."
   ],
   "music": {
-    "src": "/audio/music.mp3"
+    "src": "/audio/tumhi-dekho-naa.mp3"
   },
   "hints": {
     "intro": "Tap the curtain to open",

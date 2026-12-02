@@ -5689,13 +5689,13 @@
      ]
     },
     {
-     "id": "awaits",
-     "layerName": "awaits your presence",
+     "id": "countdown-title",
+     "layerName": "The Countdown Begins",
      "layerPath": "/Names/With the blessings of The Almighty, we invite you to grace the ",
      "visible": true,
-     "text": "awaits your presence",
+     "text": "The Countdown Begins",
      "lines": [
-      "awaits your presence"
+      "The Countdown Begins"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -5713,13 +5713,13 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "awaits your presence",
+     "displayText": "The Countdown Begins",
      "mixed": false,
      "bbox": [
       100,
-      486.45,
+      752.45,
       980,
-      579.45
+      845.45
      ],
      "bboxSize": [
       858,
@@ -5727,8 +5727,8 @@
      ],
      "anchor": {
       "x": 540,
-      "baselineY": 517.0,
-      "firstLineTopY": 486.45,
+      "baselineY": 783.0,
+      "firstLineTopY": 752.45,
       "bboxCenterX": 540.0,
       "centerDeltaX": -0.59
      },
@@ -5743,27 +5743,27 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "awaits your presence",
-       "sizePx": 41.67,
+       "text": "The Countdown Begins",
+       "sizePx": 50,
        "lineHeightPx": 50.0,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "awaits your presence",
+       "displayText": "The Countdown Begins",
        "mixed": false
       }
      ],
      "runs": [
       {
        "line": 0,
-       "text": "awaits your presence",
+       "text": "The Countdown Begins",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 41.67,
-       "renderSizePx": 41.67,
+       "sizePx": 50,
+       "renderSizePx": 50,
        "renderRaisePx": 0.0,
        "psdFontSize": 85.09376,
        "trackingEm": 0.0,

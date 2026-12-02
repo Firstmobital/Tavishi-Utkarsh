@@ -4,15 +4,15 @@
 
 .scene[data-scene="finale"] .fn-countdown {
   position: absolute;
-  left: 193px;
-  top: 560px;
+  left: 90px;
+  top: 825px; /* centre ~930: the middle of the page on a phone */
   z-index: 450;
   box-sizing: border-box;
   display: flex;
-  width: 695px;
-  height: 120px;
-  border: 3px solid #b52645;
-  border-radius: 32px;
+  width: 900px;
+  height: 210px;
+  border: 4px solid #b52645;
+  border-radius: 48px;
   background: rgba(255, 252, 246, 0.35);
   pointer-events: none;
   opacity: 0;
@@ -34,23 +34,23 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 12px;
 }
 
 .scene[data-scene="finale"] .fn-countdown__cell + .fn-countdown__cell::before {
   content: "";
   position: absolute;
   left: -1px;
-  top: 22px;
-  bottom: 22px;
-  width: 2px;
+  top: 34px;
+  bottom: 34px;
+  width: 3px;
   background: rgba(181, 38, 69, 0.6);
 }
 
 .scene[data-scene="finale"] .fn-countdown__num {
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-weight: 600;
-  font-size: 60px;
+  font-size: 104px;
   line-height: 0.9;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum", "tnum";
@@ -60,7 +60,7 @@
 .scene[data-scene="finale"] .fn-countdown__label {
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-weight: 600;
-  font-size: 30px;
+  font-size: 38px;
   line-height: 1;
   letter-spacing: 0.14em;
   padding-left: 0.14em;

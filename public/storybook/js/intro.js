@@ -57,6 +57,7 @@
 
   /* KEEP IN LOCK-STEP with js/main.js and js/fx/kit.js — one token, one cache entry. */
   var COPY_URL = "data/template.json?v=9";
+  var OPEN_COPY = "Tap to open"; /* the chip once the curtain has parted */
   var HINT_DELAY_MS = 1000; /* let the curtain land before asking for anything */
   var ART_CAP_MS = 3000; /* hard cap on waiting for the cover art to decode */
   var REMOVE_MS = 1700; /* > --intro-fade (1200ms) — never yanks the node mid-dissolve */
@@ -86,7 +87,7 @@
       })
       .then(function (j) {
         var copy = j && j.hints && typeof j.hints.intro === "string" ? j.hints.intro.trim() : "";
-        if (!copy || finished) return;
+        if (!copy || finished || holding) return;
         chipEl.textContent = copy;
         if (hintEl) hintEl.classList.add("has-label");
       })
@@ -126,7 +127,7 @@
     video.addEventListener("error", onVideoError, { once: true });
     var srcEl = video.querySelector("source");
     if (srcEl) srcEl.addEventListener("error", onVideoError, { once: true });
-    video.addEventListener("ended", finish, { once: true });
+    video.addEventListener("ended", holdForTap, { once: true });
   }
 
   /* Chrome drops the <video>'s own poster the instant play() is called, but the first
@@ -208,7 +209,7 @@
     /* If `ended` never fires (stall, decode hiccup, a tab backgrounded mid-clip),
        finish a beat past the clip's natural length so this can never dead-end. */
     var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 4.667;
-    safetyTimer = window.setTimeout(finish, dur * 1000 + 2500);
+    safetyTimer = window.setTimeout(holdForTap, dur * 1000 + 2500);
 
     /* Register the first-frame watch BEFORE play(), or the callback races the very
        frame it exists to catch. */
@@ -226,6 +227,40 @@
         finish(); /* autoplay/gesture rejection -> reveal instead of trapping */
       });
     }
+  }
+
+  /* ------------------------------------------------------- hold for a tap */
+
+  /**
+   * The clip has ended on the names. Instead of turning the page by itself, the
+   * invitation now waits on that frame: the tap mark comes back with "Tap to open",
+   * and only the guest's next tap starts finish().
+   */
+  var holding = false;
+  function holdForTap() {
+    if (holding || finished) return;
+    holding = true;
+    window.clearTimeout(safetyTimer);
+    safetyTimer = 0;
+    intro.classList.add("is-waiting");
+    intro.setAttribute("aria-label", OPEN_COPY);
+    if (chipEl) chipEl.textContent = OPEN_COPY;
+    if (hintEl) {
+      hintEl.classList.add("has-label");
+      hintEl.classList.add("is-on");
+    }
+  }
+
+  /** Every tap / Enter / Space lands here: the first one plays the curtain, the one
+   *  after the clip has ended opens the invitation. */
+  function onTap() {
+    if (holding) {
+      if (hintEl) hintEl.classList.remove("is-on");
+      intro.classList.remove("is-waiting");
+      finish();
+      return;
+    }
+    activate();
   }
 
   /* --------------------------------------------------------------- finish */
@@ -332,13 +367,13 @@
 
   intro.addEventListener("pointerup", function (e) {
     if (e.button != null && e.button !== 0) return; /* primary button / touch only */
-    activate();
+    onTap();
   });
-  intro.addEventListener("click", activate); /* fallback where Pointer Events are absent */
+  intro.addEventListener("click", onTap); /* fallback where Pointer Events are absent */
   intro.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " " || e.key === "Spacebar" || e.code === "Space") {
       e.preventDefault();
-      activate();
+      onTap();
     }
   });
 })();

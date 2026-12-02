@@ -263,6 +263,11 @@
   cursor: default;
 }
 
+/* the clip has ended on the names: the overlay waits for the guest's tap again */
+.ms-intro.is-playing.is-waiting {
+  cursor: pointer;
+}
+
 /* keyboard focus: an inset frame — a full-bleed outline round the stage reads badly */
 .ms-intro:focus-visible {
   outline: 2px solid var(--gold-hi, #e8d2a2);

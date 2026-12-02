@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- served at / by a rewrite in vercel.json; keeps css/, js/, data/ and assets/ under /storybook/ -->
+  <base href="/storybook/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tavishi &amp; Utkarsh</title>
   <meta name="theme-color" content="#c4dfef" />
@@ -10,6 +12,7 @@
   <meta name="description" content="Tavishi &amp; Utkarsh are getting married. 15th &amp; 16th January 2027, Jaipur." />
 
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="__SITE_URL__/" />
   <meta property="og:site_name" content="Wedding Invitation" />
   <meta property="og:title" content="Tavishi &amp; Utkarsh" />
   <meta property="og:description" content="15th &amp; 16th January 2027 · Raj Mahal Palace, Rośe Amer &amp; Kotawala Farm, Jaipur. We eagerly await your presence and blessings as we celebrate this joyous union." />

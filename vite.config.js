@@ -26,7 +26,7 @@ function invitationHtml() {
       const { content } = bust ? await load('content.js') : await import('./src/content.js');
       const { renderHead, renderBody } = bust ? await load('render.js') : await import('./src/render.js');
       const siteUrl = content.meta.siteUrl || (vercelUrl ? `https://${vercelUrl}` : '');
-      // The main (temple) invite is hand-written HTML; it only needs the site URL.
+      // The temple invite is hand-written HTML; it only needs the site URL.
       if (!html.includes('<!--app-body-->')) return html.replaceAll('__SITE_URL__', siteUrl);
       return html
         .replace('<!--app-head-->', renderHead(content, { siteUrl }))
@@ -59,7 +59,7 @@ export default defineConfig({
     outDir: 'dist',
     rollupOptions: {
       input: {
-        main: path.resolve(__dirname, 'index.html'),
+        temple: path.resolve(__dirname, 'temple/index.html'),
         classic: path.resolve(__dirname, 'classic/index.html'),
       },
     },

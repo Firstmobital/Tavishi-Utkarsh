@@ -2,9 +2,10 @@
 
 A mobile-first, single-page digital wedding invitation built with **Vite + vanilla HTML/CSS/JS**.
 
-There are two designs:
+There are three designs:
 
-- **`/` — the temple invite (main).** A sunrise sky with drifting clouds, swinging temple bells that chime when tapped, the temple scene with a waving flag, the event cards on a gold timeline, the couple in a gold frame, family, countdown and the elephant closing. It is one hand-written file, **`index.html`**: edit the text there directly. Its artwork is in `public/images/temple/`, and its WhatsApp preview is `public/og-temple.jpg`. Music (the Jashn-e-Bahaaraa flute instrumental) plays from `public/audio/music.mp3`, starting on the guest's first tap; replace that file to change the song.
+- **`/` — the storybook invite (main).** A seven-page tap-through: the curtain opens on ता and Tavishi & Utkarsh, then the cover (dates, countdown, #AMatchMadeInHeaven), the family page, Wedding Reception (15th), Phere and Cocktail Night (16th), the "With Love" family page and a three-venue map. Each page unlocks with a tap. It lives in **`public/storybook/`** and is served at `/` by the rewrite in `vercel.json` (its `<base href="/storybook/">` keeps its files resolving). All its wording (names, dates, venues, family) is in `public/storybook/data/textspec.json`; music, tap hints, map venues and the countdown are in `public/storybook/data/template.json`. Music plays from `public/audio/music.mp3`. Locally, open it at http://localhost:5173/storybook/.
+- **`/temple/` — the temple invite.** A sunrise sky with drifting clouds, temple bells that chime when tapped, the event cards on a gold timeline, the couple in a gold frame, family, countdown and the elephant closing. One hand-written file, **`temple/index.html`**; artwork in `public/images/temple/`, WhatsApp preview `public/og-temple.jpg`.
 - **`/classic/` — the felt-green gatefold design.** Rendered at build time from `src/content.js`; everything below describes it.
 
 ## The classic design (`/classic/`)
@@ -90,7 +91,8 @@ The `og:image` tag must be an absolute URL. At build time it is taken from Verce
 ## Project structure
 
 ```
-index.html                 the main (temple) invite, hand-written
+temple/index.html          the temple invite, hand-written
+public/storybook/          the main (storybook) invite, served at / by vercel.json
 classic/index.html         classic shell; content is injected at build time
 vite.config.js             builds both pages; renders src/content.js into classic/index.html
 src/content.js             ← all text, details and photo choices

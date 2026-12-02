@@ -305,7 +305,7 @@
         {
           "id": "chandelier-arch",
           "src": "assets/scenes/cocktail/layers/chandelier-tree-1.webp",
-          "x": 390,
+          "x": 410,
           "y": 950,
           "w": 300,
           "h": 299,
@@ -324,7 +324,7 @@
         {
           "id": "couple",
           "src": "assets/scenes/mayra-mehendi/layers/couple.webp",
-          "x": 330,
+          "x": 425,
           "y": 1180,
           "w": 441,
           "h": 670,

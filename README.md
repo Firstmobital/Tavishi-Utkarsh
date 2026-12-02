@@ -4,7 +4,7 @@ A mobile-first, single-page digital wedding invitation built with **Vite + vanil
 
 There are two designs:
 
-- **`/` — the temple invite (main).** A sunrise sky with drifting clouds, swinging temple bells that chime when tapped, the temple scene with a waving flag, the event cards on a gold timeline, the couple in a gold frame, family, countdown and the elephant closing. It is one hand-written file, **`index.html`**: edit the text there directly. Its artwork is in `public/images/temple/`, and its WhatsApp preview is `public/og-temple.jpg`. Music plays from `public/audio/music.mp3` once you add that file; the "Tap to play the music" hint stays hidden until then.
+- **`/` — the temple invite (main).** A sunrise sky with drifting clouds, swinging temple bells that chime when tapped, the temple scene with a waving flag, the event cards on a gold timeline, the couple in a gold frame, family, countdown and the elephant closing. It is one hand-written file, **`index.html`**: edit the text there directly. Its artwork is in `public/images/temple/`, and its WhatsApp preview is `public/og-temple.jpg`. Music (the Jashn-e-Bahaaraa flute instrumental) plays from `public/audio/music.mp3`, starting on the guest's first tap; replace that file to change the song.
 - **`/classic/` — the felt-green gatefold design.** Rendered at build time from `src/content.js`; everything below describes it.
 
 ## The classic design (`/classic/`)

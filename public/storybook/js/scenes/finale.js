@@ -1,7 +1,7 @@
 /* finale.js — the last page. "With love, Batwara Family awaits your presence."
  *
- * ART        the family page's meadow and floral frame (data/scenes.json "finale"),
- *            without the Ganesha, so the copy and the countdown own the sky.
+ * ART        the couple's own garden mehfil (gazebo, dhol, swing, umbrella) under a big
+ *            soft sky, as one base image (data/scenes.json "finale").
  * COPY       data/textspec.json "finale": With love, / Batwara Family / awaits your
  *            presence, then a live countdown to the first event (data/template.json
  *            `countdown.target`). Once the moment has passed the countdown is not drawn.
@@ -146,10 +146,6 @@ kit.defineScene("finale", {
 
   idle: function (ctx) {
     text.reveal(ctx);
-    const fx = kit.use(ctx);
-    ["cloud-1", "cloud-3", "cloud-4"].forEach(function (id, i) {
-      fx.breathe(ctx.layer(id), { scale: 1.02, dur: 16000 + i * 3000, origin: "50% 50%" });
-    });
     ctx.el.querySelectorAll(".fn-replay, .fn-countdown").forEach(function (n) {
       n.classList.add("is-on");
     });

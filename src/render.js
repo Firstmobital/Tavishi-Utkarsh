@@ -502,6 +502,7 @@ function closing(c) {
     theme: 'velvet',
     html: `
   <section class="closing theme-velvet" data-art aria-label="Closing note">
+    <div class="petals petals--closing" aria-hidden="true"></div>
     <div class="closing__text">
       <p class="closing__signoff foil reveal reveal--script" data-text="${esc(x.signoff)}">${esc(x.signoff)}</p>
       <div class="reveal">${divider('divider--light divider--small')}</div>

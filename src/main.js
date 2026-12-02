@@ -192,6 +192,8 @@ function initDoors() {
     opened = true;
     startMusic(true); // the tap / Skip click is the user gesture audio needs
     startArt();
+    // a burst of petals as the gate opens
+    spawnPetals($('.cover .petals'), window.innerWidth <= 480 ? 28 : 36, { burst: true });
     try {
       sessionStorage.setItem('tu-doors', '1');
     } catch {
@@ -218,20 +220,25 @@ function initDoors() {
 /* ==========================================================
    Hero: petals (≤14 on phones) + pause effects off-screen
    ========================================================== */
-function spawnPetals(host, count) {
+function spawnPetals(host, count, { burst = false } = {}) {
   if (!host || reduced) return;
   const frag = document.createDocumentFragment();
   for (let i = 0; i < count; i++) {
     const p = document.createElement('span');
-    p.className = 'petal';
-    const dur = 9 + Math.random() * 8;
+    // three depth layers: small faint petals far away, large bright ones close
+    const depth = Math.random();
+    const size = depth < 0.35 ? 7 + Math.random() * 4 : depth < 0.8 ? 11 + Math.random() * 5 : 16 + Math.random() * 6;
+    const dur = burst ? 3.2 + Math.random() * 2.4 : (depth < 0.35 ? 10 : 7) + Math.random() * 5;
+    p.className = burst ? 'petal petal--burst' : 'petal';
     p.style.cssText = [
-      `--x:${Math.round(Math.random() * 96)}%`,
-      `--w:${(8 + Math.random() * 7).toFixed(1)}px`,
+      `--x:${Math.round(Math.random() * 98)}%`,
+      `--w:${size.toFixed(1)}px`,
+      `--o:${(depth < 0.35 ? 0.55 : 0.9).toFixed(2)}`,
       `--dur:${dur.toFixed(1)}s`,
-      `--delay:${(-Math.random() * dur).toFixed(1)}s`,
-      `--sway:${Math.round(20 + Math.random() * 40) * (Math.random() < 0.5 ? -1 : 1)}px`,
+      `--delay:${burst ? (Math.random() * 1.2).toFixed(2) : (-Math.random() * dur).toFixed(1)}s`,
+      `--sway:${Math.round(20 + Math.random() * 50) * (Math.random() < 0.5 ? -1 : 1)}px`,
     ].join(';');
+    if (burst) p.addEventListener('animationend', () => p.remove(), { once: true });
     frag.appendChild(p);
   }
   host.appendChild(frag);
@@ -258,8 +265,12 @@ function spawnStars(host, count) {
 function initHero() {
   const hero = $('.cover');
   const phone = window.innerWidth <= 480;
-  spawnPetals($('.cover .petals'), phone ? 14 : 18);
-  spawnPetals($('.petals--closing'), phone ? 8 : 10);
+  spawnPetals($('.cover .petals'), phone ? 34 : 44);
+  spawnPetals($('.petals--closing'), phone ? 16 : 22);
+  const closing = $('.closing');
+  if (closing && hasIO) {
+    new IntersectionObserver(([e]) => closing.classList.toggle('is-paused', !e.isIntersecting)).observe(closing);
+  }
   if (hero && hasIO) {
     new IntersectionObserver(([e]) => hero.classList.toggle('is-paused', !e.isIntersecting)).observe(hero);
   }

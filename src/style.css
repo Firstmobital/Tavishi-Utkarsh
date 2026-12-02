@@ -1219,8 +1219,22 @@ html:not(.js) .scene {
   height: calc(var(--w) * 1.25);
   border-radius: 150% 0 150% 0;
   background: linear-gradient(135deg, #f9c4d3 0%, #e7779e 55%, #c2185b 100%);
-  opacity: 0.85;
+  opacity: var(--o, 0.85);
   animation: fall var(--dur) linear var(--delay) infinite;
+}
+
+/* the one-time shower as the gate opens: falls once, then is removed */
+.petal--burst {
+  animation-iteration-count: 1;
+  animation-fill-mode: backwards;
+}
+
+.petals--closing {
+  z-index: 1;
+}
+
+.closing__text {
+  z-index: 2;
 }
 
 .petal:nth-child(3n) {
@@ -2517,3 +2531,17 @@ html:not(.js) .closing {
 }
 
 
+
+/* lighter petals so they show on the maroon velvet */
+.petals--closing .petal {
+  background: linear-gradient(135deg, #fff6f8 0%, #f7c9d6 60%, #ec98b4 100%);
+}
+
+.petals--closing .petal:nth-child(3n) {
+  background: linear-gradient(135deg, #fffaf0 0%, #f3dca0 100%);
+}
+
+.closing .closing__text {
+  position: relative;
+  z-index: 3;
+}

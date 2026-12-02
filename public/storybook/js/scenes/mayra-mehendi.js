@@ -1,8 +1,8 @@
 /* mayra-mehendi.js — scene 3 of 7. "Mayra & Mehendi"
  *
  * ART        night version for the Wedding Reception: base repainted to a starry sky
- *            (tools in the repo history), crystal chandeliers from the cocktail scene
- *            hanging under the drapes and in the arch, sky lanterns in place of the
+ *            (tools in the repo history), a crystal chandelier from the cocktail scene
+ *            hanging in the arch, sky lanterns in place of the
  *            balloon (the layer keeps the id "balloon" so the lift code is unchanged),
  *            the sehra bandi on the stairs (sehra-group, man-left, dancer), the pink
  *            hot-air balloon parked at the left, and static pots / flower rows.
@@ -40,12 +40,7 @@ const HINT_AT = [173, 1300]; /* centre of the envelope, well clear of the basket
 /* Hanging canopy. Distinct periods AND phases, so the row never swings in lockstep;
    alternating signs make neighbours lean opposite ways (kit rule: antiphase is a
    NEGATIVE amplitude, never phase 0.5). */
-const UMBRELLAS = [
-  { id: "chandelier-a", deg: 1.2, dur: 6400, phase: 0 },
-  { id: "chandelier-c", deg: -1.0, dur: 7100, phase: 0.42 },
-  { id: "chandelier-d", deg: 1.1, dur: 5900, phase: 0.71 },
-  { id: "chandelier-b", deg: -1.3, dur: 6800, phase: 0.2 }
-];
+const UMBRELLAS = [];
 
 const TASSELS = [];
 

@@ -376,42 +376,6 @@
           "z": 70
         },
         {
-          "id": "chandelier-a",
-          "src": "assets/scenes/cocktail/layers/chandelier-top-3.webp",
-          "x": 30,
-          "y": -150,
-          "w": 238,
-          "h": 493,
-          "z": 72
-        },
-        {
-          "id": "chandelier-c",
-          "src": "assets/scenes/cocktail/layers/chandelier-top-1.webp",
-          "x": 250,
-          "y": -205,
-          "w": 166,
-          "h": 331,
-          "z": 73
-        },
-        {
-          "id": "chandelier-d",
-          "src": "assets/scenes/cocktail/layers/chandelier-top-1.webp",
-          "x": 680,
-          "y": -195,
-          "w": 166,
-          "h": 331,
-          "z": 74
-        },
-        {
-          "id": "chandelier-b",
-          "src": "assets/scenes/cocktail/layers/chandelier-top-2.webp",
-          "x": 860,
-          "y": -80,
-          "w": 188,
-          "h": 377,
-          "z": 75
-        },
-        {
           "id": "drapes",
           "src": "assets/scenes/mayra-mehendi/layers/drapes.webp",
           "x": -24,

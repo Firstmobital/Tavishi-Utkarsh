@@ -88,6 +88,29 @@
   display: none;
 }
 
+/* ------------------------------------------------------------------ seal */
+/* The U·T wax seal, centred on the seam where the two drapes meet. It sits above the
+   poster and the video, and lifts and fades the moment the tap starts the clip. */
+.ms-intro__seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: min(34%, 150px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 10px rgba(60, 45, 20, 0.35)) drop-shadow(0 1px 2px rgba(60, 45, 20, 0.4));
+  pointer-events: none; /* taps fall through to the overlay's own handler */
+  transition: opacity 600ms var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1)),
+    transform 600ms var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+
+.ms-intro.is-playing .ms-intro__seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
 /* ------------------------------------------------------------------ hint */
 /* The same visual family as the in-scene gesture chips (css/fx/kit.css): an expanding
    ivory ring off a gold-lit core, and an ink-glass pill ringed in gold. Hand-built

@@ -41,18 +41,18 @@
 }
 
 .scene[data-scene="map"] .mp-tab {
-  flex: 1 1 0;
+  flex: 1 1 auto; /* sized by the name, so "Raj Mahal Palace" gets more room than "Rośe Amer" */
   min-width: 0;
   margin: 0;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: #566133;
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-weight: 600;
-  font-size: 38px;
-  letter-spacing: 0.04em;
+  font-size: 35px;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
   transition:

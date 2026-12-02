@@ -2839,10 +2839,10 @@
      "layerName": "Venue",
      "layerPath": "/text/Venue Monal Ballroom",
      "visible": true,
-     "text": "Venue\rKotawala Farm,\rJaipur",
+     "text": "Venue\rKotawala Farms,\rJaipur",
      "lines": [
       "Venue",
-      "Kotawala Farm,",
+      "Kotawala Farms,",
       "Jaipur"
      ],
      "fontFamily": "Cormorant Garamond",
@@ -2861,7 +2861,7 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Venue\rKotawala Farm,\rJaipur",
+     "displayText": "Venue\rKotawala Farms,\rJaipur",
      "mixed": true,
      "bbox": [
       213,
@@ -2905,7 +2905,7 @@
       },
       {
        "index": 1,
-       "text": "Kotawala Farm,",
+       "text": "Kotawala Farms,",
        "sizePx": 50.0,
        "lineHeightPx": 60.0,
        "color": "#ffffff",
@@ -2913,7 +2913,7 @@
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "Kotawala Farm,",
+       "displayText": "Kotawala Farms,",
        "mixed": false,
        "role": "venue-name"
       },
@@ -2957,7 +2957,7 @@
       },
       {
        "line": 1,
-       "text": "Kotawala Farm,",
+       "text": "Kotawala Farms,",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",

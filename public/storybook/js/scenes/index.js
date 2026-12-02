@@ -19,5 +19,5 @@ import "./cocktail.js?v=14";
 import "./haldi.js?v=15";
 import "./wedding.js?v=17";
 import "./last.js?v=15";
-import "./map.js?v=5";
+import "./map.js?v=6";
 import "./finale.js?v=1";

@@ -62,7 +62,7 @@
     "label": "Get Directions",
     "venues": [
       {
-        "tab": "Raj Mahal",
+        "tab": "Raj Mahal Palace",
         "name": "Raj Mahal Palace, Jaipur",
         "events": "Wedding Reception, 15th January",
         "title": "Map to Raj Mahal Palace, Jaipur",
@@ -78,12 +78,12 @@
         "directions": "https://www.google.com/maps/dir/?api=1&destination=Rose+Amer+Civil+Lines+Jaipur"
       },
       {
-        "tab": "Kotawala",
-        "name": "Kotawala Farm, Jaipur",
+        "tab": "Kotawala Farms",
+        "name": "Kotawala Farms, Jaipur",
         "events": "Cocktail Night, 16th January",
-        "title": "Map to Kotawala Farm, Jaipur",
-        "embed": "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sKotawala+Farm+Jaipur!6i16",
-        "directions": "https://www.google.com/maps/dir/?api=1&destination=Kotawala+Farm+Jaipur"
+        "title": "Map to Kotawala Farms, Jaipur",
+        "embed": "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sKotawala+Farms+Jaipur!6i16",
+        "directions": "https://maps.app.goo.gl/3opRRDFxuhfWPC5v7"
       }
     ]
   },

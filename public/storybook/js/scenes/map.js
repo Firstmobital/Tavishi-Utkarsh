@@ -23,7 +23,7 @@ const CONFIG_URL = "data/template.json?v=9";
 /* design-space rects, top to bottom in the clear sky between the title (ends ~y 277)
    and the garden (starts ~y 1440): venue tabs, the selected venue's name + events, the
    map card, then the button above the path */
-const TABS = { x: 140, y: 312, w: 800, h: 92 };
+const TABS = { x: 70, y: 312, w: 940, h: 92 }; /* wide enough for the venues' full names */
 const VENUE_Y = 432; /* top of the venue name; the events line sits under it */
 const SINGLE_VENUE_Y = 366; /* with no tab bar: centred between the title and the card */
 const CARD = { x: 110, y: 566, w: 860, h: 668 };

@@ -250,6 +250,30 @@ function armTap(ctx) {
       return;
     }
 
+    /* the whole sky of lanterns starts drifting up with the guest's three. It rides on
+       top of its idle sway (composite "add"), and is cancelled if the guest leaves. */
+    const sky = ctx.layer("sky-lanterns");
+    if (sky && typeof sky.animate === "function") {
+      let drift = null;
+      try {
+        drift = sky.animate(
+          [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,-320px,0)" }],
+          { duration: 5200, easing: "cubic-bezier(0.45, 0, 0.6, 1)", fill: "forwards", composite: "add" }
+        );
+      } catch (e) {}
+      if (drift && ctx.signal) {
+        ctx.signal.addEventListener(
+          "abort",
+          function () {
+            try {
+              drift.cancel();
+            } catch (e) {}
+          },
+          { once: true }
+        );
+      }
+    }
+
     /* the idle float owns `transform`; it has to let go before the lift claims it */
     if (state.balloon) {
       state.balloon.stop();

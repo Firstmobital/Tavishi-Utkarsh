@@ -297,9 +297,9 @@
           "id": "sky-lanterns",
           "src": "assets/scenes/mayra-mehendi/layers/sky-lanterns.webp",
           "x": 0,
-          "y": 640,
+          "y": -120,
           "w": 1080,
-          "h": 560,
+          "h": 1250,
           "z": 4
         },
         {

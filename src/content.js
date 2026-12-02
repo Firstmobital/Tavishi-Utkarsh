@@ -38,12 +38,13 @@ export const content = {
     groom: 'Utkarsh',
   },
 
-  hashtag: '#TavUtkarsh',
+  // shown under the sign-off at the end of the invite
+  tagline: 'Match made in Heaven',
 
   /* ---------- 1. Cover ---------- */
   hero: {
     // The first page shows only the names, the date and the city
-    weds: 'Weds',
+    weds: 'WEDS',
     dateLine: '15th & 16th January, 2027',
     city: 'Jaipur',
     scrollLabel: 'Scroll',
@@ -79,12 +80,12 @@ export const content = {
     request: ['cordially invite you to celebrate the wedding', 'of their beloved granddaughter'],
     bride: {
       name: 'Tavishi',
-      lines: ['Daughter of Smt. Aditi & Shri Yogendra Batwara'],
+      lines: ['Daughter of Smt. Aditi', '& Shri Yogendra Batwara'],
     },
     connector: '',
     groom: {
       name: 'Utkarsh',
-      lines: ['Son of Smt. Priti & Shri Ravi Kotawala'],
+      lines: ['Son of Smt. Priti', '& Shri Ravi Kotawala'],
     },
   },
 
@@ -122,7 +123,8 @@ export const content = {
     title: 'Mark Your Calendars',
     subtitle: "We can't wait to celebrate with you.",
     mapLabel: 'View Location',
-    calendarLabel: 'Add to Calendar',
+    // Shown in the middle of the timeline (after the first event)
+    kidsNote: { text: 'Sanskriti and Aditya eagerly await your presence', afterEvent: 0 },
     events: [
       {
         id: 'reception',
@@ -130,8 +132,8 @@ export const content = {
         day: 'Friday',
         name: 'Wedding Reception',
         timings: [
-          { label: 'Baraat Swagat', time: '8:00 PM' },
           { label: 'Dinner', time: '7:30 PM onwards' },
+          { label: 'Baraat Swagat', time: '8:00 PM' },
         ],
         venue: 'Raj Mahal Palace, Jaipur',
         map: 'https://www.google.com/maps/search/?api=1&query=Raj+Mahal+Palace+Jaipur',
@@ -145,16 +147,16 @@ export const content = {
         day: 'Saturday',
         name: 'Phere',
         timings: [{ label: '', time: '10:00 AM onwards' }],
-        venue: 'Rose Amer, Civil Lines, Jaipur',
+        venue: 'Rośe Amer, Civil Lines, Jaipur',
         map: 'https://www.google.com/maps/search/?api=1&query=Rose+Amer+Civil+Lines+Jaipur',
         photo: 'venue/lounge-2',
         calendar: { start: '2027-01-16T10:00', end: '2027-01-16T14:00' },
       },
       {
-        id: 'sufi-night',
+        id: 'cocktail-night',
         date: '16th January 2027',
         day: 'Saturday',
-        name: 'Sufi Night',
+        name: 'Cocktail Night',
         timings: [{ label: '', time: '8:00 PM onwards' }],
         venue: 'Kotawala Farm',
         // Google Maps search for the farm; replace with an exact pin link if you have one

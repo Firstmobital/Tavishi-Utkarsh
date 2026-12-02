@@ -7,11 +7,10 @@ On first visit, guests see a felt-green gatefold sealed with a diamond lace "T U
 
 ## Edit the content
 
-Everything (names, dates, timings, venues, map links, hashtag, RSVP contacts, family lists, countdown date, photo choices) lives in **`src/content.js`**. Edit it and save. The dev server reloads automatically.
+Everything (names, dates, timings, venues, map links, tagline, family lists, countdown date, photo choices) lives in **`src/content.js`**. Edit it and save. The dev server reloads automatically.
 
 - **`SHOW_VENUE_RENDERS`** (top of the file): `true` shows the real venue renders (cover photo, event-card windows, "The Setting" gallery, closing photo, desktop backdrop). Set it to `false` to keep the décor a surprise. The Setting section is then hidden, and emerald and gold panels replace the photos.
 - Map links set to `MAP_LINK_PLACEHOLDER` hide their **View Location** button.
-- While the WhatsApp number is a placeholder, the **RSVP on WhatsApp** button is shown disabled, and the browser console warns about any placeholder RSVP details.
 - **Music:** drop an MP3 at `public/audio/music.mp3`. It starts when the doors are tapped (the tap is the gesture browsers require). If the file is missing, the audio is skipped silently and the music button stays hidden.
 
 ## Local development

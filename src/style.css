@@ -927,8 +927,12 @@ html.lenis body {
 }
 
 .cover .hero__weds {
-  margin: 0.05em 0 0.15em;
-  font-size: 24px;
+  margin: 0.2em 0 0.25em;
+  padding-left: 0.3em;
+  font-family: var(--f-caps);
+  font-style: normal;
+  font-size: 15px;
+  letter-spacing: 0.3em;
 }
 
 .cover .divider {
@@ -960,9 +964,14 @@ html.lenis body {
   z-index: 2;
   margin: 0 auto;
   width: max-content;
-  padding: 6px 14px 2px;
+  padding: 6px;
   border-radius: 999px;
   background: rgba(251, 245, 238, 0.82);
+}
+
+.cover .scroll-cue__icon {
+  width: 24px;
+  height: 24px;
 }
 
 .haveli {
@@ -1904,12 +1913,16 @@ html:not(.js) .scene {
   min-height: 100vh;
   min-height: 100svh;
   padding-top: clamp(56px, 7.5vh, 100px);
-  padding-bottom: calc(var(--garden-h) * 0.72);
+  padding-bottom: calc(var(--garden-h) * 0.64);
   overflow: hidden;
 }
 
 .section--family .sec-head {
-  margin-bottom: clamp(10px, 2vh, 24px);
+  margin-bottom: clamp(22px, 4.2vh, 44px);
+}
+
+.section--family .sec-head .script-title {
+  margin-top: clamp(6px, 1.2vh, 12px);
 }
 
 .section--family .script-title {
@@ -1959,7 +1972,7 @@ html:not(.js) .scene {
 }
 
 .section--family .hairline {
-  margin: clamp(8px, 1.8vh, 20px) auto;
+  margin: clamp(6px, 1.3vh, 18px) auto;
 }
 
 .family__line {
@@ -2180,10 +2193,10 @@ html:not(.js) .closing {
 }
 
 .closing__tag {
-  margin-top: var(--space-2);
-  font-family: var(--f-caps);
-  font-size: 13px;
-  letter-spacing: 0.22em;
+  margin-top: var(--space-3);
+  font-style: italic;
+  font-size: 22px;
+  white-space: nowrap;
   color: var(--gold-light);
 }
 

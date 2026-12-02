@@ -190,7 +190,7 @@ function hero(c) {
         <p class="cover__city hero__in" style="--i:6">${esc(h.city)}</p>
       </div>
       <a class="scroll-cue hero__in" style="--i:7" href="#invitation" aria-label="Scroll to the invitation">
-        <span>${esc(h.scrollLabel)}</span>${use('i-chevron', 'scroll-cue__icon')}
+        ${use('i-chevron', 'scroll-cue__icon')}
       </a>
     </section>
     <section class="haveli" id="invitation" data-art aria-labelledby="invite-title">
@@ -506,7 +506,7 @@ function closing(c) {
       <p class="closing__signoff foil reveal reveal--script" data-text="${esc(x.signoff)}">${esc(x.signoff)}</p>
       <div class="reveal">${divider('divider--light divider--small')}</div>
       <p class="closing__line reveal">${esc(x.line)}</p>
-      <p class="closing__tag reveal">${esc(c.hashtag)}</p>
+      <p class="closing__tag reveal">${esc(c.tagline)}</p>
       <div class="petal-row reveal" aria-hidden="true">${petals}</div>
     </div>
   </section>
@@ -538,11 +538,9 @@ export function renderBody(c) {
 
   const sections = [
     hero(c),
-    meetCouple(c),
     timeline(c, venue),
     ...(venue ? [setting(c)] : []),
     family(c),
-    rsvp(c),
     countdown(c),
     closing(c),
   ];

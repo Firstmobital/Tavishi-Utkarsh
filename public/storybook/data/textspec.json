@@ -5838,6 +5838,167 @@
      ]
     },
     {
+     "id": "welcome",
+     "layerName": "We are truly delighted to have you",
+     "layerPath": null,
+     "visible": true,
+     "text": "We are truly delighted to have you\rjoin us as we celebrate the beginning\rof a beautiful new chapter in our lives.",
+     "lines": [
+      "We are truly delighted to have you",
+      "join us as we celebrate the beginning",
+      "of a beautiful new chapter in our lives."
+     ],
+     "fontFamily": "Cormorant Garamond",
+     "fontWeight": 600,
+     "fontFamilies": [
+      "Cormorant Garamond"
+     ],
+     "psdFonts": [
+      "CormorantGaramond-SemiBold"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 40.0,
+     "lineHeightPx": 52.0,
+     "trackingEm": 0.0,
+     "color": "#43450e",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "We are truly delighted to have you\rjoin us as we celebrate the beginning\rof a beautiful new chapter in our lives.",
+     "mixed": false,
+     "bbox": [
+      100,
+      514.0,
+      980,
+      670.0
+     ],
+     "bboxSize": [
+      880,
+      156.0
+     ],
+     "anchor": {
+      "x": 540,
+      "baselineY": 546.0,
+      "firstLineTopY": 514.0,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": null,
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "We are truly delighted to have you",
+       "sizePx": 40.0,
+       "lineHeightPx": 52.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "We are truly delighted to have you",
+       "mixed": false
+      },
+      {
+       "index": 1,
+       "text": "join us as we celebrate the beginning",
+       "sizePx": 40.0,
+       "lineHeightPx": 52.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "join us as we celebrate the beginning",
+       "mixed": false
+      },
+      {
+       "index": 2,
+       "text": "of a beautiful new chapter in our lives.",
+       "sizePx": 40.0,
+       "lineHeightPx": 52.0,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "of a beautiful new chapter in our lives.",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "We are truly delighted to have you",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 40.0,
+       "renderSizePx": 40.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 85.09376,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 1,
+       "text": "join us as we celebrate the beginning",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 40.0,
+       "renderSizePx": 40.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 85.09376,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 2,
+       "text": "of a beautiful new chapter in our lives.",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 40.0,
+       "renderSizePx": 40.0,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 85.09376,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "authored",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      }
+     ]
+    },
+    {
      "id": "countdown-title",
      "layerName": "The Countdown Begins",
      "layerPath": "/Names/With the blessings of The Almighty, we invite you to grace the ",

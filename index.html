@@ -49,12 +49,13 @@ main{position:relative;z-index:10;padding-top:56vh}
 .temple{position:relative;z-index:2;width:var(--cw);margin:0 auto;container-type:inline-size}
 .temple>img.art{width:100%;height:auto;position:relative;z-index:2}
 .pole{position:absolute;z-index:3;left:50%;bottom:calc(100% - 2.2cqw);width:calc(15px * var(--s,1));height:calc(76px * var(--s,1));transform:translateX(-50%);pointer-events:none}
-.card{position:absolute;z-index:4;left:12.5%;right:12.5%;top:47.5%;bottom:12.5%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:1.5cqw;line-height:1.15}
-.card .grp{display:flex;flex-direction:column;align-items:center;gap:.7cqw;max-width:100%}
-.card .grp+.grp::before{content:"";width:16cqw;height:1px;margin-bottom:1.6cqw;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.card .t{font-style:italic;font-weight:500;font-size:3.2cqw;letter-spacing:.01em;max-width:66cqw;text-wrap:balance}
-.card .t.w{font-size:3.4cqw;letter-spacing:.14em;margin:.4cqw 0}
-.card .g{font-weight:600;font-size:4.6cqw;letter-spacing:.04em;color:#6a2a12}
+.card{position:absolute;z-index:4;left:12.5%;right:12.5%;top:47.5%;bottom:12.5%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;gap:0;padding:1cqw 0 0;line-height:1.2}
+.card .grp{display:flex;flex-direction:column;align-items:center;gap:.9cqw;max-width:100%}
+.card .dv{flex:none;width:18cqw;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card .amp2{font-style:italic;font-size:4cqw;line-height:.9;color:var(--gold)}
+.card .t{font-style:italic;font-weight:500;font-size:3.2cqw;line-height:1.35;letter-spacing:.01em;max-width:68cqw;text-wrap:balance}
+.card .t.w{font-size:3.4cqw;letter-spacing:.2em;text-indent:.2em;color:var(--gold);margin:.2cqw 0}
+.card .g{font-weight:600;font-size:4.6cqw;line-height:1.15;letter-spacing:.04em;color:#6a2a12}
 .card .g.s2{font-size:3.4cqw;max-width:74cqw;white-space:nowrap;text-wrap:balance;letter-spacing:.02em}
 .card .nm{font-size:11cqw;line-height:1.05}
 .card .co{font-family:'Pinyon Script',cursive;font-size:7cqw;line-height:1.1;color:var(--ink)}
@@ -182,11 +183,15 @@ main{position:relative;z-index:10;padding-top:56vh}
       <div class="deva rv">॥ श्री गणेशाय नमः ॥</div>
       <div class="grp">
         <div class="t rv">With the blessings &amp; love of our families,</div>
-        <div class="g rv">Smt. Asha Batwara &amp;<br>Shri Krishan Manohar Batwara</div>
+        <div class="g rv">Smt. Asha Batwara</div>
+        <div class="amp2 rv">&amp;</div>
+        <div class="g rv">Shri Krishan Manohar Batwara</div>
       </div>
+      <div class="dv rv" aria-hidden="true"></div>
       <div class="grp">
-        <div class="t rv">cordially invite you to celebrate the wedding of their beloved granddaughter</div>
+        <div class="t rv">cordially invite you to celebrate<br>the wedding of their beloved granddaughter</div>
       </div>
+      <div class="dv rv" aria-hidden="true"></div>
       <div class="grp">
         <div class="nm rv">Tavishi</div>
         <div class="t rv">Daughter of Smt. Aditi &amp; Shri Yogendra Batwara</div>

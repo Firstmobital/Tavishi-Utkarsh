@@ -251,10 +251,29 @@
     }
   }
 
+  function swallowNextClick() {
+    var off = function () {
+      window.removeEventListener("click", eat, true);
+    };
+    var eat = function (e) {
+      e.stopPropagation();
+      e.preventDefault();
+      off();
+    };
+    window.addEventListener("click", eat, true);
+    window.setTimeout(off, 800); /* a keyboard open has no trailing click */
+  }
+
   /** Every tap / Enter / Space lands here: the first one plays the curtain, the one
    *  after the clip has ended opens the invitation. */
   function onTap() {
     if (holding) {
+      if (finished) return;
+      /* The open runs on pointerup, but the browser still sends that same tap's
+         `click` a moment later — by then this overlay is out of the way, so the click
+         would land on the cover's couple and turn straight past the dates page.
+         Swallow that one trailing click before anything else sees it. */
+      swallowNextClick();
       if (hintEl) hintEl.classList.remove("is-on");
       intro.classList.remove("is-waiting");
       finish();

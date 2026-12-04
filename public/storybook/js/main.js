@@ -60,7 +60,7 @@ async function boot() {
 
   const [rawScenes, template] = await Promise.all([
     loadJSON("data/scenes.json?v=2"),
-    loadJSON("data/template.json?v=9")
+    loadJSON("data/template.json?v=10")
   ]);
 
   /* ?reception and other link variants keep only their slides (js/views.js) */

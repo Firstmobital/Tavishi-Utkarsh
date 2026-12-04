@@ -14,7 +14,7 @@ import * as kit from "../fx/kit.js?v=9";
 import { applyTemplateView } from "../views.js?v=1";
 import * as text from "../fx/text.js?v=5";
 
-const CONFIG_URL = "data/template.json?v=9";
+const CONFIG_URL = "data/template.json?v=10";
 const UNITS = [
   ["days", 86400],
   ["hours", 3600],

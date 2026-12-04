@@ -153,10 +153,10 @@ export const content = {
         calendar: { start: '2027-01-16T10:00', end: '2027-01-16T14:00' },
       },
       {
-        id: 'cocktail-night',
+        id: 'gala-night',
         date: '16th January 2027',
         day: 'Saturday',
-        name: 'Cocktail Night',
+        name: 'Gala Night',
         timings: [{ label: '', time: '8:00 PM onwards' }],
         venue: 'Kotawala Farm',
         // Google Maps search for the farm; replace with an exact pin link if you have one

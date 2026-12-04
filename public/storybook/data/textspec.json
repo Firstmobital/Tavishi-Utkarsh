@@ -2585,12 +2585,12 @@
     },
     {
      "id": "event-title",
-     "layerName": "Cocktail Night",
+     "layerName": "Gala Night",
      "layerPath": "/text/Sagan & Cocktail",
      "visible": true,
-     "text": "Cocktail Night",
+     "text": "Gala Night",
      "lines": [
-      "Cocktail Night"
+      "Gala Night"
      ],
      "fontFamily": "Hello Bride",
      "fontWeight": 400,
@@ -2608,7 +2608,7 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Cocktail Night",
+     "displayText": "Gala Night",
      "mixed": false,
      "bbox": [
       75,
@@ -2638,7 +2638,7 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "Cocktail Night",
+       "text": "Gala Night",
        "sizePx": 95.83,
        "lineHeightPx": 115.0,
        "color": "#ffeebf",
@@ -2646,14 +2646,14 @@
        "fontWeight": 400,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "Cocktail Night",
+       "displayText": "Gala Night",
        "mixed": false
       }
      ],
      "runs": [
       {
        "line": 0,
-       "text": "Cocktail Night",
+       "text": "Gala Night",
        "fontFamily": "Hello Bride",
        "fontWeight": 400,
        "psdFont": "HelloBrideScript-Regular",

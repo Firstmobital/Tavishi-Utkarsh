@@ -4122,8 +4122,8 @@
       "Rungkut"
      ],
      "substitutedFonts": [],
-     "sizePx": 56.67,
-     "lineHeightPx": 56.67,
+     "sizePx": 64,
+     "lineHeightPx": 64,
      "trackingEm": 0.0,
      "color": "#a92a46",
      "textAlign": "center",
@@ -4135,7 +4135,7 @@
       140,
       116,
       940,
-      178
+      186
      ],
      "bboxSize": [
       800,
@@ -4143,7 +4143,7 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 161.0,
+      "baselineY": 167,
       "firstLineTopY": 116,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
@@ -4157,8 +4157,8 @@
       {
        "index": 0,
        "text": "With Love",
-       "sizePx": 56.67,
-       "lineHeightPx": 56.67,
+       "sizePx": 64,
+       "lineHeightPx": 64,
        "color": "#a92a46",
        "fontFamily": "Rungkut",
        "fontWeight": 400,
@@ -4175,8 +4175,8 @@
        "fontFamily": "Rungkut",
        "fontWeight": 400,
        "psdFont": "Rungkut",
-       "sizePx": 56.67,
-       "renderSizePx": 56.67,
+       "sizePx": 64,
+       "renderSizePx": 64,
        "renderRaisePx": 0.0,
        "psdFontSize": 50.12165,
        "trackingEm": 0.0,
@@ -4214,8 +4214,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 34.0,
-     "lineHeightPx": 34.0,
+     "sizePx": 38,
+     "lineHeightPx": 38,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -4225,9 +4225,9 @@
      "mixed": false,
      "bbox": [
       60,
-      200.0,
+      205,
       1020,
-      237.0
+      253
      ],
      "bboxSize": [
       800,
@@ -4235,8 +4235,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 227.0,
-      "firstLineTopY": 200.0,
+      "baselineY": 235,
+      "firstLineTopY": 205,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -4249,8 +4249,8 @@
       {
        "index": 0,
        "text": "Warm Regards",
-       "sizePx": 34.0,
-       "lineHeightPx": 34.0,
+       "sizePx": 38,
+       "lineHeightPx": 38,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 400,
@@ -4267,12 +4267,12 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 400,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 34.0,
-       "renderSizePx": 34.0,
+       "sizePx": 38,
+       "renderSizePx": 38,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.18,
-       "letterSpacingPx": 6.12,
+       "letterSpacingPx": 6.84,
        "baselineShiftPx": 0.0,
        "superscript": false,
        "fontFeatures": [
@@ -4307,8 +4307,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -4318,9 +4318,9 @@
      "mixed": false,
      "bbox": [
       60,
-      245.0,
+      255,
       1020,
-      289.0
+      311
      ],
      "bboxSize": [
       800,
@@ -4328,8 +4328,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 277.0,
-      "firstLineTopY": 245.0,
+      "baselineY": 292,
+      "firstLineTopY": 255,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -4342,8 +4342,8 @@
       {
        "index": 0,
        "text": "Shyam Manohar, Murli Manohar,",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -4360,8 +4360,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,
@@ -4382,12 +4382,12 @@
     },
     {
      "id": "family-3",
-     "layerName": "Hari Manohar, Mahesh Manohar,",
+     "layerName": "Hari Manohar, Mahesh Manohar",
      "layerPath": null,
      "visible": true,
-     "text": "Hari Manohar, Mahesh Manohar,",
+     "text": "Hari Manohar, Mahesh Manohar",
      "lines": [
-      "Hari Manohar, Mahesh Manohar,"
+      "Hari Manohar, Mahesh Manohar"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -4400,20 +4400,20 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Hari Manohar, Mahesh Manohar,",
+     "displayText": "Hari Manohar, Mahesh Manohar",
      "mixed": false,
      "bbox": [
       60,
-      293.0,
+      309,
       1020,
-      337.0
+      365
      ],
      "bboxSize": [
       800,
@@ -4421,8 +4421,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 325.0,
-      "firstLineTopY": 293.0,
+      "baselineY": 346,
+      "firstLineTopY": 309,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -4434,120 +4434,27 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "Hari Manohar, Mahesh Manohar,",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "text": "Hari Manohar, Mahesh Manohar",
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "Hari Manohar, Mahesh Manohar,",
+       "displayText": "Hari Manohar, Mahesh Manohar",
        "mixed": false
       }
      ],
      "runs": [
       {
        "line": 0,
-       "text": "Hari Manohar, Mahesh Manohar,",
+       "text": "Hari Manohar, Mahesh Manohar",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
-       "renderRaisePx": 0.0,
-       "psdFontSize": 160.25122,
-       "trackingEm": 0.0,
-       "letterSpacingPx": 0.0,
-       "baselineShiftPx": 0.0,
-       "superscript": false,
-       "fontFeatures": [
-        "case"
-       ],
-       "geometrySource": "authored",
-       "textTransform": "none",
-       "ligatures": true,
-       "fauxBold": false,
-       "fauxItalic": false,
-       "color": "#535514"
-      }
-     ]
-    },
-    {
-     "id": "family-4",
-     "layerName": "Chandra Manohar, Ravi Manohar",
-     "layerPath": null,
-     "visible": true,
-     "text": "Chandra Manohar, Ravi Manohar",
-     "lines": [
-      "Chandra Manohar, Ravi Manohar"
-     ],
-     "fontFamily": "Cormorant Garamond",
-     "fontWeight": 600,
-     "fontFamilies": [
-      "Cormorant Garamond"
-     ],
-     "psdFonts": [
-      "CormorantGaramond-Medium"
-     ],
-     "substitutedFonts": [
-      "CormorantGaramond-Medium"
-     ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
-     "trackingEm": 0.0,
-     "color": "#535514",
-     "textAlign": "center",
-     "textTransform": "none",
-     "outline": null,
-     "displayText": "Chandra Manohar, Ravi Manohar",
-     "mixed": false,
-     "bbox": [
-      60,
-      341.0,
-      1020,
-      385.0
-     ],
-     "bboxSize": [
-      800,
-      44
-     ],
-     "anchor": {
-      "x": 540.0,
-      "baselineY": 373.0,
-      "firstLineTopY": 341.0,
-      "bboxCenterX": 540.0,
-      "centerDeltaX": 0.0
-     },
-     "transformScale": null,
-     "superscriptFactors": {
-      "size": 0.583,
-      "position": 0.333
-     },
-     "lineStyles": [
-      {
-       "index": 0,
-       "text": "Chandra Manohar, Ravi Manohar",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
-       "color": "#535514",
-       "fontFamily": "Cormorant Garamond",
-       "fontWeight": 600,
-       "trackingEm": 0.0,
-       "textTransform": "none",
-       "displayText": "Chandra Manohar, Ravi Manohar",
-       "mixed": false
-      }
-     ],
-     "runs": [
-      {
-       "line": 0,
-       "text": "Chandra Manohar, Ravi Manohar",
-       "fontFamily": "Cormorant Garamond",
-       "fontWeight": 600,
-       "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,
@@ -4586,8 +4493,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -4597,9 +4504,9 @@
      "mixed": false,
      "bbox": [
       60,
-      389.0,
+      363,
       1020,
-      433.0
+      419
      ],
      "bboxSize": [
       800,
@@ -4607,8 +4514,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 421.0,
-      "firstLineTopY": 389.0,
+      "baselineY": 400,
+      "firstLineTopY": 363,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -4621,8 +4528,8 @@
       {
        "index": 0,
        "text": "& Batwara Family",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -4639,8 +4546,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,
@@ -4679,8 +4586,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 34.0,
-     "lineHeightPx": 34.0,
+     "sizePx": 38,
+     "lineHeightPx": 38,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -4690,9 +4597,9 @@
      "mixed": false,
      "bbox": [
       60,
-      479.0,
+      447,
       1020,
-      516.0
+      495
      ],
      "bboxSize": [
       800,
@@ -4700,8 +4607,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 506.0,
-      "firstLineTopY": 479.0,
+      "baselineY": 477,
+      "firstLineTopY": 447,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -4714,8 +4621,8 @@
       {
        "index": 0,
        "text": "Best Wishes",
-       "sizePx": 34.0,
-       "lineHeightPx": 34.0,
+       "sizePx": 38,
+       "lineHeightPx": 38,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 400,
@@ -4732,12 +4639,12 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 400,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 34.0,
-       "renderSizePx": 34.0,
+       "sizePx": 38,
+       "renderSizePx": 38,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.18,
-       "letterSpacingPx": 6.12,
+       "letterSpacingPx": 6.84,
        "baselineShiftPx": 0.0,
        "superscript": false,
        "fontFeatures": [
@@ -4772,8 +4679,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -4783,9 +4690,9 @@
      "mixed": false,
      "bbox": [
       60,
-      524.0,
+      497,
       1020,
-      568.0
+      553
      ],
      "bboxSize": [
       800,
@@ -4793,8 +4700,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 556.0,
-      "firstLineTopY": 524.0,
+      "baselineY": 534,
+      "firstLineTopY": 497,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -4807,8 +4714,8 @@
       {
        "index": 0,
        "text": "Seema & Yogesh Dangayach",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -4825,8 +4732,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,
@@ -4865,8 +4772,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -4876,9 +4783,9 @@
      "mixed": false,
      "bbox": [
       60,
-      572.0,
+      551,
       1020,
-      616.0
+      607
      ],
      "bboxSize": [
       800,
@@ -4886,8 +4793,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 604.0,
-      "firstLineTopY": 572.0,
+      "baselineY": 588,
+      "firstLineTopY": 551,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -4900,8 +4807,8 @@
       {
        "index": 0,
        "text": "Rinku & Ritesh Mamodiya",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -4918,8 +4825,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,
@@ -4958,8 +4865,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 34.0,
-     "lineHeightPx": 34.0,
+     "sizePx": 38,
+     "lineHeightPx": 38,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -4969,9 +4876,9 @@
      "mixed": false,
      "bbox": [
       60,
-      662.0,
+      635,
       1020,
-      699.0
+      683
      ],
      "bboxSize": [
       800,
@@ -4979,8 +4886,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 689.0,
-      "firstLineTopY": 662.0,
+      "baselineY": 665,
+      "firstLineTopY": 635,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -4993,8 +4900,8 @@
       {
        "index": 0,
        "text": "Maternal Side",
-       "sizePx": 34.0,
-       "lineHeightPx": 34.0,
+       "sizePx": 38,
+       "lineHeightPx": 38,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 400,
@@ -5011,12 +4918,12 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 400,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 34.0,
-       "renderSizePx": 34.0,
+       "sizePx": 38,
+       "renderSizePx": 38,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.18,
-       "letterSpacingPx": 6.12,
+       "letterSpacingPx": 6.84,
        "baselineShiftPx": 0.0,
        "superscript": false,
        "fontFeatures": [
@@ -5051,8 +4958,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -5062,9 +4969,9 @@
      "mixed": false,
      "bbox": [
       60,
-      707.0,
+      685,
       1020,
-      751.0
+      741
      ],
      "bboxSize": [
       800,
@@ -5072,8 +4979,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 739.0,
-      "firstLineTopY": 707.0,
+      "baselineY": 722,
+      "firstLineTopY": 685,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -5086,8 +4993,8 @@
       {
        "index": 0,
        "text": "Geeta Devi & B.L. Dangayach",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -5104,8 +5011,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,
@@ -5144,8 +5051,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -5155,9 +5062,9 @@
      "mixed": false,
      "bbox": [
       60,
-      755.0,
+      739,
       1020,
-      799.0
+      795
      ],
      "bboxSize": [
       800,
@@ -5165,8 +5072,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 787.0,
-      "firstLineTopY": 755.0,
+      "baselineY": 776,
+      "firstLineTopY": 739,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -5179,8 +5086,8 @@
       {
        "index": 0,
        "text": "Arti & Rajkumar Dangayach",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -5197,8 +5104,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,
@@ -5237,8 +5144,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -5248,9 +5155,9 @@
      "mixed": false,
      "bbox": [
       60,
-      803.0,
+      793,
       1020,
-      847.0
+      849
      ],
      "bboxSize": [
       800,
@@ -5258,8 +5165,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 835.0,
-      "firstLineTopY": 803.0,
+      "baselineY": 830,
+      "firstLineTopY": 793,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -5272,8 +5179,8 @@
       {
        "index": 0,
        "text": "Ritu & Sanjeev Dangayach",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -5290,8 +5197,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,
@@ -5330,8 +5237,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 34.0,
-     "lineHeightPx": 34.0,
+     "sizePx": 38,
+     "lineHeightPx": 38,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -5341,9 +5248,9 @@
      "mixed": false,
      "bbox": [
       60,
-      893.0,
+      877,
       1020,
-      930.0
+      925
      ],
      "bboxSize": [
       800,
@@ -5351,8 +5258,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 920.0,
-      "firstLineTopY": 893.0,
+      "baselineY": 907,
+      "firstLineTopY": 877,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -5365,8 +5272,8 @@
       {
        "index": 0,
        "text": "Awaiting Your Presence",
-       "sizePx": 34.0,
-       "lineHeightPx": 34.0,
+       "sizePx": 38,
+       "lineHeightPx": 38,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 400,
@@ -5383,12 +5290,12 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 400,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 34.0,
-       "renderSizePx": 34.0,
+       "sizePx": 38,
+       "renderSizePx": 38,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.18,
-       "letterSpacingPx": 6.12,
+       "letterSpacingPx": 6.84,
        "baselineShiftPx": 0.0,
        "superscript": false,
        "fontFeatures": [
@@ -5423,8 +5330,8 @@
      "substitutedFonts": [
       "CormorantGaramond-Medium"
      ],
-     "sizePx": 40.0,
-     "lineHeightPx": 40.0,
+     "sizePx": 46,
+     "lineHeightPx": 46,
      "trackingEm": 0.0,
      "color": "#535514",
      "textAlign": "center",
@@ -5434,9 +5341,9 @@
      "mixed": false,
      "bbox": [
       60,
-      938.0,
+      927,
       1020,
-      982.0
+      983
      ],
      "bboxSize": [
       800,
@@ -5444,8 +5351,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 970.0,
-      "firstLineTopY": 938.0,
+      "baselineY": 964,
+      "firstLineTopY": 927,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -5458,8 +5365,8 @@
       {
        "index": 0,
        "text": "Sanskriti & Aditya",
-       "sizePx": 40.0,
-       "lineHeightPx": 40.0,
+       "sizePx": 46,
+       "lineHeightPx": 46,
        "color": "#535514",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -5476,8 +5383,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-Medium",
-       "sizePx": 40.0,
-       "renderSizePx": 40.0,
+       "sizePx": 46,
+       "renderSizePx": 46,
        "renderRaisePx": 0.0,
        "psdFontSize": 160.25122,
        "trackingEm": 0.0,

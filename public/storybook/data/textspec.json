@@ -901,9 +901,9 @@
      "mixed": false,
      "bbox": [
       40,
-      373.45,
+      363.45,
       1040,
-      433.45
+      423.45
      ],
      "bboxSize": [
       858,
@@ -911,8 +911,8 @@
      ],
      "anchor": {
       "x": 540.59,
-      "baselineY": 404.0,
-      "firstLineTopY": 373.45,
+      "baselineY": 394,
+      "firstLineTopY": 363.45,
       "bboxCenterX": 540.0,
       "centerDeltaX": -0.59
      },
@@ -994,9 +994,9 @@
      "mixed": false,
      "bbox": [
       40,
-      457.5,
+      440.0,
       1040,
-      583.5
+      566.0
      ],
      "bboxSize": [
       858,
@@ -1004,8 +1004,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 487.5,
-      "firstLineTopY": 457.5,
+      "baselineY": 470,
+      "firstLineTopY": 440.0,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1121,9 +1121,9 @@
      "mixed": false,
      "bbox": [
       361,
-      607.64,
+      572.04,
       718,
-      696.64
+      661.04
      ],
      "bboxSize": [
       357,
@@ -1131,8 +1131,8 @@
      ],
      "anchor": {
       "x": 549.75,
-      "baselineY": 682.6,
-      "firstLineTopY": 607.64,
+      "baselineY": 647,
+      "firstLineTopY": 572.04,
       "bboxCenterX": 539.5,
       "centerDeltaX": -10.25
      },
@@ -1203,8 +1203,8 @@
       "CormorantGaramond-SemiBold"
      ],
      "substitutedFonts": [],
-     "sizePx": 32,
-     "lineHeightPx": 42,
+     "sizePx": 35,
+     "lineHeightPx": 44,
      "trackingEm": 0.0,
      "color": "#43450e",
      "textAlign": "center",
@@ -1214,9 +1214,9 @@
      "mixed": false,
      "bbox": [
       40,
-      699.6,
+      664.0,
       1040,
-      817.6
+      782.0
      ],
      "bboxSize": [
       734,
@@ -1224,8 +1224,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 729.6,
-      "firstLineTopY": 699.6,
+      "baselineY": 694,
+      "firstLineTopY": 664.0,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1241,8 +1241,8 @@
       {
        "index": 0,
        "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
-       "sizePx": 32,
-       "lineHeightPx": 42,
+       "sizePx": 35,
+       "lineHeightPx": 44,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -1254,8 +1254,8 @@
       {
        "index": 1,
        "text": "D/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
-       "sizePx": 32,
-       "lineHeightPx": 42,
+       "sizePx": 35,
+       "lineHeightPx": 44,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -1272,8 +1272,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 32,
-       "renderSizePx": 32,
+       "sizePx": 35,
+       "renderSizePx": 35,
        "renderRaisePx": 0.0,
        "psdFontSize": 76.58438,
        "trackingEm": 0.0,
@@ -1294,8 +1294,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 32,
-       "renderSizePx": 32,
+       "sizePx": 35,
+       "renderSizePx": 35,
        "renderRaisePx": 0.0,
        "psdFontSize": 76.58438,
        "trackingEm": 0.0,
@@ -1309,6 +1309,98 @@
        "fauxBold": false,
        "fauxItalic": false,
        "color": "#43450e"
+      }
+     ]
+    },
+    {
+     "id": "ampersand",
+     "layerName": "&",
+     "layerPath": "/Names/Shourya",
+     "visible": true,
+     "text": "&",
+     "lines": [
+      "&"
+     ],
+     "fontFamily": "Rungkut",
+     "fontWeight": 400,
+     "fontFamilies": [
+      "Rungkut"
+     ],
+     "psdFonts": [
+      "Rungkut"
+     ],
+     "substitutedFonts": [],
+     "sizePx": 70,
+     "lineHeightPx": 60,
+     "trackingEm": 0.0,
+     "color": "#b13151",
+     "textAlign": "center",
+     "textTransform": "none",
+     "outline": null,
+     "displayText": "&",
+     "mixed": false,
+     "bbox": [
+      420,
+      772,
+      660,
+      852
+     ],
+     "bboxSize": [
+      357,
+      89
+     ],
+     "anchor": {
+      "x": 540.0,
+      "baselineY": 834,
+      "firstLineTopY": 772,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
+     },
+     "transformScale": {
+      "x": 1.015377,
+      "y": 1.015903
+     },
+     "superscriptFactors": {
+      "size": 0.583,
+      "position": 0.333
+     },
+     "lineStyles": [
+      {
+       "index": 0,
+       "text": "&",
+       "sizePx": 70,
+       "lineHeightPx": 76.19,
+       "color": "#b13151",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "&",
+       "mixed": false
+      }
+     ],
+     "runs": [
+      {
+       "line": 0,
+       "text": "&",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "psdFont": "Rungkut",
+       "sizePx": 70,
+       "renderSizePx": 70,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 73.82594,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": true,
+       "fauxItalic": false,
+       "color": "#b13151"
       }
      ]
     },
@@ -1341,9 +1433,9 @@
      "mixed": false,
      "bbox": [
       371,
-      847.84,
+      853.44,
       709,
-      943.84
+      949.44
      ],
      "bboxSize": [
       338,
@@ -1351,8 +1443,8 @@
      ],
      "anchor": {
       "x": 552.76,
-      "baselineY": 940.4,
-      "firstLineTopY": 847.84,
+      "baselineY": 946,
+      "firstLineTopY": 853.44,
       "bboxCenterX": 540.0,
       "centerDeltaX": -18.26
      },
@@ -1409,9 +1501,10 @@
      "layerName": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
      "layerPath": "/Names/D/o Shri Sanjeev Hari & Smt. Anita Hari Grand D/o Late Shri Raj",
      "visible": true,
-     "text": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala\rS/o Smt. Priti & Shri. Ravi Kotawala",
+     "text": "Grand S/o. Smt. Pushpa &\rLate. Shri. Bhagwan Das Kotawala\rS/o Smt. Priti & Shri. Ravi Kotawala",
      "lines": [
-      "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
+      "Grand S/o. Smt. Pushpa &",
+      "Late. Shri. Bhagwan Das Kotawala",
       "S/o Smt. Priti & Shri. Ravi Kotawala"
      ],
      "fontFamily": "Cormorant Garamond",
@@ -1423,20 +1516,20 @@
       "CormorantGaramond-SemiBold"
      ],
      "substitutedFonts": [],
-     "sizePx": 32,
-     "lineHeightPx": 42,
+     "sizePx": 35,
+     "lineHeightPx": 44,
      "trackingEm": 0.0,
      "color": "#43450e",
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala\rS/o Smt. Priti & Shri. Ravi Kotawala",
+     "displayText": "Grand S/o. Smt. Pushpa &\rLate. Shri. Bhagwan Das Kotawala\rS/o Smt. Priti & Shri. Ravi Kotawala",
      "mixed": false,
      "bbox": [
       40,
-      963.8,
+      968.0,
       1040,
-      1081.8
+      1130.0
      ],
      "bboxSize": [
       605,
@@ -1444,8 +1537,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 993.8,
-      "firstLineTopY": 963.8,
+      "baselineY": 998,
+      "firstLineTopY": 968.0,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1460,22 +1553,35 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
-       "sizePx": 32,
-       "lineHeightPx": 42,
+       "text": "Grand S/o. Smt. Pushpa &",
+       "sizePx": 35,
+       "lineHeightPx": 44,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
+       "displayText": "Grand S/o. Smt. Pushpa &",
        "mixed": false
       },
       {
        "index": 1,
+       "text": "Late. Shri. Bhagwan Das Kotawala",
+       "sizePx": 35,
+       "lineHeightPx": 44,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Late. Shri. Bhagwan Das Kotawala",
+       "mixed": false
+      },
+      {
+       "index": 2,
        "text": "S/o Smt. Priti & Shri. Ravi Kotawala",
-       "sizePx": 32,
-       "lineHeightPx": 42,
+       "sizePx": 35,
+       "lineHeightPx": 44,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -1488,12 +1594,12 @@
      "runs": [
       {
        "line": 0,
-       "text": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
+       "text": "Grand S/o. Smt. Pushpa &",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 32,
-       "renderSizePx": 32,
+       "sizePx": 35,
+       "renderSizePx": 35,
        "renderRaisePx": 0.0,
        "psdFontSize": 76.58438,
        "trackingEm": 0.0,
@@ -1510,12 +1616,34 @@
       },
       {
        "line": 1,
+       "text": "Late. Shri. Bhagwan Das Kotawala",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 35,
+       "renderSizePx": 35,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.58438,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 2,
        "text": "S/o Smt. Priti & Shri. Ravi Kotawala",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 32,
-       "renderSizePx": 32,
+       "sizePx": 35,
+       "renderSizePx": 35,
        "renderRaisePx": 0.0,
        "psdFontSize": 76.58438,
        "trackingEm": 0.0,

@@ -893,9 +893,9 @@
      "mixed": false,
      "bbox": [
       40,
-      329.15,
+      345.95,
       1040,
-      389.15
+      405.95
      ],
      "bboxSize": [
       858,
@@ -903,8 +903,8 @@
      ],
      "anchor": {
       "x": 540.59,
-      "baselineY": 359.7,
-      "firstLineTopY": 329.15,
+      "baselineY": 376.5,
+      "firstLineTopY": 345.95,
       "bboxCenterX": 540.0,
       "centerDeltaX": -0.59
      },
@@ -986,9 +986,9 @@
      "mixed": false,
      "bbox": [
       40,
-      411.4,
+      394.5,
       1040,
-      537.4
+      520.5
      ],
      "bboxSize": [
       858,
@@ -996,8 +996,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 441.4,
-      "firstLineTopY": 411.4,
+      "baselineY": 424.5,
+      "firstLineTopY": 394.5,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },

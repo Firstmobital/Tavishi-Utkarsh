@@ -3998,9 +3998,10 @@
      "layerName": "10:00 AM Onwards",
      "layerPath": "/text/Jaimala – 5:00 PM The Pines Pheras – 6:00 PM Followed by Dinner",
      "visible": true,
-     "text": "10:00 AM Onwards\rVenue\rRośe Amer,\rCivil Lines, Jaipur",
+     "text": "10:00 AM Onwards\rFollowed by Lunch\rVenue\rRośe Amer,\rCivil Lines, Jaipur",
      "lines": [
       "10:00 AM Onwards",
+      "Followed by Lunch",
       "Venue",
       "Rośe Amer,",
       "Civil Lines, Jaipur"
@@ -4021,13 +4022,13 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "10:00 AM Onwards\rVenue\rRośe Amer,\rCivil Lines, Jaipur",
+     "displayText": "10:00 AM Onwards\rFollowed by Lunch\rVenue\rRośe Amer,\rCivil Lines, Jaipur",
      "mixed": true,
      "bbox": [
       291,
       557,
       795,
-      793
+      845
      ],
      "bboxSize": [
       504,
@@ -4065,6 +4066,20 @@
       },
       {
        "index": 1,
+       "text": "Followed by Lunch",
+       "sizePx": 42,
+       "lineHeightPx": 52,
+       "color": "#566133",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Followed by Lunch",
+       "mixed": false,
+       "role": "venue-name"
+      },
+      {
+       "index": 2,
        "text": "Venue",
        "sizePx": 37.5,
        "lineHeightPx": 80.0,
@@ -4078,7 +4093,7 @@
        "role": "venue-name"
       },
       {
-       "index": 2,
+       "index": 3,
        "text": "Rośe Amer,",
        "sizePx": 50.0,
        "lineHeightPx": 52.0,
@@ -4092,7 +4107,7 @@
        "role": "venue-name"
       },
       {
-       "index": 3,
+       "index": 4,
        "text": "Civil Lines, Jaipur",
        "sizePx": 37.5,
        "lineHeightPx": 56.0,
@@ -4197,6 +4212,28 @@
       },
       {
        "line": 1,
+       "text": "Followed by Lunch",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 42,
+       "renderSizePx": 42,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 35.6134,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": true,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#566133"
+      },
+      {
+       "line": 2,
        "text": "Venue",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -4218,7 +4255,7 @@
        "color": "#566133"
       },
       {
-       "line": 2,
+       "line": 3,
        "text": "Rośe Amer,",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -4240,7 +4277,7 @@
        "color": "#566133"
       },
       {
-       "line": 3,
+       "line": 4,
        "text": "Civil Lines, Jaipur",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,

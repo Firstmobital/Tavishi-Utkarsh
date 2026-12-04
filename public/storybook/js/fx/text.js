@@ -66,7 +66,7 @@
  * the un-split one.
  */
 
-const SPEC_URL = "data/textspec.json?v=11";
+const SPEC_URL = "data/textspec.json?v=12";
 
 const DESIGN_W = 1080;
 

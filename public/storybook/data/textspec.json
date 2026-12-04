@@ -1189,10 +1189,10 @@
      "layerName": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
      "layerPath": "/Names/S/o Late Shri Sanjay Singhi & Smt. Vineeta Singhi Grand S/o Shr",
      "visible": true,
-     "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra M Batwara",
+     "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
      "lines": [
       "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
-      "D/o Smt. Aditi & Shri. Yogendra M Batwara"
+      "D/o Smt. Aditi & Shri. Yogendra Manohar Batwara"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -1210,7 +1210,7 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra M Batwara",
+     "displayText": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
      "mixed": false,
      "bbox": [
       40,
@@ -1253,7 +1253,7 @@
       },
       {
        "index": 1,
-       "text": "D/o Smt. Aditi & Shri. Yogendra M Batwara",
+       "text": "D/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
        "sizePx": 32,
        "lineHeightPx": 42,
        "color": "#43450e",
@@ -1261,7 +1261,7 @@
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "D/o Smt. Aditi & Shri. Yogendra M Batwara",
+       "displayText": "D/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
        "mixed": false
       }
      ],
@@ -1290,7 +1290,7 @@
       },
       {
        "line": 1,
-       "text": "D/o Smt. Aditi & Shri. Yogendra M Batwara",
+       "text": "D/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",

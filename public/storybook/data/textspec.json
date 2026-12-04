@@ -1490,14 +1490,14 @@
     },
     {
      "id": "groom-parents-2",
-     "layerName": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
+     "layerName": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Ji Kotawala",
      "layerPath": "/Names/D/o Shri Sanjeev Hari & Smt. Anita Hari Grand D/o Late Shri Raj",
      "visible": true,
-     "text": "Grand S/o. Smt. Pushpa &\rLate. Shri. Bhagwan Das Kotawala\rS/o Smt. Priti & Shri. Ravi Kotawala",
+     "text": "Grand S/o. Smt. Pushpa &\rLate. Shri. Bhagwan Das Ji Kotawala\rS/o Smt. Priti & Shri. Ravi Ji Kotawala",
      "lines": [
       "Grand S/o. Smt. Pushpa &",
-      "Late. Shri. Bhagwan Das Kotawala",
-      "S/o Smt. Priti & Shri. Ravi Kotawala"
+      "Late. Shri. Bhagwan Das Ji Kotawala",
+      "S/o Smt. Priti & Shri. Ravi Ji Kotawala"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -1515,7 +1515,7 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Grand S/o. Smt. Pushpa &\rLate. Shri. Bhagwan Das Kotawala\rS/o Smt. Priti & Shri. Ravi Kotawala",
+     "displayText": "Grand S/o. Smt. Pushpa &\rLate. Shri. Bhagwan Das Ji Kotawala\rS/o Smt. Priti & Shri. Ravi Ji Kotawala",
      "mixed": false,
      "bbox": [
       40,
@@ -1558,7 +1558,7 @@
       },
       {
        "index": 1,
-       "text": "Late. Shri. Bhagwan Das Kotawala",
+       "text": "Late. Shri. Bhagwan Das Ji Kotawala",
        "sizePx": 35,
        "lineHeightPx": 44,
        "color": "#43450e",
@@ -1566,12 +1566,12 @@
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "Late. Shri. Bhagwan Das Kotawala",
+       "displayText": "Late. Shri. Bhagwan Das Ji Kotawala",
        "mixed": false
       },
       {
        "index": 2,
-       "text": "S/o Smt. Priti & Shri. Ravi Kotawala",
+       "text": "S/o Smt. Priti & Shri. Ravi Ji Kotawala",
        "sizePx": 35,
        "lineHeightPx": 44,
        "color": "#43450e",
@@ -1579,7 +1579,7 @@
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "S/o Smt. Priti & Shri. Ravi Kotawala",
+       "displayText": "S/o Smt. Priti & Shri. Ravi Ji Kotawala",
        "mixed": false
       }
      ],
@@ -1608,7 +1608,7 @@
       },
       {
        "line": 1,
-       "text": "Late. Shri. Bhagwan Das Kotawala",
+       "text": "Late. Shri. Bhagwan Das Ji Kotawala",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
@@ -1630,7 +1630,7 @@
       },
       {
        "line": 2,
-       "text": "S/o Smt. Priti & Shri. Ravi Kotawala",
+       "text": "S/o Smt. Priti & Shri. Ravi Ji Kotawala",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",

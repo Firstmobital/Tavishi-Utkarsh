@@ -882,8 +882,8 @@
       "CormorantGaramond-SemiBold"
      ],
      "substitutedFonts": [],
-     "sizePx": 41.67,
-     "lineHeightPx": 48,
+     "sizePx": 37.5,
+     "lineHeightPx": 44,
      "trackingEm": 0.0,
      "color": "#43450e",
      "textAlign": "center",
@@ -893,9 +893,9 @@
      "mixed": false,
      "bbox": [
       40,
-      345.95,
+      360.95,
       1040,
-      405.95
+      420.95
      ],
      "bboxSize": [
       858,
@@ -903,8 +903,8 @@
      ],
      "anchor": {
       "x": 540.59,
-      "baselineY": 376.5,
-      "firstLineTopY": 345.95,
+      "baselineY": 391.5,
+      "firstLineTopY": 360.95,
       "bboxCenterX": 540.0,
       "centerDeltaX": -0.59
      },
@@ -920,8 +920,8 @@
       {
        "index": 0,
        "text": "With the blessings and love of our families",
-       "sizePx": 41.67,
-       "lineHeightPx": 48,
+       "sizePx": 37.5,
+       "lineHeightPx": 44,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -938,8 +938,8 @@
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 41.67,
-       "renderSizePx": 41.67,
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
        "renderRaisePx": 0.0,
        "psdFontSize": 85.09376,
        "trackingEm": 0.0,
@@ -958,13 +958,12 @@
     },
     {
      "id": "invite",
-     "layerName": "We cordially invite you",
+     "layerName": "We cordially invite you to celebrate the wedding of",
      "layerPath": "/Names/With the blessings of The Almighty, we invite you to grace the ",
      "visible": true,
-     "text": "We cordially invite you\rto celebrate the wedding of",
+     "text": "We cordially invite you to celebrate the wedding of",
      "lines": [
-      "We cordially invite you",
-      "to celebrate the wedding of"
+      "We cordially invite you to celebrate the wedding of"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -975,20 +974,20 @@
       "CormorantGaramond-SemiBold"
      ],
      "substitutedFonts": [],
-     "sizePx": 41.67,
-     "lineHeightPx": 48,
+     "sizePx": 37.5,
+     "lineHeightPx": 44,
      "trackingEm": 0.0,
      "color": "#43450e",
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "We cordially invite you\rto celebrate the wedding of",
+     "displayText": "We cordially invite you to celebrate the wedding of",
      "mixed": false,
      "bbox": [
       40,
-      394.5,
+      405.5,
       1040,
-      520.5
+      483.5
      ],
      "bboxSize": [
       858,
@@ -996,8 +995,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 424.5,
-      "firstLineTopY": 394.5,
+      "baselineY": 435.5,
+      "firstLineTopY": 405.5,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1012,62 +1011,27 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "We cordially invite you",
-       "sizePx": 41.67,
-       "lineHeightPx": 48,
+       "text": "We cordially invite you to celebrate the wedding of",
+       "sizePx": 37.5,
+       "lineHeightPx": 44,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "We cordially invite you",
-       "mixed": false
-      },
-      {
-       "index": 1,
-       "text": "to celebrate the wedding of",
-       "sizePx": 41.67,
-       "lineHeightPx": 48,
-       "color": "#43450e",
-       "fontFamily": "Cormorant Garamond",
-       "fontWeight": 600,
-       "trackingEm": 0.0,
-       "textTransform": "none",
-       "displayText": "to celebrate the wedding of",
+       "displayText": "We cordially invite you to celebrate the wedding of",
        "mixed": false
       }
      ],
      "runs": [
       {
        "line": 0,
-       "text": "We cordially invite you",
+       "text": "We cordially invite you to celebrate the wedding of",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 41.67,
-       "renderSizePx": 41.67,
-       "renderRaisePx": 0.0,
-       "psdFontSize": 85.09376,
-       "trackingEm": 0.0,
-       "letterSpacingPx": 0.0,
-       "baselineShiftPx": 0.0,
-       "superscript": false,
-       "fontFeatures": [],
-       "geometrySource": "psd",
-       "textTransform": "none",
-       "ligatures": false,
-       "fauxBold": false,
-       "fauxItalic": false,
-       "color": "#43450e"
-      },
-      {
-       "line": 1,
-       "text": "to celebrate the wedding of",
-       "fontFamily": "Cormorant Garamond",
-       "fontWeight": 600,
-       "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 41.67,
-       "renderSizePx": 41.67,
+       "sizePx": 37.5,
+       "renderSizePx": 37.5,
        "renderRaisePx": 0.0,
        "psdFontSize": 85.09376,
        "trackingEm": 0.0,

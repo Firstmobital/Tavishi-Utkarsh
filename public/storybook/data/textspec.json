@@ -874,12 +874,12 @@
     },
     {
      "id": "blessing",
-     "layerName": "With the blessings & love of our families,",
+     "layerName": "With the blessings and love of our families",
      "layerPath": "/Names/With the blessings of The Almighty, we invite you to grace the ",
      "visible": true,
-     "text": "With the blessings & love of our families,",
+     "text": "With the blessings and love of our families",
      "lines": [
-      "With the blessings & love of our families,"
+      "With the blessings and love of our families"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -897,7 +897,7 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "With the blessings & love of our families,",
+     "displayText": "With the blessings and love of our families",
      "mixed": false,
      "bbox": [
       40,
@@ -927,7 +927,7 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "With the blessings & love of our families,",
+       "text": "With the blessings and love of our families",
        "sizePx": 41.67,
        "lineHeightPx": 48,
        "color": "#43450e",
@@ -935,142 +935,14 @@
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "With the blessings & love of our families,",
+       "displayText": "With the blessings and love of our families",
        "mixed": false
       }
      ],
      "runs": [
       {
        "line": 0,
-       "text": "With the blessings & love of our families,",
-       "fontFamily": "Cormorant Garamond",
-       "fontWeight": 600,
-       "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 41.67,
-       "renderSizePx": 41.67,
-       "renderRaisePx": 0.0,
-       "psdFontSize": 85.09376,
-       "trackingEm": 0.0,
-       "letterSpacingPx": 0.0,
-       "baselineShiftPx": 0.0,
-       "superscript": false,
-       "fontFeatures": [],
-       "geometrySource": "psd",
-       "textTransform": "none",
-       "ligatures": false,
-       "fauxBold": false,
-       "fauxItalic": false,
-       "color": "#43450e"
-      }
-     ]
-    },
-    {
-     "id": "hosts",
-     "layerName": "Smt. Asha Batwara &",
-     "layerPath": "/Names/With the blessings of The Almighty, we invite you to grace the ",
-     "visible": true,
-     "text": "Smt. Asha Batwara &\rShri Krishan Manohar Batwara",
-     "lines": [
-      "Smt. Asha Batwara &",
-      "Shri Krishan Manohar Batwara"
-     ],
-     "fontFamily": "Cormorant Garamond",
-     "fontWeight": 600,
-     "fontFamilies": [
-      "Cormorant Garamond"
-     ],
-     "psdFonts": [
-      "CormorantGaramond-SemiBold"
-     ],
-     "substitutedFonts": [],
-     "sizePx": 41.67,
-     "lineHeightPx": 48,
-     "trackingEm": 0.0,
-     "color": "#43450e",
-     "textAlign": "center",
-     "textTransform": "none",
-     "outline": null,
-     "displayText": "Smt. Asha Batwara &\rShri Krishan Manohar Batwara",
-     "mixed": false,
-     "bbox": [
-      40,
-      456.95,
-      1040,
-      576.95
-     ],
-     "bboxSize": [
-      858,
-      93
-     ],
-     "anchor": {
-      "x": 540.59,
-      "baselineY": 487.5,
-      "firstLineTopY": 456.95,
-      "bboxCenterX": 540.0,
-      "centerDeltaX": -0.59
-     },
-     "transformScale": {
-      "x": 0.489402,
-      "y": 0.489656
-     },
-     "superscriptFactors": {
-      "size": 0.583,
-      "position": 0.333
-     },
-     "lineStyles": [
-      {
-       "index": 0,
-       "text": "Smt. Asha Batwara &",
-       "sizePx": 41.67,
-       "lineHeightPx": 48,
-       "color": "#43450e",
-       "fontFamily": "Cormorant Garamond",
-       "fontWeight": 600,
-       "trackingEm": 0.0,
-       "textTransform": "none",
-       "displayText": "Smt. Asha Batwara &",
-       "mixed": false
-      },
-      {
-       "index": 1,
-       "text": "Shri Krishan Manohar Batwara",
-       "sizePx": 41.67,
-       "lineHeightPx": 48,
-       "color": "#43450e",
-       "fontFamily": "Cormorant Garamond",
-       "fontWeight": 600,
-       "trackingEm": 0.0,
-       "textTransform": "none",
-       "displayText": "Shri Krishan Manohar Batwara",
-       "mixed": false
-      }
-     ],
-     "runs": [
-      {
-       "line": 0,
-       "text": "Smt. Asha Batwara &",
-       "fontFamily": "Cormorant Garamond",
-       "fontWeight": 600,
-       "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 41.67,
-       "renderSizePx": 41.67,
-       "renderRaisePx": 0.0,
-       "psdFontSize": 85.09376,
-       "trackingEm": 0.0,
-       "letterSpacingPx": 0.0,
-       "baselineShiftPx": 0.0,
-       "superscript": false,
-       "fontFeatures": [],
-       "geometrySource": "psd",
-       "textTransform": "none",
-       "ligatures": false,
-       "fauxBold": false,
-       "fauxItalic": false,
-       "color": "#43450e"
-      },
-      {
-       "line": 1,
-       "text": "Shri Krishan Manohar Batwara",
+       "text": "With the blessings and love of our families",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
@@ -1094,13 +966,13 @@
     },
     {
      "id": "invite",
-     "layerName": "cordially invite you to celebrate the wedding",
+     "layerName": "We cordially invite you",
      "layerPath": "/Names/With the blessings of The Almighty, we invite you to grace the ",
      "visible": true,
-     "text": "cordially invite you to celebrate the wedding\rof their beloved granddaughter",
+     "text": "We cordially invite you\rto celebrate the wedding of",
      "lines": [
-      "cordially invite you to celebrate the wedding",
-      "of their beloved granddaughter"
+      "We cordially invite you",
+      "to celebrate the wedding of"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -1118,24 +990,24 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "cordially invite you to celebrate the wedding\rof their beloved granddaughter",
+     "displayText": "We cordially invite you\rto celebrate the wedding of",
      "mixed": false,
      "bbox": [
       40,
-      580.1500000000001,
+      457.5,
       1040,
-      700.1500000000001
+      583.5
      ],
      "bboxSize": [
       858,
       93
      ],
      "anchor": {
-      "x": 540.59,
-      "baselineY": 610.7,
-      "firstLineTopY": 580.1500000000001,
+      "x": 540.0,
+      "baselineY": 487.5,
+      "firstLineTopY": 457.5,
       "bboxCenterX": 540.0,
-      "centerDeltaX": -0.59
+      "centerDeltaX": 0.0
      },
      "transformScale": {
       "x": 0.489402,
@@ -1148,7 +1020,7 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "cordially invite you to celebrate the wedding",
+       "text": "We cordially invite you",
        "sizePx": 41.67,
        "lineHeightPx": 48,
        "color": "#43450e",
@@ -1156,12 +1028,12 @@
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "cordially invite you to celebrate the wedding",
+       "displayText": "We cordially invite you",
        "mixed": false
       },
       {
        "index": 1,
-       "text": "of their beloved granddaughter",
+       "text": "to celebrate the wedding of",
        "sizePx": 41.67,
        "lineHeightPx": 48,
        "color": "#43450e",
@@ -1169,14 +1041,14 @@
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "of their beloved granddaughter",
+       "displayText": "to celebrate the wedding of",
        "mixed": false
       }
      ],
      "runs": [
       {
        "line": 0,
-       "text": "cordially invite you to celebrate the wedding",
+       "text": "We cordially invite you",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
@@ -1198,7 +1070,7 @@
       },
       {
        "line": 1,
-       "text": "of their beloved granddaughter",
+       "text": "to celebrate the wedding of",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
@@ -1249,9 +1121,9 @@
      "mixed": false,
      "bbox": [
       361,
-      730.64,
+      607.64,
       718,
-      819.64
+      696.64
      ],
      "bboxSize": [
       357,
@@ -1259,8 +1131,8 @@
      ],
      "anchor": {
       "x": 549.75,
-      "baselineY": 805.6,
-      "firstLineTopY": 730.64,
+      "baselineY": 682.6,
+      "firstLineTopY": 607.64,
       "bboxCenterX": 539.5,
       "centerDeltaX": -10.25
      },
@@ -1314,12 +1186,13 @@
     },
     {
      "id": "bride-parents-1",
-     "layerName": "Daughter of Smt. Aditi & Shri Yogendra Batwara",
+     "layerName": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
      "layerPath": "/Names/S/o Late Shri Sanjay Singhi & Smt. Vineeta Singhi Grand S/o Shr",
      "visible": true,
-     "text": "Daughter of Smt. Aditi & Shri Yogendra Batwara",
+     "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra M Batwara",
      "lines": [
-      "Daughter of Smt. Aditi & Shri Yogendra Batwara"
+      "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
+      "D/o Smt. Aditi & Shri. Yogendra M Batwara"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -1330,31 +1203,31 @@
       "CormorantGaramond-SemiBold"
      ],
      "substitutedFonts": [],
-     "sizePx": 37.5,
-     "lineHeightPx": 45.0,
+     "sizePx": 32,
+     "lineHeightPx": 42,
      "trackingEm": 0.0,
      "color": "#43450e",
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Daughter of Smt. Aditi & Shri Yogendra Batwara",
+     "displayText": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra M Batwara",
      "mixed": false,
      "bbox": [
-      173,
-      824.89,
-      907,
-      953.89
+      40,
+      699.6,
+      1040,
+      817.6
      ],
      "bboxSize": [
       734,
       129
      ],
      "anchor": {
-      "x": 538.88,
-      "baselineY": 852.6,
-      "firstLineTopY": 824.89,
+      "x": 540.0,
+      "baselineY": 729.6,
+      "firstLineTopY": 699.6,
       "bboxCenterX": 540.0,
-      "centerDeltaX": 1.12
+      "centerDeltaX": 0.0
      },
      "transformScale": {
       "x": 0.489402,
@@ -1367,27 +1240,62 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "Daughter of Smt. Aditi & Shri Yogendra Batwara",
-       "sizePx": 37.5,
-       "lineHeightPx": 45.0,
+       "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
+       "sizePx": 32,
+       "lineHeightPx": 42,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "Daughter of Smt. Aditi & Shri Yogendra Batwara",
+       "displayText": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
+       "mixed": false
+      },
+      {
+       "index": 1,
+       "text": "D/o Smt. Aditi & Shri. Yogendra M Batwara",
+       "sizePx": 32,
+       "lineHeightPx": 42,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "D/o Smt. Aditi & Shri. Yogendra M Batwara",
        "mixed": false
       }
      ],
      "runs": [
       {
        "line": 0,
-       "text": "Daughter of Smt. Aditi & Shri Yogendra Batwara",
+       "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 37.5,
-       "renderSizePx": 37.5,
+       "sizePx": 32,
+       "renderSizePx": 32,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.58438,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 1,
+       "text": "D/o Smt. Aditi & Shri. Yogendra M Batwara",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 32,
+       "renderSizePx": 32,
        "renderRaisePx": 0.0,
        "psdFontSize": 76.58438,
        "trackingEm": 0.0,
@@ -1433,9 +1341,9 @@
      "mixed": false,
      "bbox": [
       371,
-      926.84,
+      847.84,
       709,
-      1022.84
+      943.84
      ],
      "bboxSize": [
       338,
@@ -1443,8 +1351,8 @@
      ],
      "anchor": {
       "x": 552.76,
-      "baselineY": 1019.4,
-      "firstLineTopY": 926.84,
+      "baselineY": 940.4,
+      "firstLineTopY": 847.84,
       "bboxCenterX": 540.0,
       "centerDeltaX": -18.26
      },
@@ -1498,12 +1406,13 @@
     },
     {
      "id": "groom-parents-2",
-     "layerName": "Son of Smt. Priti & Shri Ravi Kotawala",
+     "layerName": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
      "layerPath": "/Names/D/o Shri Sanjeev Hari & Smt. Anita Hari Grand D/o Late Shri Raj",
      "visible": true,
-     "text": "Son of Smt. Priti & Shri Ravi Kotawala",
+     "text": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala\rS/o Smt. Priti & Shri. Ravi Kotawala",
      "lines": [
-      "Son of Smt. Priti & Shri Ravi Kotawala"
+      "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
+      "S/o Smt. Priti & Shri. Ravi Kotawala"
      ],
      "fontFamily": "Cormorant Garamond",
      "fontWeight": 600,
@@ -1514,31 +1423,31 @@
       "CormorantGaramond-SemiBold"
      ],
      "substitutedFonts": [],
-     "sizePx": 37.5,
-     "lineHeightPx": 45.0,
+     "sizePx": 32,
+     "lineHeightPx": 42,
      "trackingEm": 0.0,
      "color": "#43450e",
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Son of Smt. Priti & Shri Ravi Kotawala",
+     "displayText": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala\rS/o Smt. Priti & Shri. Ravi Kotawala",
      "mixed": false,
      "bbox": [
-      237,
-      1044.5,
-      842,
-      1163.5
+      40,
+      963.8,
+      1040,
+      1081.8
      ],
      "bboxSize": [
       605,
       119
      ],
      "anchor": {
-      "x": 539.52,
-      "baselineY": 1072.8,
-      "firstLineTopY": 1044.5,
-      "bboxCenterX": 539.5,
-      "centerDeltaX": -0.02
+      "x": 540.0,
+      "baselineY": 993.8,
+      "firstLineTopY": 963.8,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
      },
      "transformScale": {
       "x": 0.489402,
@@ -1551,27 +1460,62 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "Son of Smt. Priti & Shri Ravi Kotawala",
-       "sizePx": 37.5,
-       "lineHeightPx": 45.0,
+       "text": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
+       "sizePx": 32,
+       "lineHeightPx": 42,
        "color": "#43450e",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "Son of Smt. Priti & Shri Ravi Kotawala",
+       "displayText": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
+       "mixed": false
+      },
+      {
+       "index": 1,
+       "text": "S/o Smt. Priti & Shri. Ravi Kotawala",
+       "sizePx": 32,
+       "lineHeightPx": 42,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "S/o Smt. Priti & Shri. Ravi Kotawala",
        "mixed": false
       }
      ],
      "runs": [
       {
        "line": 0,
-       "text": "Son of Smt. Priti & Shri Ravi Kotawala",
+       "text": "Grand S/o. Smt. Pushpa & Late. Shri. Bhagwan Das Kotawala",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
-       "sizePx": 37.5,
-       "renderSizePx": 37.5,
+       "sizePx": 32,
+       "renderSizePx": 32,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.58438,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 1,
+       "text": "S/o Smt. Priti & Shri. Ravi Kotawala",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 32,
+       "renderSizePx": 32,
        "renderRaisePx": 0.0,
        "psdFontSize": 76.58438,
        "trackingEm": 0.0,

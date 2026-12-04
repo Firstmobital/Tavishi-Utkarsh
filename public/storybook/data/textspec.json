@@ -1121,9 +1121,9 @@
      "mixed": false,
      "bbox": [
       361,
-      572.04,
+      557.4399999999999,
       718,
-      661.04
+      646.4399999999999
      ],
      "bboxSize": [
       357,
@@ -1131,8 +1131,8 @@
      ],
      "anchor": {
       "x": 549.75,
-      "baselineY": 647,
-      "firstLineTopY": 572.04,
+      "baselineY": 632.4,
+      "firstLineTopY": 557.44,
       "bboxCenterX": 539.5,
       "centerDeltaX": -10.25
      },
@@ -1189,9 +1189,10 @@
      "layerName": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
      "layerPath": "/Names/S/o Late Shri Sanjay Singhi & Smt. Vineeta Singhi Grand S/o Shr",
      "visible": true,
-     "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
+     "text": "Grand D/o. Smt. Asha &\rShri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
      "lines": [
-      "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
+      "Grand D/o. Smt. Asha &",
+      "Shri. Krishan Manohar Batwara",
       "D/o Smt. Aditi & Shri. Yogendra Manohar Batwara"
      ],
      "fontFamily": "Cormorant Garamond",
@@ -1210,13 +1211,13 @@
      "textAlign": "center",
      "textTransform": "none",
      "outline": null,
-     "displayText": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
+     "displayText": "Grand D/o. Smt. Asha &\rShri. Krishan Manohar Batwara\rD/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
      "mixed": false,
      "bbox": [
       40,
-      664.0,
+      648.2,
       1040,
-      782.0
+      810.2
      ],
      "bboxSize": [
       734,
@@ -1224,8 +1225,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 694,
-      "firstLineTopY": 664.0,
+      "baselineY": 678.2,
+      "firstLineTopY": 648.2,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1240,7 +1241,7 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
+       "text": "Grand D/o. Smt. Asha &",
        "sizePx": 35,
        "lineHeightPx": 44,
        "color": "#43450e",
@@ -1248,11 +1249,24 @@
        "fontWeight": 600,
        "trackingEm": 0.0,
        "textTransform": "none",
-       "displayText": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
+       "displayText": "Grand D/o. Smt. Asha &",
        "mixed": false
       },
       {
        "index": 1,
+       "text": "Shri. Krishan Manohar Batwara",
+       "sizePx": 35,
+       "lineHeightPx": 44,
+       "color": "#43450e",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "trackingEm": 0.0,
+       "textTransform": "none",
+       "displayText": "Shri. Krishan Manohar Batwara",
+       "mixed": false
+      },
+      {
+       "index": 2,
        "text": "D/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
        "sizePx": 35,
        "lineHeightPx": 44,
@@ -1268,7 +1282,7 @@
      "runs": [
       {
        "line": 0,
-       "text": "Grand D/o. Smt. Asha & Shri. Krishan Manohar Batwara",
+       "text": "Grand D/o. Smt. Asha &",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
        "psdFont": "CormorantGaramond-SemiBold",
@@ -1290,6 +1304,28 @@
       },
       {
        "line": 1,
+       "text": "Shri. Krishan Manohar Batwara",
+       "fontFamily": "Cormorant Garamond",
+       "fontWeight": 600,
+       "psdFont": "CormorantGaramond-SemiBold",
+       "sizePx": 35,
+       "renderSizePx": 35,
+       "renderRaisePx": 0.0,
+       "psdFontSize": 76.58438,
+       "trackingEm": 0.0,
+       "letterSpacingPx": 0.0,
+       "baselineShiftPx": 0.0,
+       "superscript": false,
+       "fontFeatures": [],
+       "geometrySource": "psd",
+       "textTransform": "none",
+       "ligatures": false,
+       "fauxBold": false,
+       "fauxItalic": false,
+       "color": "#43450e"
+      },
+      {
+       "line": 2,
        "text": "D/o Smt. Aditi & Shri. Yogendra Manohar Batwara",
        "fontFamily": "Cormorant Garamond",
        "fontWeight": 600,
@@ -1341,9 +1377,9 @@
      "mixed": false,
      "bbox": [
       420,
-      772,
+      808.8,
       660,
-      852
+      888.8
      ],
      "bboxSize": [
       357,
@@ -1351,8 +1387,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 834,
-      "firstLineTopY": 772,
+      "baselineY": 870.8,
+      "firstLineTopY": 808.8,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1433,9 +1469,9 @@
      "mixed": false,
      "bbox": [
       371,
-      853.44,
+      873.84,
       709,
-      949.44
+      969.84
      ],
      "bboxSize": [
       338,
@@ -1443,8 +1479,8 @@
      ],
      "anchor": {
       "x": 552.76,
-      "baselineY": 946,
-      "firstLineTopY": 853.44,
+      "baselineY": 966.4,
+      "firstLineTopY": 873.84,
       "bboxCenterX": 540.0,
       "centerDeltaX": -18.26
      },
@@ -1527,9 +1563,9 @@
      "mixed": false,
      "bbox": [
       40,
-      968.0,
+      983.6,
       1040,
-      1130.0
+      1145.6
      ],
      "bboxSize": [
       605,
@@ -1537,8 +1573,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 998,
-      "firstLineTopY": 968.0,
+      "baselineY": 1013.6,
+      "firstLineTopY": 983.6,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },

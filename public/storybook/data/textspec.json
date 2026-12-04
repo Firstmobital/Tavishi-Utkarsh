@@ -132,9 +132,9 @@
      "mixed": true,
      "bbox": [
       100,
-      85.22,
+      49.22,
       980,
-      189.22000000000003
+      153.22000000000003
      ],
      "bboxSize": [
       807,
@@ -142,8 +142,8 @@
      ],
      "anchor": {
       "x": 552.08,
-      "baselineY": 176.0,
-      "firstLineTopY": 85.22,
+      "baselineY": 140,
+      "firstLineTopY": 49.22,
       "bboxCenterX": 540.5,
       "centerDeltaX": -17.08
      },
@@ -200,9 +200,10 @@
      "layerName": "& Utkarsh",
      "layerPath": "/logo/Muskan & Shourya",
      "visible": true,
-     "text": "& Utkarsh",
+     "text": "&\rUtkarsh",
      "lines": [
-      "& Utkarsh"
+      "&",
+      "Utkarsh"
      ],
      "fontFamily": "Rungkut",
      "fontWeight": 400,
@@ -225,24 +226,24 @@
       "color": "#535514",
       "webkitTextStrokePx": 2.0
      },
-     "displayText": "& Utkarsh",
-     "mixed": true,
+     "displayText": "&\rUtkarsh",
+     "mixed": false,
      "bbox": [
       100,
-      197.22,
+      165,
       980,
-      301.22
+      320
      ],
      "bboxSize": [
       807,
       104
      ],
      "anchor": {
-      "x": 540.98,
-      "baselineY": 288.0,
-      "firstLineTopY": 197.22,
-      "bboxCenterX": 540.5,
-      "centerDeltaX": -17.08
+      "x": 540.0,
+      "baselineY": 214.5,
+      "firstLineTopY": 165,
+      "bboxCenterX": 540.0,
+      "centerDeltaX": 0.0
      },
      "transformScale": {
       "x": 1.516508,
@@ -255,15 +256,28 @@
      "lineStyles": [
       {
        "index": 0,
-       "text": "& Utkarsh",
-       "sizePx": 74.42,
+       "text": "&",
+       "sizePx": 60,
        "lineHeightPx": 112,
        "color": "#535514",
        "fontFamily": "Rungkut",
        "fontWeight": 400,
        "trackingEm": 0.04,
        "textTransform": "none",
-       "displayText": "& Utkarsh",
+       "displayText": "&",
+       "mixed": true
+      },
+      {
+       "index": 1,
+       "text": "Utkarsh",
+       "sizePx": 74.42,
+       "lineHeightPx": 85.5,
+       "color": "#535514",
+       "fontFamily": "Rungkut",
+       "fontWeight": 400,
+       "trackingEm": 0.04,
+       "textTransform": "none",
+       "displayText": "Utkarsh",
        "mixed": true
       }
      ],
@@ -274,8 +288,8 @@
        "fontFamily": "Rungkut",
        "fontWeight": 400,
        "psdFont": "Rungkut",
-       "sizePx": 79.17,
-       "renderSizePx": 79.17,
+       "sizePx": 60,
+       "renderSizePx": 60,
        "renderRaisePx": 0.0,
        "psdFontSize": 52.25212,
        "trackingEm": 0.0,
@@ -291,29 +305,7 @@
        "color": "#535514"
       },
       {
-       "line": 0,
-       "text": " ",
-       "fontFamily": "Rungkut",
-       "fontWeight": 400,
-       "psdFont": "Rungkut",
-       "sizePx": 96.62,
-       "renderSizePx": 96.62,
-       "renderRaisePx": 0.0,
-       "psdFontSize": 63.77212,
-       "trackingEm": 0.0,
-       "letterSpacingPx": 0.0,
-       "baselineShiftPx": 0.0,
-       "superscript": false,
-       "fontFeatures": [],
-       "geometrySource": "psd",
-       "textTransform": "none",
-       "ligatures": false,
-       "fauxBold": false,
-       "fauxItalic": false,
-       "color": "#535514"
-      },
-      {
-       "line": 0,
+       "line": 1,
        "text": "Utkarsh",
        "fontFamily": "Rungkut",
        "fontWeight": 400,

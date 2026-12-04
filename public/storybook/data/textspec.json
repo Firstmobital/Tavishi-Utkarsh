@@ -776,9 +776,9 @@
      "mixed": false,
      "bbox": [
       220,
-      240,
+      200,
       860,
-      334
+      294
      ],
      "bboxSize": [
       640,
@@ -786,8 +786,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 274.0,
-      "firstLineTopY": 240,
+      "baselineY": 234.0,
+      "firstLineTopY": 200,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -901,9 +901,9 @@
      "mixed": false,
      "bbox": [
       40,
-      363.45,
+      329.15,
       1040,
-      423.45
+      389.15
      ],
      "bboxSize": [
       858,
@@ -911,8 +911,8 @@
      ],
      "anchor": {
       "x": 540.59,
-      "baselineY": 394,
-      "firstLineTopY": 363.45,
+      "baselineY": 359.7,
+      "firstLineTopY": 329.15,
       "bboxCenterX": 540.0,
       "centerDeltaX": -0.59
      },
@@ -994,9 +994,9 @@
      "mixed": false,
      "bbox": [
       40,
-      440.0,
+      411.4,
       1040,
-      566.0
+      537.4
      ],
      "bboxSize": [
       858,
@@ -1004,8 +1004,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 470,
-      "firstLineTopY": 440.0,
+      "baselineY": 441.4,
+      "firstLineTopY": 411.4,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1121,9 +1121,9 @@
      "mixed": false,
      "bbox": [
       361,
-      557.4399999999999,
+      534.54,
       718,
-      646.4399999999999
+      623.54
      ],
      "bboxSize": [
       357,
@@ -1131,8 +1131,8 @@
      ],
      "anchor": {
       "x": 549.75,
-      "baselineY": 632.4,
-      "firstLineTopY": 557.44,
+      "baselineY": 609.5,
+      "firstLineTopY": 534.54,
       "bboxCenterX": 539.5,
       "centerDeltaX": -10.25
      },
@@ -1215,9 +1215,9 @@
      "mixed": false,
      "bbox": [
       40,
-      648.2,
+      631.1,
       1040,
-      810.2
+      793.1
      ],
      "bboxSize": [
       734,
@@ -1225,8 +1225,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 678.2,
-      "firstLineTopY": 648.2,
+      "baselineY": 661.1,
+      "firstLineTopY": 631.1,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1377,9 +1377,9 @@
      "mixed": false,
      "bbox": [
       420,
-      808.8,
+      797.4,
       660,
-      888.8
+      877.4
      ],
      "bboxSize": [
       357,
@@ -1387,8 +1387,8 @@
      ],
      "anchor": {
       "x": 540.0,
-      "baselineY": 870.8,
-      "firstLineTopY": 808.8,
+      "baselineY": 859.4,
+      "firstLineTopY": 797.4,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -1469,9 +1469,9 @@
      "mixed": false,
      "bbox": [
       371,
-      873.84,
+      868.14,
       709,
-      969.84
+      964.14
      ],
      "bboxSize": [
       338,
@@ -1479,8 +1479,8 @@
      ],
      "anchor": {
       "x": 552.76,
-      "baselineY": 966.4,
-      "firstLineTopY": 873.84,
+      "baselineY": 960.7,
+      "firstLineTopY": 868.14,
       "bboxCenterX": 540.0,
       "centerDeltaX": -18.26
      },

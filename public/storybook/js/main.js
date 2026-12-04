@@ -59,7 +59,7 @@ async function boot() {
   }
 
   const [rawScenes, template] = await Promise.all([
-    loadJSON("data/scenes.json?v=2"),
+    loadJSON("data/scenes.json?v=3"),
     loadJSON("data/template.json?v=10")
   ]);
 

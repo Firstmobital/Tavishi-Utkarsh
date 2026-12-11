@@ -12,12 +12,12 @@
  * (imported by css/scenes.css). No other file in the template needs to change.
  */
 
-import "./cover.js?v=18";
+import "./cover.js?v=19";
 import "./names.js?v=15";
 import "./mayra-mehendi.js?v=15";
 import "./cocktail.js?v=14";
 import "./haldi.js?v=15";
 import "./wedding.js?v=17";
 import "./last.js?v=15";
-import "./map.js?v=7";
-import "./finale.js?v=3";
+import "./map.js?v=8";
+import "./finale.js?v=4";

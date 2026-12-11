@@ -18,7 +18,7 @@ import { applyTemplateView } from "../views.js?v=2";
 import * as text from "../fx/text.js?v=5";
 
 /* KEEP IN LOCK-STEP with the data/template.json token in js/main.js and js/fx/kit.js */
-const CONFIG_URL = "data/template.json?v=11";
+const CONFIG_URL = "data/template.json?v=12";
 
 /* design-space rects, top to bottom in the clear sky between the title (ends ~y 277)
    and the garden (starts ~y 1440): venue tabs, the selected venue's name + events, the

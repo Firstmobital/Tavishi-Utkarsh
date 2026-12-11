@@ -5,7 +5,7 @@
 .scene[data-scene="finale"] .fn-countdown {
   position: absolute;
   left: 90px;
-  top: 725px; /* lifted 100px with the copy above, to leave sky for the info block */
+  top: 685px; /* lifted 140px with the copy above, to leave sky for the info block */
   z-index: 450;
   box-sizing: border-box;
   display: flex;
@@ -119,13 +119,13 @@
 .scene[data-scene="finale"] .fn-info {
   position: absolute;
   left: 240px;
-  top: 965px;
+  top: 950px;
   z-index: 450;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 48px;
   width: 600px;
   text-align: center;
   opacity: 0;
@@ -145,7 +145,7 @@
 }
 
 .scene[data-scene="finale"] .fn-info__title {
-  margin: 0 0 4px;
+  margin: 0 0 14px;
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-weight: 600;
   font-size: 34px;
@@ -161,7 +161,7 @@
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-weight: 600;
   font-size: 37px;
-  line-height: 1.2;
+  line-height: 1.38;
   font-variant-numeric: lining-nums;
   font-feature-settings: "lnum";
   color: #43450e;

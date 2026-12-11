@@ -44,7 +44,7 @@
 @import url("scenes/wedding.css?v=4");
 @import url("scenes/last.css?v=5");
 @import url("scenes/map.css?v=2");
-@import url("scenes/finale.css?v=2");
+@import url("scenes/finale.css?v=3");
 
 /* --------------------------------------------------- per-scene ground tint */
 /* Painted behind the artwork so a decoding base image never flashes white, and so

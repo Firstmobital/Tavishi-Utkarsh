@@ -13,7 +13,7 @@
  */
 
 import * as kit from "../fx/kit.js?v=9";
-import { applyTemplateView, currentView } from "../views.js?v=1";
+import { applyTemplateView, currentView } from "../views.js?v=2";
 import * as text from "../fx/text.js?v=5";
 
 /* design-space anchors, read off data/scenes.json / the PSD */
@@ -67,9 +67,9 @@ function makeSheet(parent, tint, z) {
   return s;
 }
 
-/* ?reception guests are invited to the 13th only, so their cover carries that one date,
-   centred in a frame without the divider rules (css/scenes/cover.css `cv--one-date`). */
-const ONE_DATE = currentView() === "reception";
+/* invite1 guests are invited to the Reception (15th) only, so their cover carries that
+   one date, centred (css/scenes/cover.css `cv--first-date`). */
+const FIRST_DATE_ONLY = currentView() === "invite1";
 
 /* One scene instance is ever live, so one module-scope slot is enough. Reset in
    enter(), which the engine replays on every entry. */
@@ -121,7 +121,7 @@ function mountHashtag(ctx) {
  * target has passed nothing is drawn. The numbers are aria-hidden and the frame carries
  * one stable label, so a screen reader is not read a new number every second.
  */
-const CONFIG_URL = "data/template.json?v=9"; /* lock-step with js/main.js */
+const CONFIG_URL = "data/template.json?v=11"; /* lock-step with js/main.js */
 const COUNTDOWN_UNITS = [
   ["days", 86400],
   ["hours", 3600],
@@ -626,7 +626,7 @@ kit.defineScene("cover", {
   forward: "cover-dolly",
 
   enter: function (ctx) {
-    ctx.el.classList.toggle("cv--one-date", ONE_DATE);
+    ctx.el.classList.toggle("cv--first-date", FIRST_DATE_ONLY);
     /* the invitation copy, rebuilt from data/textspec.json on every entry */
     text.mount(ctx);
     /* the frame around the dates — scene furniture, not a scenes.json layer */

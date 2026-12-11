@@ -69,7 +69,7 @@
  * the scene instead; see bloomSheet() below.
  */
 
-import { currentView } from "./views.js?v=1";
+import { currentView } from "./views.js?v=2";
 
 export const DESIGN_W = 1080;
 export const DESIGN_H = 1920;

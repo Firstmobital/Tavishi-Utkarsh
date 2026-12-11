@@ -83,6 +83,18 @@
   left: 428px !important; /* over text.js's inline left, which is the PSD's */
 }
 
+/* invite1 (js/scenes/cover.js FIRST_DATE_ONLY): only the 15th. The 16th and the "&"
+   go, and the 15th moves from its left-hand cell (x 242..467, centre 354.5) onto the
+   centre line (x 540.5): left 428. */
+.scene[data-scene="cover"].cv--first-date [data-block="date-11"],
+.scene[data-scene="cover"].cv--first-date [data-block="ampersand"] {
+  display: none;
+}
+
+.scene[data-scene="cover"].cv--first-date [data-block="date-10"] {
+  left: 428px !important; /* over text.js's inline left, which is the PSD's */
+}
+
 /* ------------------------------------------------- countdown + hashtag column */
 /* Client 2026-10-15: no venue on the cover. Under the date cartouche (box rails
    y 375..550 after the 30 px lift, x 193..888) the column continues:

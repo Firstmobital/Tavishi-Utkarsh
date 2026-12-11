@@ -1,9 +1,12 @@
-/* views.js — link variants of the one invitation, chosen by query parameter.
+/* views.js — link variants of the one invitation, chosen by the site's hostname
+ * (or, for testing on any host, by query parameter).
  *
- *   https://<site>/            the full invitation (every event)
- *   https://<site>/?reception  wedding-only guests: the ONLY event slide is the wedding;
- *                              cover, family, last slide and map stay. The countdown
- *                              counts to the wedding and the map shows only its venue.
+ *   tavishiutkarshweddinginvitation1.vercel.app  (?invite1)  Reception only
+ *   tavishiutkarshweddinginvitation2.vercel.app  (?invite2)  Reception + Phere
+ *   tavishiutkarshweddinginvitation3.vercel.app  (?invite3)  every event (the full invite)
+ *   tavishiutkarshweddinginvitation4.vercel.app  (?invite4)  Reception + Gala Night
+ *
+ * Any other host with no parameter shows the full invitation.
  *
  * Each view is data/template.json `views.<name>`:
  *   scenes      the slide slugs to keep, in data/scenes.json order (unknown slugs refused)
@@ -16,18 +19,21 @@
  * progress), js/scenes/cover.js (countdown) and js/scenes/map.js (venue tabs).
  */
 
-const VIEW_PARAMS = [];
+const VIEW_PARAMS = ["invite1", "invite2", "invite3", "invite4"];
+const HOST_RE = /^tavishiutkarshweddinginvitation([1-4])\./i;
 
-/** The active view's name, or "" for the full invitation. */
+/** The active view's name ("invite1".."invite4"), or "" for the full invitation.
+ *  "invite3" is the full invitation too: template.json has no entry for it. */
 export function currentView() {
-  let params;
   try {
-    params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.search);
+    for (const name of VIEW_PARAMS) {
+      if (params.has(name)) return name;
+    }
+    const m = HOST_RE.exec(window.location.hostname || "");
+    if (m) return "invite" + m[1];
   } catch (e) {
-    return "";
-  }
-  for (const name of VIEW_PARAMS) {
-    if (params.has(name)) return name;
+    /* fall through to the full invitation */
   }
   return "";
 }

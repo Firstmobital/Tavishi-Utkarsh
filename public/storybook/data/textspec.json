@@ -5690,9 +5690,9 @@
      "mixed": false,
      "bbox": [
       100,
-      222.74,
+      122.74,
       980,
-      333.74
+      233.74
      ],
      "bboxSize": [
       595,
@@ -5700,8 +5700,8 @@
      ],
      "anchor": {
       "x": 540,
-      "baselineY": 300.0,
-      "firstLineTopY": 222.74,
+      "baselineY": 200.0,
+      "firstLineTopY": 122.74,
       "bboxCenterX": 372.5,
       "centerDeltaX": -0.6
      },
@@ -5782,9 +5782,9 @@
      "mixed": false,
      "bbox": [
       60,
-      343.03999999999996,
+      243.04,
       1020,
-      432.03999999999996
+      332.04
      ],
      "bboxSize": [
       357,
@@ -5792,8 +5792,8 @@
      ],
      "anchor": {
       "x": 540,
-      "baselineY": 418.0,
-      "firstLineTopY": 343.03999999999996,
+      "baselineY": 318.0,
+      "firstLineTopY": 243.04,
       "bboxCenterX": 539.5,
       "centerDeltaX": -10.25
      },
@@ -5876,9 +5876,9 @@
      "mixed": false,
      "bbox": [
       100,
-      514.0,
+      414.0,
       980,
-      670.0
+      570.0
      ],
      "bboxSize": [
       880,
@@ -5886,8 +5886,8 @@
      ],
      "anchor": {
       "x": 540,
-      "baselineY": 546.0,
-      "firstLineTopY": 514.0,
+      "baselineY": 446.0,
+      "firstLineTopY": 414.0,
       "bboxCenterX": 540.0,
       "centerDeltaX": 0.0
      },
@@ -6035,9 +6035,9 @@
      "mixed": false,
      "bbox": [
       100,
-      752.45,
+      652.45,
       980,
-      845.45
+      745.45
      ],
      "bboxSize": [
       858,
@@ -6045,8 +6045,8 @@
      ],
      "anchor": {
       "x": 540,
-      "baselineY": 783.0,
-      "firstLineTopY": 752.45,
+      "baselineY": 683.0,
+      "firstLineTopY": 652.45,
       "bboxCenterX": 540.0,
       "centerDeltaX": -0.59
      },

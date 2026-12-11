@@ -19,7 +19,7 @@ import { createStage } from "./stage.js?v=5";
 import { createNav } from "./nav.js?v=1";
 import { initAudio } from "./audio.js?v=1";
 import { applyScenesView } from "./views.js?v=2";
-import "./scenes/index.js?v=23"; /* scene modules self-register on `stage:ready` */
+import "./scenes/index.js?v=24"; /* scene modules self-register on `stage:ready` */
 
 async function loadJSON(url) {
   try {

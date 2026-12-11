@@ -68,8 +68,43 @@ function makeSheet(parent, tint, z) {
 }
 
 /* invite1 guests are invited to the Reception (15th) only, so their cover carries that
-   one date, centred (css/scenes/cover.css `cv--first-date`). */
+   one date as a single line under its weekday -- FRIDAY / 15th January 2027 -- in place
+   of the two PSD date blocks (css/scenes/cover.css `cv--first-date`, `.cv-onedate`). */
 const FIRST_DATE_ONLY = currentView() === "invite1";
+
+function mountFirstDate(ctx) {
+  ctx.frame.querySelectorAll(".cv-onedate").forEach(function (n) {
+    n.parentNode.removeChild(n);
+  });
+  if (!FIRST_DATE_ONLY) return;
+  const box = document.createElement("p");
+  box.className = "cv-onedate";
+  box.setAttribute("aria-label", "Friday, 15th January 2027");
+  const day = document.createElement("span");
+  day.className = "cv-onedate__day";
+  day.setAttribute("aria-hidden", "true");
+  day.textContent = "Friday";
+  const date = document.createElement("span");
+  date.className = "cv-onedate__date";
+  date.setAttribute("aria-hidden", "true");
+  date.appendChild(document.createTextNode("15"));
+  const sup = document.createElement("sup");
+  sup.textContent = "th";
+  date.appendChild(sup);
+  date.appendChild(document.createTextNode(" January 2027"));
+  box.appendChild(day);
+  box.appendChild(date);
+  ctx.frame.appendChild(box);
+  if (ctx.signal) {
+    ctx.signal.addEventListener(
+      "abort",
+      function () {
+        if (box.parentNode) box.parentNode.removeChild(box);
+      },
+      { once: true }
+    );
+  }
+}
 
 /* One scene instance is ever live, so one module-scope slot is enough. Reset in
    enter(), which the engine replays on every entry. */
@@ -633,6 +668,8 @@ kit.defineScene("cover", {
     mountCartouche(ctx);
     /* the client's #TAANYAकाLAKSHAY lettering under the venue */
     mountHashtag(ctx);
+    /* invite1: the one-date line in place of the two date blocks */
+    mountFirstDate(ctx);
     /* ... and the live countdown under it */
     /* the countdown moved to the finale page (js/scenes/finale.js) */
     state = { bob: null, walking: false };

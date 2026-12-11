@@ -156,7 +156,7 @@ function mountHashtag(ctx) {
  * target has passed nothing is drawn. The numbers are aria-hidden and the frame carries
  * one stable label, so a screen reader is not read a new number every second.
  */
-const CONFIG_URL = "data/template.json?v=11"; /* lock-step with js/main.js */
+const CONFIG_URL = "data/template.json?v=12"; /* lock-step with js/main.js */
 const COUNTDOWN_UNITS = [
   ["days", 86400],
   ["hours", 3600],

@@ -118,29 +118,17 @@
 
 .scene[data-scene="finale"] .fn-info {
   position: absolute;
-  left: 90px; /* the countdown box's edges: two equal columns under it */
-  top: 950px;
+  left: 40px; /* a little wider than the countdown box: columns pushed out to their sides */
+  top: 1000px;
   z-index: 450;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  width: 900px;
+  width: 1000px;
   text-align: center;
   opacity: 0;
   transition: opacity var(--dur-lg, 700ms) var(--ease-out, ease-out);
-}
-
-/* the countdown's own divider, between the two columns */
-.scene[data-scene="finale"] .fn-info::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  bottom: 6px;
-  width: 3px;
-  margin-left: -1.5px;
-  background: rgba(181, 38, 69, 0.6);
 }
 
 .scene[data-scene="finale"] .fn-info.is-on {
@@ -153,7 +141,7 @@
   align-items: center;
   gap: 0;
   margin: 0;
-  padding: 0 20px;
+  padding: 0;
 }
 
 .scene[data-scene="finale"] .fn-info__title {

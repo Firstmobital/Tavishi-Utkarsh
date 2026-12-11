@@ -42,7 +42,16 @@
     "countdown: the live countdown on the cover (js/scenes/cover.js mountCountdown). target is",
     "an ISO instant WITH its offset (IST), so every guest counts to the same moment wherever",
     "",
-    "scenes = slides kept (others dropped), countdown = replaces countdown.target, mapVenues = map.venues indexes kept."
+    "scenes = slides kept (others dropped), countdown = replaces countdown.target, mapVenues = map.venues indexes kept.",
+    "",
+    "views: the four guest links (js/views.js). Each site picks its view from its own",
+    "hostname, tavishiutkarshweddinginvitation<N>.vercel.app; any other host can test one",
+    "with ?invite1 / ?invite2 / ?invite3 / ?invite4. invite3 is the full invitation (no entry).",
+    "  invite1  Reception (15th) only          invite2  Reception + Phere (16th morning)",
+    "  invite3  Reception + Phere + Gala Night  invite4  Reception + Gala Night (16th evening)",
+    "scenes = slides kept, mapVenues = indexes into map.venues kept, coverDates \"first\" =",
+    "the cover shows only the 15th. The countdown already counts to the Reception, which",
+    "every link has, so no view replaces it."
   ],
   "music": {
     "src": "/audio/tumhi-dekho-naa.mp3"
@@ -89,5 +98,51 @@
   },
   "countdown": {
     "target": "2027-01-15T19:30:00+05:30"
+  },
+  "views": {
+    "invite1": {
+      "scenes": [
+        "cover",
+        "names",
+        "mayra-mehendi",
+        "last",
+        "map",
+        "finale"
+      ],
+      "mapVenues": [
+        0
+      ],
+      "coverDates": "first"
+    },
+    "invite2": {
+      "scenes": [
+        "cover",
+        "names",
+        "mayra-mehendi",
+        "wedding",
+        "last",
+        "map",
+        "finale"
+      ],
+      "mapVenues": [
+        0,
+        1
+      ]
+    },
+    "invite4": {
+      "scenes": [
+        "cover",
+        "names",
+        "mayra-mehendi",
+        "cocktail",
+        "last",
+        "map",
+        "finale"
+      ],
+      "mapVenues": [
+        0,
+        2
+      ]
+    }
   }
 }

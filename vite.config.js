@@ -39,8 +39,21 @@ function invitationHtml() {
       const file = path.resolve(__dirname, 'dist/storybook/index.html');
       const siteUrl = (await import('./src/content.js')).content.meta.siteUrl || (vercelUrl ? `https://${vercelUrl}` : '');
       try {
-        const html = await fs.readFile(file, 'utf8');
-        await fs.writeFile(file, html.replaceAll('__SITE_URL__', siteUrl));
+        let html = (await fs.readFile(file, 'utf8')).replaceAll('__SITE_URL__', siteUrl);
+        // The four guest links (public/storybook/js/views.js) each get a share preview
+        // that names only their own events: tavishiutkarshweddinginvitation<N>.vercel.app.
+        const n = (/invitation([1-4])\./.exec(siteUrl) || [])[1];
+        const SHARE = {
+          1: ['15th January 2027, Jaipur.', '15th January 2027 · Wedding Reception, Raj Mahal Palace, Jaipur.'],
+          2: ['15th &amp; 16th January 2027, Jaipur.', '15th &amp; 16th January 2027 · Raj Mahal Palace &amp; Rośe Amer, Jaipur.'],
+          4: ['15th &amp; 16th January 2027, Jaipur.', '15th &amp; 16th January 2027 · Raj Mahal Palace &amp; Kotawala Farms, Jaipur.'],
+        }[n];
+        if (SHARE) {
+          html = html
+            .replace('15th &amp; 16th January 2027, Jaipur.', SHARE[0])
+            .replaceAll('15th &amp; 16th January 2027 · Raj Mahal Palace, Rośe Amer &amp; Kotawala Farms, Jaipur.', SHARE[1]);
+        }
+        await fs.writeFile(file, html);
       } catch {}
     },
     configureServer(server) {

@@ -5,16 +5,18 @@
  * COPY       data/textspec.json "finale": With love, / Batwara Family / awaits your
  *            presence, then a live countdown to the first event (data/template.json
  *            `countdown.target`). Once the moment has passed the countdown is not drawn.
+ * INFO       under the countdown, in the clear sky between the gazebo and the umbrella:
+ *            "Our Enterprises" and "Contact Us", with tappable phone numbers.
  * CHROME     a replay button, back to the cover. Nothing to unlock: this is the end.
  *
  * Owns exactly: this file + css/scenes/finale.css.
  */
 
 import * as kit from "../fx/kit.js?v=9";
-import { applyTemplateView } from "../views.js?v=1";
+import { applyTemplateView } from "../views.js?v=2";
 import * as text from "../fx/text.js?v=5";
 
-const CONFIG_URL = "data/template.json?v=10";
+const CONFIG_URL = "data/template.json?v=11";
 const UNITS = [
   ["days", 86400],
   ["hours", 3600],
@@ -99,6 +101,64 @@ function mountCountdown(ctx) {
   });
 }
 
+const ENTERPRISES = ["Taveshi Gems", "Aditya Jewellers"];
+const CONTACTS = [
+  { name: "Yogendra", tel: "+919983800000", label: "+91 9983800000" },
+  { name: "Aditya", tel: "+918306091459", label: "+91 8306091459" }
+];
+
+function mountInfo(ctx) {
+  ctx.frame.querySelectorAll(".fn-info").forEach(function (n) {
+    n.parentNode.removeChild(n);
+  });
+  const box = document.createElement("div");
+  box.className = "fn-info";
+
+  const section = function (title) {
+    const sec = document.createElement("section");
+    sec.className = "fn-info__section";
+    const h = document.createElement("h3");
+    h.className = "fn-info__title";
+    h.textContent = title;
+    sec.appendChild(h);
+    box.appendChild(sec);
+    return sec;
+  };
+
+  const ent = section("Our Enterprises");
+  ENTERPRISES.forEach(function (name) {
+    const p = document.createElement("p");
+    p.className = "fn-info__line";
+    p.textContent = name;
+    ent.appendChild(p);
+  });
+
+  const con = section("Contact Us");
+  CONTACTS.forEach(function (c) {
+    const a = document.createElement("a");
+    a.className = "fn-info__line fn-info__tel";
+    a.href = "tel:" + c.tel;
+    a.setAttribute("aria-label", "Call " + c.name + " on " + c.label);
+    a.appendChild(document.createTextNode(c.label + " "));
+    const who = document.createElement("span");
+    who.className = "fn-info__who";
+    who.textContent = "(" + c.name + ")";
+    a.appendChild(who);
+    con.appendChild(a);
+  });
+
+  ctx.frame.appendChild(box);
+  if (ctx.signal) {
+    ctx.signal.addEventListener(
+      "abort",
+      function () {
+        if (box.parentNode) box.parentNode.removeChild(box);
+      },
+      { once: true }
+    );
+  }
+}
+
 function replayIcon() {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
@@ -141,12 +201,13 @@ kit.defineScene("finale", {
   enter: function (ctx) {
     text.mount(ctx);
     mountCountdown(ctx);
+    mountInfo(ctx);
     mountReplay(ctx);
   },
 
   idle: function (ctx) {
     text.reveal(ctx);
-    ctx.el.querySelectorAll(".fn-replay, .fn-countdown").forEach(function (n) {
+    ctx.el.querySelectorAll(".fn-replay, .fn-countdown, .fn-info").forEach(function (n) {
       n.classList.add("is-on");
     });
   }

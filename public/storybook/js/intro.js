@@ -56,7 +56,7 @@
   var chipEl = intro.querySelector("[data-intro-chip]");
 
   /* KEEP IN LOCK-STEP with js/main.js and js/fx/kit.js — one token, one cache entry. */
-  var COPY_URL = "data/template.json?v=10";
+  var COPY_URL = "data/template.json?v=11";
   var OPEN_COPY = "Tap to open"; /* the chip once the curtain has parted */
   var HINT_DELAY_MS = 1000; /* let the curtain land before asking for anything */
   var ART_CAP_MS = 3000; /* hard cap on waiting for the cover art to decode */

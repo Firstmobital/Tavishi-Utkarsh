@@ -5,7 +5,7 @@
 .scene[data-scene="finale"] .fn-countdown {
   position: absolute;
   left: 90px;
-  top: 825px; /* centre ~930: the middle of the page on a phone */
+  top: 685px; /* lifted 140px with the copy above, to leave sky for the info block */
   z-index: 450;
   box-sizing: border-box;
   display: flex;
@@ -109,4 +109,78 @@
 .scene[data-scene="finale"] .fn-replay:focus-visible {
   outline: 3px solid var(--gold-hi, #e8d2a2);
   outline-offset: 3px;
+}
+
+/* ------------------------------------------------- enterprises + contact */
+/* Under the countdown, in the open sky between the gazebo (left) and the umbrella
+   (right), side by side: Our Enterprises left, Contact Us right. The countdown's rose for the small-caps titles, the welcome's olive ink
+   for the lines. The phone numbers are tel: links. */
+
+.scene[data-scene="finale"] .fn-info {
+  position: absolute;
+  left: 40px; /* a little wider than the countdown box: columns pushed out to their sides */
+  top: 1000px;
+  z-index: 450;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  width: 1000px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity var(--dur-lg, 700ms) var(--ease-out, ease-out);
+}
+
+.scene[data-scene="finale"] .fn-info.is-on {
+  opacity: 1;
+}
+
+.scene[data-scene="finale"] .fn-info__section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.scene[data-scene="finale"] .fn-info__title {
+  margin: 0 0 14px;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  text-transform: uppercase;
+  color: #b52645;
+}
+
+.scene[data-scene="finale"] .fn-info__line {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 35px;
+  line-height: 1.38;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum";
+  color: #43450e;
+  text-decoration: none;
+}
+
+.scene[data-scene="finale"] .fn-info__tel {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.scene[data-scene="finale"] .fn-info__who {
+  color: #6b6a3a;
+}
+
+.scene[data-scene="finale"] .fn-info__tel:focus-visible {
+  outline: 3px solid var(--gold-hi, #e8d2a2);
+  outline-offset: 4px;
+  border-radius: 8px;
 }

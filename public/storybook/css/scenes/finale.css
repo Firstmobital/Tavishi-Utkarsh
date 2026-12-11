@@ -113,23 +113,34 @@
 
 /* ------------------------------------------------- enterprises + contact */
 /* Under the countdown, in the open sky between the gazebo (left) and the umbrella
-   (right): the countdown's rose for the small-caps titles, the welcome's olive ink
+   (right), side by side: Our Enterprises left, Contact Us right. The countdown's rose for the small-caps titles, the welcome's olive ink
    for the lines. The phone numbers are tel: links. */
 
 .scene[data-scene="finale"] .fn-info {
   position: absolute;
-  left: 240px;
+  left: 90px; /* the countdown box's edges: two equal columns under it */
   top: 950px;
   z-index: 450;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 48px;
-  width: 600px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  width: 900px;
   text-align: center;
   opacity: 0;
   transition: opacity var(--dur-lg, 700ms) var(--ease-out, ease-out);
+}
+
+/* the countdown's own divider, between the two columns */
+.scene[data-scene="finale"] .fn-info::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: rgba(181, 38, 69, 0.6);
 }
 
 .scene[data-scene="finale"] .fn-info.is-on {
@@ -142,6 +153,7 @@
   align-items: center;
   gap: 0;
   margin: 0;
+  padding: 0 20px;
 }
 
 .scene[data-scene="finale"] .fn-info__title {
@@ -160,8 +172,9 @@
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-weight: 600;
-  font-size: 37px;
+  font-size: 35px;
   line-height: 1.38;
+  white-space: nowrap;
   font-variant-numeric: lining-nums;
   font-feature-settings: "lnum";
   color: #43450e;
